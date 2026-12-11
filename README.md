@@ -30,24 +30,22 @@ holds only payload hashes, directions and confidences, so every result is determ
 
 ## Price data
 
-The daily back-adjusted closing prices, `prices.csv` in each `release/data_*` folder, are not
-redistributed here, because they remain subject to the terms of their original providers; see
-`release/DATA_LICENSE.md`. The experiments use two distinct files:
+The daily back-adjusted closing prices are in `prices.csv` in each `release/data_*` folder. They
+come from public market-data providers, are included for research verification, and remain
+subject to the terms of those providers and of the exchanges; see `release/DATA_LICENSE.md`. The
+experiments use two distinct panels:
 
 | Panel | Folders | Tickers | Trading days |
 |---|---|---|---|
 | 30 stocks | `data_cleangraph30`, `data_cleangraph30_pretest`, `data_uploaded` | 30 Shenzhen main-board large caps, 000001 to 000938 | 2022-01-04 to 2023-12-29, 484 days |
 | 500 stocks | `data_cleanfull`, `data_fullsample_audit` | 500 names with complete history | 2018-01-02 to 2025-12-31, 1,942 days |
 
-Each file has a `date` column followed by one column of back-adjusted closes per six-digit ticker,
-and `release/MANIFEST.sha256` lists the checksums of the exact files we used. Public sources such as
-the Sina daily series in `akshare` use a different adjustment base. Their daily returns agree with
-ours to within about 5e-4 around dividend dates, which is close but does not reproduce the reported
-numbers to the last digit.
-
-Without the price files you can still inspect every reported result in `release/outputs/reported/`
-and `analysis/camera_ready/outputs/`, redraw the figures from them, and read every decision rule;
-re-running the backtests needs the prices.
+Each file has a `date` column followed by one column of back-adjusted closes per six-digit ticker.
+`release/MANIFEST.sha256` lists the checksum of every file in `release/`, so running
+`sha256sum -c MANIFEST.sha256` inside `release/` confirms an intact copy. Public sources such as the
+Sina daily series in `akshare` use a different adjustment base: their daily returns agree with ours
+to within about 5e-4 around dividend dates, so panels extended with them will not reproduce the
+reported numbers to the last digit.
 
 ## Reproducing
 
@@ -72,4 +70,4 @@ Sharpe ratio of 1.4364 on 472 trades, and stops with an error if it cannot.
 
 The code is released under the MIT License in `LICENSE`. Author-created data, namely derived
 graphs, events, splits and the frozen LLM answers, are released under CC BY 4.0, as
-`release/DATA_LICENSE.md` describes.
+`release/DATA_LICENSE.md` describes. The price records keep their providers' terms.

@@ -1,0 +1,146 @@
+{
+  "experiment": "aaai_ppodetails (E9: PPO seed study + edge-source verification)",
+  "config": "configs/uploaded.yaml (30-stock uploaded A-share subset, 2022-2023)",
+  "note": "Free-PPO fusion control = scripts/run_experiment.py --use-ppo path; all Sharpes NET of 10bps one-way cost, hold=3 days. Fusion sanity row must match paper headline 4.20/452/0.546.",
+  "fusion_sanity": {
+    "sharpe": 4.196411267213596,
+    "n_traded": 452,
+    "hit_rate": 0.5464601769911505
+  },
+  "ppo_seed_runs": [
+    {
+      "seed": 2026,
+      "sharpe": 0.3503763689895065,
+      "hit_rate": 0.4628440366972477,
+      "n_traded": 2180,
+      "n": 2180,
+      "ann_return": 0.023719423911022552,
+      "max_drawdown": -0.09540305942974225,
+      "action_counts": {
+        "flat": 0,
+        "long": 1206,
+        "short": 974
+      },
+      "train_seconds": 12.4
+    },
+    {
+      "seed": 2027,
+      "sharpe": 0.3503763689895065,
+      "hit_rate": 0.4628440366972477,
+      "n_traded": 2180,
+      "n": 2180,
+      "ann_return": 0.023719423911022552,
+      "max_drawdown": -0.09540305942974225,
+      "action_counts": {
+        "flat": 0,
+        "long": 1206,
+        "short": 974
+      },
+      "train_seconds": 12.3
+    },
+    {
+      "seed": 2028,
+      "sharpe": 0.789669388142473,
+      "hit_rate": 0.4701834862385321,
+      "n_traded": 2180,
+      "n": 2180,
+      "ann_return": 0.056930088573471815,
+      "max_drawdown": -0.08491671599102847,
+      "action_counts": {
+        "flat": 0,
+        "long": 1131,
+        "short": 1049
+      },
+      "train_seconds": 9.1
+    },
+    {
+      "seed": 2029,
+      "sharpe": 0.3503763689895065,
+      "hit_rate": 0.4628440366972477,
+      "n_traded": 2180,
+      "n": 2180,
+      "ann_return": 0.023719423911022552,
+      "max_drawdown": -0.09540305942974225,
+      "action_counts": {
+        "flat": 0,
+        "long": 1206,
+        "short": 974
+      },
+      "train_seconds": 10.3
+    },
+    {
+      "seed": 2030,
+      "sharpe": 0.3503763689895065,
+      "hit_rate": 0.4628440366972477,
+      "n_traded": 2180,
+      "n": 2180,
+      "ann_return": 0.023719423911022552,
+      "max_drawdown": -0.09540305942974225,
+      "action_counts": {
+        "flat": 0,
+        "long": 1206,
+        "short": 974
+      },
+      "train_seconds": 10.8
+    }
+  ],
+  "ppo_summary": {
+    "sharpe_mean": 0.43823497282009977,
+    "sharpe_std": 0.1757172076611866,
+    "sharpe_std_ddof1": 0.19645781057343004,
+    "sharpe_min": 0.3503763689895065,
+    "sharpe_max": 0.789669388142473,
+    "hit_mean": 0.4643119266055046,
+    "hit_std": 0.0029357798165137615,
+    "seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "total_updates_used": 600
+  },
+  "ppo_hyperparameters": {
+    "algo": "ppo",
+    "network": "MLP actor-critic, 2 hidden layers, Tanh (scearl/policy.py ActorCritic)",
+    "hidden_dim": 64,
+    "n_actions": 3,
+    "optimizer": "Adam",
+    "lr": 0.0003,
+    "clip": 0.2,
+    "epochs_per_update": 4,
+    "rollout_len": 1024,
+    "total_updates": 600,
+    "discount_gamma": 0.99,
+    "discount_gamma_note": "stored in PPOTrader but unused: decisions are length-1 episodes, advantage = reward - V(s)",
+    "entropy_coef": 0.003,
+    "entropy_coef_note": "policy.py default via getattr(self,'ent_coef',0.003)",
+    "value_loss_coef": 0.5,
+    "grad_clip_norm": 1.0,
+    "advantage": "one-step (reward - V), standardized per minibatch",
+    "reward_shaping": "pos*fwd_n - (txn/scale)*|pos| + lambda*|fwd_n|*consistent; fwd_n = clip(fwd/std(fwd), -3, 3)",
+    "lambda_path": 0.3,
+    "txn_cost": 0.001,
+    "lr_warm_note": "config key rl.lr_warm=true exists but is never read by code",
+    "eval": "greedy argmax over logits on test observations",
+    "sampling": "minibatch of min(rollout_len, n_train) drawn per update from the train stream (with replacement iff n_train < rollout_len)"
+  },
+  "edge_source": {
+    "supply_chain_csv_present": true,
+    "branch_taken": "REAL disclosed edges from supply_chain.csv",
+    "n_edges": 185,
+    "relation_breakdown": {
+      "supplies_to": 95,
+      "buys_from": 74,
+      "same_industry": 16
+    },
+    "weight_min": 0.050077,
+    "weight_max": 0.25,
+    "weight_mean": 0.09781482162162163,
+    "events_csv_present": true,
+    "n_events": 350,
+    "n_stocks": 30
+  },
+  "new_llm_cache_entries": 0
+}

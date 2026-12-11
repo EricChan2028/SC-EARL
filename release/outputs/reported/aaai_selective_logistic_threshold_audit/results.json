@@ -1,0 +1,1352 @@
+{
+  "tag": "selective_logistic_threshold_audit",
+  "question": "Does the matched L2-logistic baseline survive when its selectivity is implemented as a validation/train-calibrated fixed score threshold rather than a top-k ranking over the full test window?",
+  "protocol": {
+    "validation_fixed": "fit logistic on train; choose one |score| threshold on the validation split to match SC-EARL validation selectivity; freeze it before test",
+    "train_fixed": "fit logistic on train; choose one |score| threshold on the training split to match SC-EARL training selectivity; freeze it before test",
+    "train_tail_fixed": "walk-forward only: choose the fixed threshold on the final 20% of the chronological fold-training score stream",
+    "test_topk_diagnostic": "non-deployable matched-capacity diagnostic retained only to reproduce prior reports; it ranks the complete test score distribution",
+    "test_labels_used_for_threshold": false,
+    "test_scores_used_for_deployable_thresholds": false,
+    "txn_cost_one_way": 0.001,
+    "hold_days": 3,
+    "seed": 2026
+  },
+  "thirty_stock": {
+    "main": {
+      "split_dates": {
+        "train": [
+          "2022-01-04",
+          "2023-03-16"
+        ],
+        "valid": [
+          "2023-03-17",
+          "2023-07-05"
+        ],
+        "test": [
+          "2023-07-06",
+          "2023-12-29"
+        ]
+      },
+      "n_rows": {
+        "train": 5368,
+        "valid": 1580,
+        "test": 2179
+      },
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "model": {
+        "C": 1.0,
+        "inner_cv_auc": 0.536764,
+        "n_train": 5368,
+        "class_balance": 0.511177
+      },
+      "calibration": {
+        "validation_fixed": {
+          "tau": 0.09281447091057557,
+          "target_n": 347,
+          "cal_n": 1580,
+          "selected_n": 347,
+          "target_frac": 0.21962025316455697,
+          "selected_frac": 0.21962025316455697,
+          "boundary_tie": false,
+          "boundary_hi": 0.09286651860442924,
+          "boundary_lo": 0.0927624232167219
+        },
+        "train_fixed": {
+          "tau": 0.10844148221787941,
+          "target_n": 1165,
+          "cal_n": 5368,
+          "selected_n": 1165,
+          "target_frac": 0.21702682563338302,
+          "selected_frac": 0.21702682563338302,
+          "boundary_tie": false,
+          "boundary_hi": 0.10845465811663668,
+          "boundary_lo": 0.10842830631912215
+        }
+      },
+      "rows": {
+        "SC-EARL": {
+          "pm_sharpe_net": 1.436426,
+          "ann_return_net": 0.01826827,
+          "max_drawdown_net": -0.00653574,
+          "hit_net": 0.514831,
+          "per_dec_sharpe_net": 0.460207,
+          "mean_net_bps_per_trade": 8.1411,
+          "n_traded": 472,
+          "n": 2179
+        },
+        "Logistic validation-fixed": {
+          "pm_sharpe_net": 3.095983,
+          "ann_return_net": 0.06790049,
+          "max_drawdown_net": -0.01194874,
+          "hit_net": 0.57732,
+          "per_dec_sharpe_net": 1.727976,
+          "mean_net_bps_per_trade": 33.9793,
+          "n_traded": 388,
+          "n": 2179
+        },
+        "Logistic train-fixed": {
+          "pm_sharpe_net": 1.739091,
+          "ann_return_net": 0.03073115,
+          "max_drawdown_net": -0.01302977,
+          "hit_net": 0.58498,
+          "per_dec_sharpe_net": 1.423575,
+          "mean_net_bps_per_trade": 29.7356,
+          "n_traded": 253,
+          "n": 2179
+        },
+        "Logistic test-topk diagnostic": {
+          "pm_sharpe_net": 1.955383,
+          "ann_return_net": 0.05002015,
+          "max_drawdown_net": -0.0171325,
+          "hit_net": 0.559322,
+          "per_dec_sharpe_net": 1.204706,
+          "mean_net_bps_per_trade": 23.4435,
+          "n_traded": 472,
+          "n": 2179
+        },
+        "Logistic all decisions": {
+          "pm_sharpe_net": -0.560502,
+          "ann_return_net": -0.03321867,
+          "max_drawdown_net": -0.0607484,
+          "hit_net": 0.45296,
+          "per_dec_sharpe_net": -1.503817,
+          "mean_net_bps_per_trade": -26.5974,
+          "n_traded": 2179,
+          "n": 2179
+        }
+      },
+      "sanity_ok": true
+    },
+    "walkforward": {
+      "folds": [
+        {
+          "fold": 0,
+          "train_end": "2022-11-25",
+          "test_span": [
+            "2022-11-28",
+            "2023-04-06"
+          ],
+          "n_rows": {
+            "train": 4086,
+            "test": 1548
+          },
+          "n_directed_edges": 180,
+          "model": {
+            "C": 0.01,
+            "inner_cv_auc": 0.584889,
+            "n_train": 4086,
+            "class_balance": 0.517866
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.1292425596801589,
+              "target_n": 907,
+              "cal_n": 4086,
+              "selected_n": 907,
+              "target_frac": 0.22197748409202153,
+              "selected_frac": 0.22197748409202153,
+              "boundary_tie": false,
+              "boundary_hi": 0.1292489014592696,
+              "boundary_lo": 0.12923621790104822
+            },
+            "train_tail_fixed": {
+              "tau": 0.11844971766428922,
+              "target_n": 181,
+              "cal_n": 818,
+              "selected_n": 181,
+              "target_frac": 0.22127139364303178,
+              "selected_frac": 0.22127139364303178,
+              "boundary_tie": false,
+              "boundary_hi": 0.1184908256515198,
+              "boundary_lo": 0.11840860967705863
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": -0.667129,
+              "ann_return_net": -0.00953109,
+              "max_drawdown_net": -0.01319444,
+              "hit_net": 0.482353,
+              "per_dec_sharpe_net": -0.165003,
+              "mean_net_bps_per_trade": -3.0162,
+              "n_traded": 340,
+              "n": 1548
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": -2.846718,
+              "ann_return_net": -0.05184334,
+              "max_drawdown_net": -0.0206555,
+              "hit_net": 0.437186,
+              "per_dec_sharpe_net": -1.810327,
+              "mean_net_bps_per_trade": -44.9138,
+              "n_traded": 199,
+              "n": 1548
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": -3.316672,
+              "ann_return_net": -0.07174652,
+              "max_drawdown_net": -0.02962401,
+              "hit_net": 0.448669,
+              "per_dec_sharpe_net": -1.901656,
+              "mean_net_bps_per_trade": -46.5112,
+              "n_traded": 263,
+              "n": 1548
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": -3.343296,
+              "ann_return_net": -0.08894155,
+              "max_drawdown_net": -0.03941854,
+              "hit_net": 0.464706,
+              "per_dec_sharpe_net": -1.982881,
+              "mean_net_bps_per_trade": -46.1782,
+              "n_traded": 340,
+              "n": 1548
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "fold": 1,
+          "train_end": "2023-01-30",
+          "test_span": [
+            "2023-01-31",
+            "2023-06-06"
+          ],
+          "n_rows": {
+            "train": 5022,
+            "test": 2017
+          },
+          "n_directed_edges": 180,
+          "model": {
+            "C": 0.1,
+            "inner_cv_auc": 0.529148,
+            "n_train": 5022,
+            "class_balance": 0.524293
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.11459734490447815,
+              "target_n": 1050,
+              "cal_n": 5022,
+              "selected_n": 1050,
+              "target_frac": 0.20908004778972522,
+              "selected_frac": 0.20908004778972522,
+              "boundary_tie": false,
+              "boundary_hi": 0.11461608394101885,
+              "boundary_lo": 0.11457860586793744
+            },
+            "train_tail_fixed": {
+              "tau": 0.09797909416659797,
+              "target_n": 204,
+              "cal_n": 1005,
+              "selected_n": 204,
+              "target_frac": 0.20298507462686566,
+              "selected_frac": 0.20298507462686566,
+              "boundary_tie": false,
+              "boundary_hi": 0.09807929889185074,
+              "boundary_lo": 0.09787888944134521
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": -1.961008,
+              "ann_return_net": -0.02569869,
+              "max_drawdown_net": -0.01080734,
+              "hit_net": 0.49409,
+              "per_dec_sharpe_net": -0.086104,
+              "mean_net_bps_per_trade": -1.8272,
+              "n_traded": 423,
+              "n": 2017
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 3.91013,
+              "ann_return_net": 0.06538679,
+              "max_drawdown_net": -0.00974276,
+              "hit_net": 0.552727,
+              "per_dec_sharpe_net": 2.909927,
+              "mean_net_bps_per_trade": 63.4667,
+              "n_traded": 275,
+              "n": 2017
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 4.442401,
+              "ann_return_net": 0.08854814,
+              "max_drawdown_net": -0.01164882,
+              "hit_net": 0.554974,
+              "per_dec_sharpe_net": 2.439785,
+              "mean_net_bps_per_trade": 51.8965,
+              "n_traded": 382,
+              "n": 2017
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 3.238833,
+              "ann_return_net": 0.06875939,
+              "max_drawdown_net": -0.01348793,
+              "hit_net": 0.543735,
+              "per_dec_sharpe_net": 1.795579,
+              "mean_net_bps_per_trade": 39.9333,
+              "n_traded": 423,
+              "n": 2017
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "fold": 2,
+          "train_end": "2023-03-27",
+          "test_span": [
+            "2023-03-28",
+            "2023-08-03"
+          ],
+          "n_rows": {
+            "train": 5699,
+            "test": 2018
+          },
+          "n_directed_edges": 180,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.551274,
+            "n_train": 5699,
+            "class_balance": 0.510967
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.11242082449006552,
+              "target_n": 1224,
+              "cal_n": 5699,
+              "selected_n": 1224,
+              "target_frac": 0.21477452184593787,
+              "selected_frac": 0.21477452184593787,
+              "boundary_tie": false,
+              "boundary_hi": 0.1124481261815728,
+              "boundary_lo": 0.11239352279855824
+            },
+            "train_tail_fixed": {
+              "tau": 0.09388849649817796,
+              "target_n": 241,
+              "cal_n": 1140,
+              "selected_n": 241,
+              "target_frac": 0.21140350877192982,
+              "selected_frac": 0.21140350877192982,
+              "boundary_tie": false,
+              "boundary_hi": 0.09390472758139595,
+              "boundary_lo": 0.09387226541495997
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": 2.900464,
+              "ann_return_net": 0.03948076,
+              "max_drawdown_net": -0.00726059,
+              "hit_net": 0.506912,
+              "per_dec_sharpe_net": 0.293741,
+              "mean_net_bps_per_trade": 6.0048,
+              "n_traded": 434,
+              "n": 2018
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 8.639536,
+              "ann_return_net": 0.0886878,
+              "max_drawdown_net": -0.00380965,
+              "hit_net": 0.554656,
+              "per_dec_sharpe_net": 2.153008,
+              "mean_net_bps_per_trade": 44.3426,
+              "n_traded": 247,
+              "n": 2018
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 8.869989,
+              "ann_return_net": 0.12459798,
+              "max_drawdown_net": -0.00309016,
+              "hit_net": 0.528889,
+              "per_dec_sharpe_net": 1.06245,
+              "mean_net_bps_per_trade": 21.4324,
+              "n_traded": 450,
+              "n": 2018
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 8.815712,
+              "ann_return_net": 0.11490547,
+              "max_drawdown_net": -0.00290805,
+              "hit_net": 0.529954,
+              "per_dec_sharpe_net": 1.005348,
+              "mean_net_bps_per_trade": 20.2142,
+              "n_traded": 434,
+              "n": 2018
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "fold": 3,
+          "train_end": "2023-05-26",
+          "test_span": [
+            "2023-05-29",
+            "2023-09-28"
+          ],
+          "n_rows": {
+            "train": 6782,
+            "test": 1703
+          },
+          "n_directed_edges": 178,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.550436,
+            "n_train": 6782,
+            "class_balance": 0.491153
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.10748595815921722,
+              "target_n": 1441,
+              "cal_n": 6782,
+              "selected_n": 1441,
+              "target_frac": 0.21247419640224122,
+              "selected_frac": 0.21247419640224122,
+              "boundary_tie": false,
+              "boundary_hi": 0.10749183866137552,
+              "boundary_lo": 0.10748007765705891
+            },
+            "train_tail_fixed": {
+              "tau": 0.09636151612537486,
+              "target_n": 291,
+              "cal_n": 1357,
+              "selected_n": 291,
+              "target_frac": 0.2144436256448047,
+              "selected_frac": 0.2144436256448047,
+              "boundary_tie": false,
+              "boundary_hi": 0.09636489871653209,
+              "boundary_lo": 0.09635813353421763
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": 1.43325,
+              "ann_return_net": 0.01441859,
+              "max_drawdown_net": -0.00554204,
+              "hit_net": 0.509804,
+              "per_dec_sharpe_net": 0.363071,
+              "mean_net_bps_per_trade": 6.5232,
+              "n_traded": 357,
+              "n": 1703
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 6.361299,
+              "ann_return_net": 0.13498563,
+              "max_drawdown_net": -0.00286436,
+              "hit_net": 0.637076,
+              "per_dec_sharpe_net": 3.289353,
+              "mean_net_bps_per_trade": 60.028,
+              "n_traded": 383,
+              "n": 1703
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 4.596066,
+              "ann_return_net": 0.1094861,
+              "max_drawdown_net": -0.00465342,
+              "hit_net": 0.596774,
+              "per_dec_sharpe_net": 1.716459,
+              "mean_net_bps_per_trade": 31.8404,
+              "n_traded": 496,
+              "n": 1703
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 6.62589,
+              "ann_return_net": 0.13130039,
+              "max_drawdown_net": -0.00269045,
+              "hit_net": 0.64986,
+              "per_dec_sharpe_net": 3.658619,
+              "mean_net_bps_per_trade": 67.0936,
+              "n_traded": 357,
+              "n": 1703
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "fold": 4,
+          "train_end": "2023-07-25",
+          "test_span": [
+            "2023-07-26",
+            "2023-12-01"
+          ],
+          "n_rows": {
+            "train": 7492,
+            "test": 1388
+          },
+          "n_directed_edges": 176,
+          "model": {
+            "C": 0.001,
+            "inner_cv_auc": 0.52437,
+            "n_train": 7492,
+            "class_balance": 0.505873
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.06624133038688662,
+              "target_n": 1614,
+              "cal_n": 7492,
+              "selected_n": 1614,
+              "target_frac": 0.21542979177789642,
+              "selected_frac": 0.21542979177789642,
+              "boundary_tie": false,
+              "boundary_hi": 0.06625701052137112,
+              "boundary_lo": 0.06622565025240212
+            },
+            "train_tail_fixed": {
+              "tau": 0.052271300285258726,
+              "target_n": 323,
+              "cal_n": 1499,
+              "selected_n": 323,
+              "target_frac": 0.21547698465643764,
+              "selected_frac": 0.21547698465643764,
+              "boundary_tie": false,
+              "boundary_hi": 0.052282480673946474,
+              "boundary_lo": 0.05226011989657098
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": -0.525147,
+              "ann_return_net": -0.00515263,
+              "max_drawdown_net": -0.00769465,
+              "hit_net": 0.511945,
+              "per_dec_sharpe_net": 0.171235,
+              "mean_net_bps_per_trade": 2.9216,
+              "n_traded": 293,
+              "n": 1388
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 0.303789,
+              "ann_return_net": 0.00488249,
+              "max_drawdown_net": -0.00898292,
+              "hit_net": 0.586207,
+              "per_dec_sharpe_net": 1.008192,
+              "mean_net_bps_per_trade": 21.8708,
+              "n_traded": 203,
+              "n": 1388
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 0.802374,
+              "ann_return_net": 0.01998599,
+              "max_drawdown_net": -0.01666811,
+              "hit_net": 0.579937,
+              "per_dec_sharpe_net": 1.626364,
+              "mean_net_bps_per_trade": 32.8043,
+              "n_traded": 319,
+              "n": 1388
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 0.702398,
+              "ann_return_net": 0.0173947,
+              "max_drawdown_net": -0.01666811,
+              "hit_net": 0.587031,
+              "per_dec_sharpe_net": 1.717752,
+              "mean_net_bps_per_trade": 35.5288,
+              "n_traded": 293,
+              "n": 1388
+            }
+          },
+          "sanity_ok": true
+        }
+      ],
+      "summary": {
+        "SC-EARL": {
+          "pm_net_per_fold": [
+            -0.667129,
+            -1.961008,
+            2.900464,
+            1.43325,
+            -0.525147
+          ],
+          "pm_net_mean": 0.236086,
+          "pm_net_std": 1.717825,
+          "pm_n_positive": 2,
+          "per_dec_net_per_fold": [
+            -0.165003,
+            -0.086104,
+            0.293741,
+            0.363071,
+            0.171235
+          ],
+          "per_dec_net_mean": 0.115388,
+          "n_folds": 5
+        },
+        "Logistic train-fixed": {
+          "pm_net_per_fold": [
+            -2.846718,
+            3.91013,
+            8.639536,
+            6.361299,
+            0.303789
+          ],
+          "pm_net_mean": 3.273607,
+          "pm_net_std": 4.123358,
+          "pm_n_positive": 4,
+          "per_dec_net_per_fold": [
+            -1.810327,
+            2.909927,
+            2.153008,
+            3.289353,
+            1.008192
+          ],
+          "per_dec_net_mean": 1.510031,
+          "n_folds": 5
+        },
+        "Logistic train-tail-fixed": {
+          "pm_net_per_fold": [
+            -3.316672,
+            4.442401,
+            8.869989,
+            4.596066,
+            0.802374
+          ],
+          "pm_net_mean": 3.078832,
+          "pm_net_std": 4.093496,
+          "pm_n_positive": 4,
+          "per_dec_net_per_fold": [
+            -1.901656,
+            2.439785,
+            1.06245,
+            1.716459,
+            1.626364
+          ],
+          "per_dec_net_mean": 0.98868,
+          "n_folds": 5
+        },
+        "Logistic test-topk diagnostic": {
+          "pm_net_per_fold": [
+            -3.343296,
+            3.238833,
+            8.815712,
+            6.62589,
+            0.702398
+          ],
+          "pm_net_mean": 3.207907,
+          "pm_net_std": 4.297136,
+          "pm_n_positive": 4,
+          "per_dec_net_per_fold": [
+            -1.982881,
+            1.795579,
+            1.005348,
+            3.658619,
+            1.717752
+          ],
+          "per_dec_net_mean": 1.238883,
+          "n_folds": 5
+        }
+      }
+    }
+  },
+  "five_hundred_stock": {
+    "main": {
+      "split_dates": {
+        "train": [
+          "2018-01-02",
+          "2022-10-21"
+        ],
+        "valid": [
+          "2022-10-24",
+          "2023-12-28"
+        ],
+        "test": [
+          "2023-12-29",
+          "2025-12-31"
+        ]
+      },
+      "n_rows": {
+        "train": 1654670,
+        "valid": 393632,
+        "test": 934854
+      },
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "model": {
+        "C": 10.0,
+        "inner_cv_auc": 0.519168,
+        "n_train": 1654670,
+        "class_balance": 0.538286
+      },
+      "calibration": {
+        "validation_fixed": {
+          "tau": 0.1026496882589602,
+          "target_n": 10809,
+          "cal_n": 393632,
+          "selected_n": 10809,
+          "target_frac": 0.027459657751402324,
+          "selected_frac": 0.027459657751402324,
+          "boundary_tie": false,
+          "boundary_hi": 0.10265027141170546,
+          "boundary_lo": 0.10264910510621494
+        },
+        "train_fixed": {
+          "tau": 0.12885394685230317,
+          "target_n": 44913,
+          "cal_n": 1654670,
+          "selected_n": 44913,
+          "target_frac": 0.027143176585059256,
+          "selected_frac": 0.027143176585059256,
+          "boundary_tie": false,
+          "boundary_hi": 0.12885404074781326,
+          "boundary_lo": 0.12885385295679308
+        }
+      },
+      "rows": {
+        "SC-EARL": {
+          "pm_sharpe_net": 0.98436,
+          "ann_return_net": 0.00219641,
+          "max_drawdown_net": -0.00278782,
+          "hit_net": 0.487607,
+          "per_dec_sharpe_net": -0.385505,
+          "mean_net_bps_per_trade": -15.9661,
+          "n_traded": 25578,
+          "n": 934854
+        },
+        "Logistic validation-fixed": {
+          "pm_sharpe_net": 1.774515,
+          "ann_return_net": 0.02488678,
+          "max_drawdown_net": -0.01742067,
+          "hit_net": 0.704859,
+          "per_dec_sharpe_net": 8.549154,
+          "mean_net_bps_per_trade": 399.4199,
+          "n_traded": 40252,
+          "n": 934854
+        },
+        "Logistic train-fixed": {
+          "pm_sharpe_net": 1.782128,
+          "ann_return_net": 0.01052861,
+          "max_drawdown_net": -0.00375644,
+          "hit_net": 0.716482,
+          "per_dec_sharpe_net": 9.100222,
+          "mean_net_bps_per_trade": 450.8546,
+          "n_traded": 11382,
+          "n": 934854
+        },
+        "Logistic test-topk diagnostic": {
+          "pm_sharpe_net": 1.753219,
+          "ann_return_net": 0.0177142,
+          "max_drawdown_net": -0.0106505,
+          "hit_net": 0.722652,
+          "per_dec_sharpe_net": 9.239578,
+          "mean_net_bps_per_trade": 433.7615,
+          "n_traded": 25578,
+          "n": 934854
+        },
+        "Logistic all decisions": {
+          "pm_sharpe_net": 1.318548,
+          "ann_return_net": 0.09799801,
+          "max_drawdown_net": -0.13306821,
+          "hit_net": 0.576357,
+          "per_dec_sharpe_net": 3.021743,
+          "mean_net_bps_per_trade": 121.3076,
+          "n_traded": 934854,
+          "n": 934854
+        }
+      },
+      "sanity_ok": true
+    },
+    "walkforward": {
+      "folds": [
+        {
+          "year": 2020,
+          "n_rows": {
+            "train": 616261,
+            "test": 443847
+          },
+          "n_edges": 5366,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.486604,
+            "n_train": 616261,
+            "class_balance": 0.487993
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.10244746902455443,
+              "target_n": 10279,
+              "cal_n": 616261,
+              "selected_n": 10279,
+              "target_frac": 0.016679621134551757,
+              "selected_frac": 0.016679621134551757,
+              "boundary_tie": false,
+              "boundary_hi": 0.1024479472630172,
+              "boundary_lo": 0.10244699078609165
+            },
+            "train_tail_fixed": {
+              "tau": 0.09018615647515671,
+              "target_n": 2038,
+              "cal_n": 123253,
+              "selected_n": 2038,
+              "target_frac": 0.016535094480458895,
+              "selected_frac": 0.016535094480458895,
+              "boundary_tie": false,
+              "boundary_hi": 0.09018689238249289,
+              "boundary_lo": 0.09018542056782053
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": 0.335359,
+              "ann_return_net": 0.0008886,
+              "max_drawdown_net": -0.00568303,
+              "hit_net": 0.533477,
+              "per_dec_sharpe_net": 1.031294,
+              "mean_net_bps_per_trade": 43.5311,
+              "n_traded": 7438,
+              "n": 443847
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 0.570582,
+              "ann_return_net": 0.00112388,
+              "max_drawdown_net": -0.00310117,
+              "hit_net": 0.486155,
+              "per_dec_sharpe_net": -0.718854,
+              "mean_net_bps_per_trade": -29.5352,
+              "n_traded": 7656,
+              "n": 443847
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 1.985624,
+              "ann_return_net": 0.00537102,
+              "max_drawdown_net": -0.00333451,
+              "hit_net": 0.515954,
+              "per_dec_sharpe_net": 0.470066,
+              "mean_net_bps_per_trade": 19.6616,
+              "n_traded": 10499,
+              "n": 443847
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 0.625042,
+              "ann_return_net": 0.0012111,
+              "max_drawdown_net": -0.00297078,
+              "hit_net": 0.487362,
+              "per_dec_sharpe_net": -0.805595,
+              "mean_net_bps_per_trade": -33.1043,
+              "n_traded": 7438,
+              "n": 443847
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "year": 2021,
+          "n_rows": {
+            "train": 1021767,
+            "test": 289197
+          },
+          "n_edges": 5366,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.489989,
+            "n_train": 1021767,
+            "class_balance": 0.551149
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.1459187061848003,
+              "target_n": 30528,
+              "cal_n": 1021767,
+              "selected_n": 30528,
+              "target_frac": 0.02987765312444031,
+              "selected_frac": 0.02987765312444031,
+              "boundary_tie": false,
+              "boundary_hi": 0.14591884249643283,
+              "boundary_lo": 0.14591856987316776
+            },
+            "train_tail_fixed": {
+              "tau": 0.13448702613059704,
+              "target_n": 6071,
+              "cal_n": 204354,
+              "selected_n": 6071,
+              "target_frac": 0.029708251367724633,
+              "selected_frac": 0.029708251367724633,
+              "boundary_tie": false,
+              "boundary_hi": 0.13448820639193904,
+              "boundary_lo": 0.13448584586925505
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": 0.516564,
+              "ann_return_net": 0.00118381,
+              "max_drawdown_net": -0.00495794,
+              "hit_net": 0.483271,
+              "per_dec_sharpe_net": 0.180662,
+              "mean_net_bps_per_trade": 6.1696,
+              "n_traded": 8608,
+              "n": 289197
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 0.987605,
+              "ann_return_net": 0.00628328,
+              "max_drawdown_net": -0.01350594,
+              "hit_net": 0.489042,
+              "per_dec_sharpe_net": 1.076529,
+              "mean_net_bps_per_trade": 47.4952,
+              "n_traded": 7118,
+              "n": 289197
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 0.953402,
+              "ann_return_net": 0.00959712,
+              "max_drawdown_net": -0.02165364,
+              "hit_net": 0.489763,
+              "per_dec_sharpe_net": 1.018381,
+              "mean_net_bps_per_trade": 45.1608,
+              "n_traded": 12406,
+              "n": 289197
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 0.918073,
+              "ann_return_net": 0.0068523,
+              "max_drawdown_net": -0.01617883,
+              "hit_net": 0.485014,
+              "per_dec_sharpe_net": 0.981379,
+              "mean_net_bps_per_trade": 43.3673,
+              "n_traded": 8608,
+              "n": 289197
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "year": 2022,
+          "n_rows": {
+            "train": 1403102,
+            "test": 257792
+          },
+          "n_edges": 5366,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.508956,
+            "n_train": 1403102,
+            "class_balance": 0.537957
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.1172774313469982,
+              "target_n": 39134,
+              "cal_n": 1403102,
+              "selected_n": 39134,
+              "target_frac": 0.027891058526037307,
+              "selected_frac": 0.027891058526037307,
+              "boundary_tie": false,
+              "boundary_hi": 0.11727749095255169,
+              "boundary_lo": 0.1172773717414447
+            },
+            "train_tail_fixed": {
+              "tau": 0.10908398875894315,
+              "target_n": 7796,
+              "cal_n": 280621,
+              "selected_n": 7796,
+              "target_frac": 0.027781242316148827,
+              "selected_frac": 0.027781242316148827,
+              "boundary_tie": false,
+              "boundary_hi": 0.10908525212588249,
+              "boundary_lo": 0.10908272539200381
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": 2.72096,
+              "ann_return_net": 0.00690287,
+              "max_drawdown_net": -0.00227478,
+              "hit_net": 0.496771,
+              "per_dec_sharpe_net": 0.269674,
+              "mean_net_bps_per_trade": 8.543,
+              "n_traded": 7432,
+              "n": 257792
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 1.96806,
+              "ann_return_net": 0.01197382,
+              "max_drawdown_net": -0.00623296,
+              "hit_net": 0.757031,
+              "per_dec_sharpe_net": 10.540226,
+              "mean_net_bps_per_trade": 409.5311,
+              "n_traded": 8285,
+              "n": 257792
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 1.681505,
+              "ann_return_net": 0.01660924,
+              "max_drawdown_net": -0.01212033,
+              "hit_net": 0.729534,
+              "per_dec_sharpe_net": 9.759014,
+              "mean_net_bps_per_trade": 378.0099,
+              "n_traded": 13425,
+              "n": 257792
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 1.939572,
+              "ann_return_net": 0.01091881,
+              "max_drawdown_net": -0.00584588,
+              "hit_net": 0.75767,
+              "per_dec_sharpe_net": 10.566861,
+              "mean_net_bps_per_trade": 417.5164,
+              "n_traded": 7432,
+              "n": 257792
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "year": 2023,
+          "n_rows": {
+            "train": 1698497,
+            "test": 332549
+          },
+          "n_edges": 5366,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.516193,
+            "n_train": 1698497,
+            "class_balance": 0.540065
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.13265937906591163,
+              "target_n": 46528,
+              "cal_n": 1698497,
+              "selected_n": 46528,
+              "target_frac": 0.027393630957252207,
+              "selected_frac": 0.027393630957252207,
+              "boundary_tie": false,
+              "boundary_hi": 0.13266001786064707,
+              "boundary_lo": 0.1326587402711762
+            },
+            "train_tail_fixed": {
+              "tau": 0.1340110790105205,
+              "target_n": 9427,
+              "cal_n": 339700,
+              "selected_n": 9427,
+              "target_frac": 0.027750956726523404,
+              "selected_frac": 0.027750956726523404,
+              "boundary_tie": false,
+              "boundary_hi": 0.13401161300210507,
+              "boundary_lo": 0.13401054501893594
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": -0.319193,
+              "ann_return_net": -0.00041678,
+              "max_drawdown_net": -0.00210332,
+              "hit_net": 0.481465,
+              "per_dec_sharpe_net": 0.032105,
+              "mean_net_bps_per_trade": 0.6925,
+              "n_traded": 9226,
+              "n": 332549
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": -0.46262,
+              "ann_return_net": -0.00052627,
+              "max_drawdown_net": -0.00309125,
+              "hit_net": 0.417004,
+              "per_dec_sharpe_net": -1.218716,
+              "mean_net_bps_per_trade": -42.4315,
+              "n_traded": 1976,
+              "n": 332549
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": -0.321641,
+              "ann_return_net": -0.00034488,
+              "max_drawdown_net": -0.00268635,
+              "hit_net": 0.414661,
+              "per_dec_sharpe_net": -1.061437,
+              "mean_net_bps_per_trade": -37.4182,
+              "n_traded": 1787,
+              "n": 332549
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 0.230914,
+              "ann_return_net": 0.00086558,
+              "max_drawdown_net": -0.00801759,
+              "hit_net": 0.446889,
+              "per_dec_sharpe_net": -0.381409,
+              "mean_net_bps_per_trade": -12.3809,
+              "n_traded": 9226,
+              "n": 332549
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "year": 2024,
+          "n_rows": {
+            "train": 2047775,
+            "test": 524153
+          },
+          "n_edges": 5366,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.518487,
+            "n_train": 2047775,
+            "class_balance": 0.525149
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.11750350454551972,
+              "target_n": 55758,
+              "cal_n": 2047775,
+              "selected_n": 55758,
+              "target_frac": 0.02722857735835236,
+              "selected_frac": 0.02722857735835236,
+              "boundary_tie": false,
+              "boundary_hi": 0.1175035279371569,
+              "boundary_lo": 0.11750348115388254
+            },
+            "train_tail_fixed": {
+              "tau": 0.09196461336654094,
+              "target_n": 11238,
+              "cal_n": 409555,
+              "selected_n": 11238,
+              "target_frac": 0.02743953803518453,
+              "selected_frac": 0.02743953803518453,
+              "boundary_tie": false,
+              "boundary_hi": 0.09196464154574613,
+              "boundary_lo": 0.09196458518733575
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": 0.843895,
+              "ann_return_net": 0.00221237,
+              "max_drawdown_net": -0.00249082,
+              "hit_net": 0.515297,
+              "per_dec_sharpe_net": 0.474505,
+              "mean_net_bps_per_trade": 21.9791,
+              "n_traded": 14349,
+              "n": 524153
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 1.936066,
+              "ann_return_net": 0.01759289,
+              "max_drawdown_net": -0.00454237,
+              "hit_net": 0.807701,
+              "per_dec_sharpe_net": 12.420524,
+              "mean_net_bps_per_trade": 680.8069,
+              "n_traded": 4571,
+              "n": 524153
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 1.906193,
+              "ann_return_net": 0.03926588,
+              "max_drawdown_net": -0.01742919,
+              "hit_net": 0.791868,
+              "per_dec_sharpe_net": 11.942428,
+              "mean_net_bps_per_trade": 604.8928,
+              "n_traded": 19502,
+              "n": 524153
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 1.961207,
+              "ann_return_net": 0.03412639,
+              "max_drawdown_net": -0.01330221,
+              "hit_net": 0.800335,
+              "per_dec_sharpe_net": 12.532357,
+              "mean_net_bps_per_trade": 653.7161,
+              "n_traded": 14349,
+              "n": 524153
+            }
+          },
+          "sanity_ok": true
+        },
+        {
+          "year": 2025,
+          "n_rows": {
+            "train": 2453026,
+            "test": 389797
+          },
+          "n_edges": 5366,
+          "model": {
+            "C": 10.0,
+            "inner_cv_auc": 0.548784,
+            "n_train": 2453026,
+            "class_balance": 0.534334
+          },
+          "calibration": {
+            "train_fixed": {
+              "tau": 0.16040409288205526,
+              "target_n": 69994,
+              "cal_n": 2453026,
+              "selected_n": 69994,
+              "target_frac": 0.02853373751440058,
+              "selected_frac": 0.02853373751440058,
+              "boundary_tie": false,
+              "boundary_hi": 0.1604041933124224,
+              "boundary_lo": 0.16040399245168813
+            },
+            "train_tail_fixed": {
+              "tau": 0.17107913974584726,
+              "target_n": 14046,
+              "cal_n": 490606,
+              "selected_n": 14046,
+              "target_frac": 0.02862989853365022,
+              "selected_frac": 0.02862989853365022,
+              "boundary_tie": false,
+              "boundary_hi": 0.17107952788935255,
+              "boundary_lo": 0.17107875160234198
+            }
+          },
+          "rows": {
+            "SC-EARL": {
+              "pm_sharpe_net": 3.387126,
+              "ann_return_net": 0.00650398,
+              "max_drawdown_net": -0.00192845,
+              "hit_net": 0.450795,
+              "per_dec_sharpe_net": -1.767412,
+              "mean_net_bps_per_trade": -60.2987,
+              "n_traded": 11198,
+              "n": 389797
+            },
+            "Logistic train-fixed": {
+              "pm_sharpe_net": 2.045121,
+              "ann_return_net": 0.01283646,
+              "max_drawdown_net": -0.00352551,
+              "hit_net": 0.738044,
+              "per_dec_sharpe_net": 8.96341,
+              "mean_net_bps_per_trade": 370.0869,
+              "n_traded": 7444,
+              "n": 389797
+            },
+            "Logistic train-tail-fixed": {
+              "pm_sharpe_net": 1.924404,
+              "ann_return_net": 0.00859007,
+              "max_drawdown_net": -0.00234875,
+              "hit_net": 0.755995,
+              "per_dec_sharpe_net": 10.398948,
+              "mean_net_bps_per_trade": 433.409,
+              "n_traded": 5004,
+              "n": 389797
+            },
+            "Logistic test-topk diagnostic": {
+              "pm_sharpe_net": 2.016016,
+              "ann_return_net": 0.01720363,
+              "max_drawdown_net": -0.00514429,
+              "hit_net": 0.719593,
+              "per_dec_sharpe_net": 7.901762,
+              "mean_net_bps_per_trade": 312.9339,
+              "n_traded": 11198,
+              "n": 389797
+            }
+          },
+          "sanity_ok": true
+        }
+      ],
+      "summary": {
+        "SC-EARL": {
+          "pm_net_per_fold": [
+            0.335359,
+            0.516564,
+            2.72096,
+            -0.319193,
+            0.843895,
+            3.387126
+          ],
+          "pm_net_mean": 1.247452,
+          "pm_net_std": 1.337459,
+          "pm_n_positive": 5,
+          "per_dec_net_per_fold": [
+            1.031294,
+            0.180662,
+            0.269674,
+            0.032105,
+            0.474505,
+            -1.767412
+          ],
+          "per_dec_net_mean": 0.036805,
+          "n_folds": 6
+        },
+        "Logistic train-fixed": {
+          "pm_net_per_fold": [
+            0.570582,
+            0.987605,
+            1.96806,
+            -0.46262,
+            1.936066,
+            2.045121
+          ],
+          "pm_net_mean": 1.174136,
+          "pm_net_std": 0.917198,
+          "pm_n_positive": 5,
+          "per_dec_net_per_fold": [
+            -0.718854,
+            1.076529,
+            10.540226,
+            -1.218716,
+            12.420524,
+            8.96341
+          ],
+          "per_dec_net_mean": 5.177187,
+          "n_folds": 6
+        },
+        "Logistic train-tail-fixed": {
+          "pm_net_per_fold": [
+            1.985624,
+            0.953402,
+            1.681505,
+            -0.321641,
+            1.906193,
+            1.924404
+          ],
+          "pm_net_mean": 1.354915,
+          "pm_net_std": 0.827117,
+          "pm_n_positive": 5,
+          "per_dec_net_per_fold": [
+            0.470066,
+            1.018381,
+            9.759014,
+            -1.061437,
+            11.942428,
+            10.398948
+          ],
+          "per_dec_net_mean": 5.421233,
+          "n_folds": 6
+        },
+        "Logistic test-topk diagnostic": {
+          "pm_net_per_fold": [
+            0.625042,
+            0.918073,
+            1.939572,
+            0.230914,
+            1.961207,
+            2.016016
+          ],
+          "pm_net_mean": 1.281804,
+          "pm_net_std": 0.718948,
+          "pm_n_positive": 6,
+          "per_dec_net_per_fold": [
+            -0.805595,
+            0.981379,
+            10.566861,
+            -0.381409,
+            12.532357,
+            7.901762
+          ],
+          "per_dec_net_mean": 5.132559,
+          "n_folds": 6
+        }
+      }
+    }
+  },
+  "cache": {
+    "path": "outputs\\cache_selective_logistic_threshold_audit\\llm_cache.json",
+    "entries_before": 4135,
+    "entries_after": 4135,
+    "new_api_calls": 0
+  },
+  "elapsed_seconds": 184.33
+}

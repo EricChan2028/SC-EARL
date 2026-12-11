@@ -1,0 +1,535 @@
+{
+  "task": "E8 activation threshold & frontier pruning",
+  "config": "configs/uploaded.yaml",
+  "hold_days": 3,
+  "txn_cost_one_way": 0.001,
+  "seed": 2026,
+  "parts": {
+    "a_theta_sweep": [
+      {
+        "label": "a_theta=0.0",
+        "theta": 0.0,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_traded": 452,
+        "n_test_decisions": 2180,
+        "n_train_decisions": 5368,
+        "n_total_decisions": 7548,
+        "per_decision_sharpe_traded": 1.9941,
+        "test_hop_mix": {
+          "1": 470,
+          "2": 1166,
+          "3": 544
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 2.3,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "a_theta=0.0005",
+        "theta": 0.0005,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 3.0651,
+        "ann_return": 0.1913,
+        "max_drawdown": -0.0335,
+        "hit_rate": 0.5389,
+        "n_traded": 475,
+        "n_test_decisions": 475,
+        "n_train_decisions": 1228,
+        "n_total_decisions": 1703,
+        "per_decision_sharpe_traded": 1.7834,
+        "test_hop_mix": {
+          "1": 470,
+          "2": 5
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.0,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.4,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "a_theta=0.001",
+        "theta": 0.001,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 2.9961,
+        "ann_return": 0.1789,
+        "max_drawdown": -0.0302,
+        "hit_rate": 0.5363,
+        "n_traded": 455,
+        "n_test_decisions": 455,
+        "n_train_decisions": 1166,
+        "n_total_decisions": 1621,
+        "per_decision_sharpe_traded": 1.6349,
+        "test_hop_mix": {
+          "1": 455
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.0,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.5,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "a_theta=0.002",
+        "theta": 0.002,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 3.4477,
+        "ann_return": 0.333,
+        "max_drawdown": -0.0356,
+        "hit_rate": 0.5319,
+        "n_traded": 282,
+        "n_test_decisions": 300,
+        "n_train_decisions": 1017,
+        "n_total_decisions": 1317,
+        "per_decision_sharpe_traded": 1.6985,
+        "test_hop_mix": {
+          "1": 300
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.3,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "a_theta=0.005",
+        "theta": 0.005,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 10.5676,
+        "ann_return": 1.5141,
+        "max_drawdown": -0.0059,
+        "hit_rate": 0.75,
+        "n_traded": 24,
+        "n_test_decisions": 39,
+        "n_train_decisions": 195,
+        "n_total_decisions": 234,
+        "per_decision_sharpe_traded": 5.0245,
+        "test_hop_mix": {
+          "1": 39
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.2,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "a_theta=0.01",
+        "theta": 0.01,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 0.0,
+        "ann_return": 0.0,
+        "max_drawdown": 0.0,
+        "hit_rate": 0.0,
+        "n_traded": 0,
+        "n_test_decisions": 0,
+        "n_train_decisions": 5,
+        "n_total_decisions": 5,
+        "per_decision_sharpe_traded": 0.0,
+        "test_hop_mix": {},
+        "fusion_params": null,
+        "degenerate": true,
+        "note": "decision stream empty; no tradable candidates at this theta",
+        "runtime_sec": 0.1,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "a_theta=0.02",
+        "theta": 0.02,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 0.0,
+        "ann_return": 0.0,
+        "max_drawdown": 0.0,
+        "hit_rate": 0.0,
+        "n_traded": 0,
+        "n_test_decisions": 0,
+        "n_train_decisions": 0,
+        "n_total_decisions": 0,
+        "per_decision_sharpe_traded": 0.0,
+        "test_hop_mix": {},
+        "fusion_params": null,
+        "degenerate": true,
+        "note": "decision stream empty; no tradable candidates at this theta",
+        "runtime_sec": 0.1,
+        "n_llm_cache_entries": 3999
+      }
+    ],
+    "b_frontier_pruning": [
+      {
+        "label": "b_theta=0.002_pf=0.0",
+        "theta": 0.002,
+        "gamma": 0.6,
+        "prune_factor": 0.0,
+        "sharpe_net": 3.4477,
+        "ann_return": 0.333,
+        "max_drawdown": -0.0356,
+        "hit_rate": 0.5319,
+        "n_traded": 282,
+        "n_test_decisions": 300,
+        "n_train_decisions": 1017,
+        "n_total_decisions": 1317,
+        "per_decision_sharpe_traded": 1.6985,
+        "test_hop_mix": {
+          "1": 300
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.4,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "b_theta=0.002_pf=0.5",
+        "theta": 0.002,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 3.4477,
+        "ann_return": 0.333,
+        "max_drawdown": -0.0356,
+        "hit_rate": 0.5319,
+        "n_traded": 282,
+        "n_test_decisions": 300,
+        "n_train_decisions": 1017,
+        "n_total_decisions": 1317,
+        "per_decision_sharpe_traded": 1.6985,
+        "test_hop_mix": {
+          "1": 300
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.3,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "b_theta=0.002_pf=1.0",
+        "theta": 0.002,
+        "gamma": 0.6,
+        "prune_factor": 1.0,
+        "sharpe_net": 3.4477,
+        "ann_return": 0.333,
+        "max_drawdown": -0.0356,
+        "hit_rate": 0.5319,
+        "n_traded": 282,
+        "n_test_decisions": 300,
+        "n_train_decisions": 1017,
+        "n_total_decisions": 1317,
+        "per_decision_sharpe_traded": 1.6985,
+        "test_hop_mix": {
+          "1": 300
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.4,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "b_theta=0.005_pf=0.0",
+        "theta": 0.005,
+        "gamma": 0.6,
+        "prune_factor": 0.0,
+        "sharpe_net": 10.5676,
+        "ann_return": 1.5141,
+        "max_drawdown": -0.0059,
+        "hit_rate": 0.75,
+        "n_traded": 24,
+        "n_test_decisions": 39,
+        "n_train_decisions": 195,
+        "n_total_decisions": 234,
+        "per_decision_sharpe_traded": 5.0245,
+        "test_hop_mix": {
+          "1": 39
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.2,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "b_theta=0.005_pf=0.5",
+        "theta": 0.005,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 10.5676,
+        "ann_return": 1.5141,
+        "max_drawdown": -0.0059,
+        "hit_rate": 0.75,
+        "n_traded": 24,
+        "n_test_decisions": 39,
+        "n_train_decisions": 195,
+        "n_total_decisions": 234,
+        "per_decision_sharpe_traded": 5.0245,
+        "test_hop_mix": {
+          "1": 39
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.2,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "b_theta=0.005_pf=1.0",
+        "theta": 0.005,
+        "gamma": 0.6,
+        "prune_factor": 1.0,
+        "sharpe_net": 10.5676,
+        "ann_return": 1.5141,
+        "max_drawdown": -0.0059,
+        "hit_rate": 0.75,
+        "n_traded": 24,
+        "n_test_decisions": 39,
+        "n_train_decisions": 195,
+        "n_total_decisions": 234,
+        "per_decision_sharpe_traded": 5.0245,
+        "test_hop_mix": {
+          "1": 39
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.2,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 0.2,
+        "n_llm_cache_entries": 3999
+      }
+    ],
+    "c_gamma_sweep": [
+      {
+        "label": "c_gamma=0.4",
+        "theta": 0.0,
+        "gamma": 0.4,
+        "prune_factor": 0.5,
+        "sharpe_net": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_traded": 452,
+        "n_test_decisions": 2180,
+        "n_train_decisions": 5368,
+        "n_total_decisions": 7548,
+        "per_decision_sharpe_traded": 1.9941,
+        "test_hop_mix": {
+          "1": 470,
+          "2": 1166,
+          "3": 544
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 0.0,
+          "conflict_conf": 0.5,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 1.2,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "c_gamma=0.5",
+        "theta": 0.0,
+        "gamma": 0.5,
+        "prune_factor": 0.5,
+        "sharpe_net": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_traded": 452,
+        "n_test_decisions": 2180,
+        "n_train_decisions": 5368,
+        "n_total_decisions": 7548,
+        "per_decision_sharpe_traded": 1.9941,
+        "test_hop_mix": {
+          "1": 470,
+          "2": 1166,
+          "3": 544
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 0.0,
+          "conflict_conf": 0.5,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 1.0,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "c_gamma=0.6",
+        "theta": 0.0,
+        "gamma": 0.6,
+        "prune_factor": 0.5,
+        "sharpe_net": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_traded": 452,
+        "n_test_decisions": 2180,
+        "n_train_decisions": 5368,
+        "n_total_decisions": 7548,
+        "per_decision_sharpe_traded": 1.9941,
+        "test_hop_mix": {
+          "1": 470,
+          "2": 1166,
+          "3": 544
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 1.1,
+        "n_llm_cache_entries": 3999
+      },
+      {
+        "label": "c_gamma=0.7",
+        "theta": 0.0,
+        "gamma": 0.7,
+        "prune_factor": 0.5,
+        "sharpe_net": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_traded": 452,
+        "n_test_decisions": 2180,
+        "n_train_decisions": 5368,
+        "n_total_decisions": 7548,
+        "per_decision_sharpe_traded": 1.9941,
+        "test_hop_mix": {
+          "1": 470,
+          "2": 1166,
+          "3": 544
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 5.7,
+        "n_llm_cache_entries": 4000
+      },
+      {
+        "label": "c_gamma=0.8",
+        "theta": 0.0,
+        "gamma": 0.8,
+        "prune_factor": 0.5,
+        "sharpe_net": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_traded": 452,
+        "n_test_decisions": 2180,
+        "n_train_decisions": 5368,
+        "n_total_decisions": 7548,
+        "per_decision_sharpe_traded": 1.9941,
+        "test_hop_mix": {
+          "1": 470,
+          "2": 1166,
+          "3": 544
+        },
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_sec": 7.8,
+        "n_llm_cache_entries": 4001
+      }
+    ]
+  },
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 4.2,
+      "n_traded": 452,
+      "hit_rate": 0.546
+    },
+    "got": {
+      "sharpe": 4.1964,
+      "n_traded": 452,
+      "hit_rate": 0.5465
+    },
+    "ok": true
+  },
+  "addendum_traded_by_hop_theta0": {
+    "hop1": {
+      "n_traded": 452,
+      "n_candidates": 470,
+      "mean_pnl_bps": 35.65,
+      "hit": 0.546
+    },
+    "hop2": {
+      "n_traded": 0,
+      "n_candidates": 1166
+    },
+    "hop3": {
+      "n_traded": 0,
+      "n_candidates": 544
+    },
+    "note": "At theta=0 the LLM-confidence gate already concentrates ALL trades on hop-1 candidates; hop-2/3 are never traded. The hard |phi| threshold is therefore largely redundant with the gate."
+  },
+  "addendum_llm_calls": {
+    "note": "2 previously uncached Qwen calls were triggered by gamma in {0.7,0.8} (3 test + few train items move from low to mid link-strength bucket). All other runs were 100% cache hits. Private cache outputs/cache_theta only; shared cache untouched (3999 entries)."
+  }
+}

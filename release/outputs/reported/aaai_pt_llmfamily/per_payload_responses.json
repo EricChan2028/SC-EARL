@@ -1,0 +1,790 @@
+{
+  "qwen-plus": {
+    "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.45,
+      "rationale": "SOURCE is a customer of TARGET (buys_from), and its capacity_expansion suggests increased future demand for TARGET's pro"
+    },
+    "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "Hop=2 implies an indirect supply-chain link (e.g., SOURCE → intermediate firm → TARGET), and link_strength=low indicates"
+    },
+    "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Hop=3 implies indirect, multi-tier supply-chain linkage (e.g., SOURCE → intermediate → TARGET), and low link_strength in"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Capacity expansion at a same-industry peer signals sector-level demand optimism, but with low link strength and no direc"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "Capacity expansion at a source firm in the same industry signals sector-level demand optimism, but at hop=2 and low link"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "Capacity expansion at a source firm in the same industry has weak and highly attenuated spillover to a target firm three"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.45,
+      "rationale": "SOURCE's capacity expansion suggests increased upstream production capability, which may signal stronger downstream dema"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "Capacity expansion at the SOURCE (a supplier) signals upstream investment, but with hop=2 and low link_strength, the spi"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "Capacity expansion at the SOURCE firm signals upstream demand strength, but with a hop=3 (e.g., SOURCE → Tier-1 customer"
+    },
+    "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.45,
+      "rationale": "SOURCE is a customer of TARGET (buys_from), so SOURCE's guidance_cut signals weakening demand or operational stress, lik"
+    },
+    "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "SOURCE issued a guidance_cut, indicating weakened demand or operational issues; since SOURCE buys_from TARGET (i.e., TAR"
+    },
+    "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "SOURCE's guidance_cut signals weakening demand or operational stress, implying reduced future orders for TARGET (who sel"
+    },
+    "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A guidance_cut at a same-industry peer signals sector-wide weakness (e.g., demand slowdown, input cost pressure), often "
+    },
+    "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "A guidance_cut at the SOURCE firm signals weak fundamentals in its segment, but with hop=2 and low link_strength in a sa"
+    },
+    "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "A guidance_cut at a SOURCE firm in the same industry as TARGET may induce weak peer sentiment spillover, but at hop=3 (i"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "SOURCE's guidance cut suggests weakening demand or operational stress; as a supplier to TARGET, this may signal reduced "
+    },
+    "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "SOURCE issued a guidance_cut, indicating weakened demand or operational stress. As SOURCE supplies_to TARGET (hop=2 impl"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "A guidance_cut at the SOURCE firm signals weakened demand or operational issues upstream. However, with a supplies_to re"
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.45,
+      "rationale": "SOURCE firm won a major contract, implying increased future demand for its products/services; since TARGET supplies to S"
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.85,
+      "rationale": "A major_contract at the SOURCE (customer) signals increased demand for its products, which typically translates into hig"
+    },
+    "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.35,
+      "rationale": "SOURCE won a major contract and buys_from TARGET, so TARGET (as supplier to SOURCE) benefits indirectly. However, hop=2 "
+    },
+    "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "A major_contract at the SOURCE (a customer of TARGET) would typically lift TARGET’s revenue outlook, but with hop=3 and "
+    },
+    "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Same-industry peers may experience limited spillover from a major contract announcement unless the event signals broad i"
+    },
+    "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Major contract at a source firm in the same industry may signal sector-wide demand strength, but at hop=2 (i.e., indirec"
+    },
+    "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Major contract at a source firm in the same industry has weak spillover to a target firm three hops away with low link s"
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "A major_contract at the SOURCE (supplier) may signal increased downstream demand or validation of its product, which can"
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.75,
+      "rationale": "A major_contract at the SOURCE firm (supplier) signals increased downstream demand or order visibility, which typically "
+    },
+    "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "A major_contract at the SOURCE firm signals strong demand, but with a hop=2 and low link_strength, the supply-chain spil"
+    },
+    "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "A major_contract at the SOURCE firm signals upstream demand strength, but with a hop=3 (e.g., SOURCE → Tier-1 supplier →"
+    },
+    "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.45,
+      "rationale": "SOURCE is a customer of TARGET (buys_from), so SOURCE's production halt likely reduces near-term orders for TARGET, pres"
+    },
+    "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or"
+    },
+    "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom"
+    },
+    "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Production halt at a same-industry peer is a low-strength, first-hop link with no direct operational or demand linkage; "
+    },
+    "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.25,
+      "rationale": "Production halt at a source firm in the same industry exerts weak spillover to a target firm two hops away with low link"
+    },
+    "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at a source firm in the same industry has weak spillover to a target firm three hops away with low link "
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr"
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": -1,
+      "confidence": 0.75,
+      "rationale": "SOURCE's production halt directly disrupts supply to TARGET, causing potential input shortages, production delays, or co"
+    },
+    "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin"
+    },
+    "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im"
+    }
+  },
+  "qwen-turbo": {
+    "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "The SOURCE firm is a customer of the TARGET firm (buys_from). A capacity_expansion at the SOURCE may indicate increased "
+    },
+    "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "The SOURCE firm is a customer of the TARGET firm (buys_from). A capacity_expansion at the SOURCE may increase demand for"
+    },
+    "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "A capacity expansion at a source firm that buys from the target firm has a weak link (low link strength) and is three ho"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Same-industry peers often co-move, but with low link strength, the effect is uncertain. Capacity expansion may signal in"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a capacity expansion (positive), but the relation is same_industry (peers) with a low link strength and a h"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a capacity expansion (positive), but the relation is same_industry with low link strength and a hop of 3. T"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "A capacity expansion at the supplier (SOURCE) suggests increased production capability, which may signal stronger demand"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A capacity expansion at a supplier (SOURCE) may signal increased production, which could lead to higher costs for the ta"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A capacity expansion at a supplier (SOURCE) may signal increased production, which could lead to higher supply chain cos"
+    },
+    "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "The SOURCE firm's guidance_cut indicates lower future performance, which negatively affects its customers. Since the TAR"
+    },
+    "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance_cut at the source firm (customer) indicates reduced demand, which negatively affects the target firm (supplie"
+    },
+    "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance_cut at a source firm that buys from the target firm suggests reduced demand for the target's products, leadin"
+    },
+    "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a guidance cut, which is negative. Since the relation is same_industry, peers may co-move, but the link str"
+    },
+    "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a guidance cut (negative) at a same-industry firm, but with a hop of 2 and low link strength, the spillover"
+    },
+    "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a guidance cut, which is negative. However, the relation is same_industry with low link strength and a hop "
+    },
+    "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A guidance_cut at the supplier (SOURCE) indicates lower future earnings, which may signal reduced demand for its product"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A guidance_cut at the source firm (supplier) indicates reduced demand or performance, which may negatively impact the ta"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance_cut at a supplier (SOURCE) indicates reduced future earnings, which may signal weaker demand for its products"
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "A major contract at the source (customer) that buys from the target suggests increased demand for the target's products,"
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.75,
+      "rationale": "The SOURCE firm is a customer of the TARGET firm (buys_from). A major_contract at the SOURCE indicates increased demand "
+    },
+    "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "The event is a major contract at the source firm, which is a customer of the target firm (buys_from). However, since the"
+    },
+    "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a major contract at the source firm, which is a customer of the target firm (buys_from). However, with a ho"
+    },
+    "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Same-industry peers often co-move, but with low link strength, the effect is weak and uncertain. A major contract could "
+    },
+    "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a major_contract at a source firm in the same industry, but with a hop of 2 and low link strength. Supply-c"
+    },
+    "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a major contract, which is positive, but the relation is same_industry with a low link strength and a hop o"
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "A major contract at the supplier (source) suggests increased demand, which typically signals downstream strength for the"
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.75,
+      "rationale": "A major contract at the supplier (SOURCE) indicates increased demand, which typically signals downstream strength for th"
+    },
+    "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "A major contract at the source firm (supplies_to target) suggests increased demand, which may signal downstream strength"
+    },
+    "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "A major contract at a supplier (hop=3) may signal downstream demand strength, but the weak link strength and long supply"
+    },
+    "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "The SOURCE firm is a customer of the TARGET firm (buys_from). A production_halt at the SOURCE reduces orders to the TARG"
+    },
+    "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "The event is a production halt at the source firm, which is a customer of the target firm (buys_from). A production halt"
+    },
+    "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A production_halt at the source firm (which buys from the target) indicates reduced demand for the target's products, le"
+    },
+    "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a production_halt, which is negative. Since the relation is same_industry, peers may co-move. However, the "
+    },
+    "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a production_halt at a same_industry firm, but with a hop of 2 and low link strength, the spillover effect "
+    },
+    "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "The event is a production halt at a firm in the same industry, but with a hop of 3 and low link strength, the spillover "
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A production halt at the supplier (SOURCE) reduces supply availability, increasing costs for the buyer (TARGET). This ne"
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": -1,
+      "confidence": 0.7,
+      "rationale": "A production halt at the supplier (SOURCE) implies reduced supply, which increases costs and risks for the buyer (TARGET"
+    },
+    "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A production halt at a supplier (SOURCE) may signal operational risks, which could propagate through the supply chain. S"
+    },
+    "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A production halt at a supplier (hop=3) would likely increase costs for the target firm, which is several steps downstre"
+    }
+  },
+  "qwen-max": {
+    "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "The SOURCE firm, which is a customer of the TARGET, has announced a capacity expansion. This suggests an expected increa"
+    },
+    "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "The SOURCE firm, a customer of the TARGET, is expanding its capacity, which typically signals an increase in future dema"
+    },
+    "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "The SOURCE firm's capacity expansion suggests an anticipation of increased demand, which could lead to higher orders fro"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "Capacity expansion in the same industry suggests growing demand, which is likely to benefit other firms within the same "
+    },
+    "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Capacity expansion in the same industry can have mixed effects on peers. While it may signal positive industry growth, i"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Capacity expansion in the same industry can signal growing demand, which is positive. However, it may also lead to incre"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "The SOURCE firm's capacity expansion signals an anticipation of increased demand, which is likely to benefit the TARGET "
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "The capacity expansion at the supplier (SOURCE) suggests an increase in demand for its products, which is a positive sig"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.2,
+      "rationale": "A capacity expansion at the supplier suggests an anticipation of increased demand, which could signal downstream strengt"
+    },
+    "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "The SOURCE firm, which is a customer of the TARGET, has issued a guidance cut. This typically indicates reduced future o"
+    },
+    "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance cut at the SOURCE (customer) signals reduced future orders to the TARGET (supplier), which is likely to negat"
+    },
+    "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A guidance cut at the customer (SOURCE) is likely to reduce orders from the supplier (TARGET), leading to a negative imp"
+    },
+    "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance cut in the same industry often signals broader sector weakness, likely affecting the target firm negatively. "
+    },
+    "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A guidance cut in the same industry typically signals negative sentiment and potential market challenges that can affect"
+    },
+    "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A guidance cut in the same industry often signals broader sector weakness, likely affecting the target firm negatively. "
+    },
+    "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance cut at the supplier (SOURCE) suggests a weakening in its financial outlook, which could be due to reduced dem"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance cut at the supplier (SOURCE) suggests a weakening in its financial performance, which may signal broader issu"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A guidance cut at the supplier (SOURCE) suggests a potential decrease in supply or quality issues, which can negatively "
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "The SOURCE firm, which is a customer of the TARGET, has secured a major contract. This event is likely to increase order"
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.7,
+      "rationale": "The SOURCE firm, which buys from the TARGET, has secured a major contract. This is likely to increase the demand for the"
+    },
+    "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "A major contract at the customer (SOURCE) is likely to increase orders and demand for the supplier (TARGET), which is a "
+    },
+    "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "A major contract at the customer (SOURCE) is likely to increase orders for the supplier (TARGET), signaling positive dem"
+    },
+    "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "A major contract win for a firm in the same industry suggests positive sector sentiment and potential co-movement. Howev"
+    },
+    "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "A major contract win for a peer in the same industry can signal positive sector-wide demand trends, potentially benefiti"
+    },
+    "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.2,
+      "rationale": "A major contract win for a firm in the same industry suggests positive sector dynamics and potential co-movement. Howeve"
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "A major contract at the supplier (SOURCE) suggests downstream strength and potentially increased demand for the TARGET's"
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.7,
+      "rationale": "A major contract win at the supplier (SOURCE) signals strong demand and likely implies that the TARGET, being a customer"
+    },
+    "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "A major contract at the supplier (SOURCE) signals downstream strength, which is positive for the TARGET. However, the im"
+    },
+    "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.2,
+      "rationale": "A major contract at the supplier (SOURCE) often signals downstream strength, which is positive for the TARGET. However, "
+    },
+    "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "The production halt at the customer (SOURCE) is likely to reduce orders to the supplier (TARGET), negatively impacting t"
+    },
+    "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "The SOURCE firm, a customer of the TARGET, has halted production, which is likely to reduce orders placed with the TARGE"
+    },
+    "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A production halt at the customer (SOURCE) is likely to reduce orders to its supplier (TARGET), negatively impacting the"
+    },
+    "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A production halt in the same industry may signal shared risks or supply chain disruptions, likely causing a negative sp"
+    },
+    "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A production halt in the same industry can signal broader issues such as regulatory, supply, or operational risks, which"
+    },
+    "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A production halt in the same industry can signal broader issues such as regulatory crackdowns or supply shortages, like"
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A production halt at the supplier (SOURCE) is likely to disrupt the supply chain, increasing costs and potential delays "
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": -1,
+      "confidence": 0.7,
+      "rationale": "A production halt at a supplier (SOURCE) will likely lead to supply chain disruptions, potentially increasing costs and "
+    },
+    "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A production halt at a supplier (SOURCE) can lead to supply chain disruptions, increasing the cost and risk for the TARG"
+    },
+    "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.2,
+      "rationale": "A production halt at a supplier (SOURCE) is likely to disrupt the supply chain, leading to increased costs or delays for"
+    }
+  },
+  "qwen-long": {
+    "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "SOURCE is a customer of TARGET (buys_from), and its capacity_expansion signals higher future demand for TARGET's product"
+    },
+    "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.35,
+      "rationale": "SOURCE's capacity_expansion suggests increased future demand for inputs, implying TARGET (as a supplier to SOURCE's cust"
+    },
+    "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Capacity expansion at a SOURCE firm three hops away via 'buys_from' relation implies weak and indirect demand signal to "
+    },
+    "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Capacity expansion at a peer firm in the same industry signals sector-level demand optimism, but with low link strength "
+    },
+    "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Capacity expansion at a source firm in the same industry signals sector-level demand strength, but at hop=2 with low lin"
+    },
+    "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Capacity expansion at a source firm in the same industry typically signals sector-level demand strength, but at hop=3 wi"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "SOURCE's capacity expansion suggests increased upstream production capability, which may signal stronger downstream dema"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Capacity expansion at a SOURCE firm two hops away (e.g., SOURCE → intermediate supplier → TARGET) with low link strength"
+    },
+    "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Capacity expansion at the SOURCE firm signals upstream demand strength, but with a 3-hop supply-chain distance and low l"
+    },
+    "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "SOURCE's guidance_cut suggests weakening demand or operational issues, likely reducing its orders from TARGET (since SOU"
+    },
+    "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "SOURCE issued a guidance cut, indicating weakened demand or operational issues; since SOURCE buys_from TARGET (i.e., TAR"
+    },
+    "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "SOURCE issued a guidance_cut, indicating weakened demand or operational issues; since SOURCE buys_from TARGET (i.e., TAR"
+    },
+    "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A guidance_cut at the SOURCE signals sector-wide demand or margin weakness; as same-industry peers, TARGET may face simi"
+    },
+    "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "guidance_cut at SOURCE signals sector-wide demand or margin weakness; same_industry peers may face downward earnings rev"
+    },
+    "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Guidance cut is firm-specific negative news; same-industry relation at hop=3 with low link strength implies weak peer sp"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "A guidance_cut at the SOURCE firm signals weakening demand or operational stress downstream. Since SOURCE supplies TO TA"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "A guidance_cut at the SOURCE firm signals deteriorating fundamentals, likely reflecting weak end-demand or operational i"
+    },
+    "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.3,
+      "rationale": "A guidance_cut at the SOURCE firm signals deteriorating fundamentals; as a supplier (supplies_to), this may reflect weak"
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "SOURCE firm won a major contract, implying increased future demand for its products/services; since TARGET supplies to S"
+    },
+    "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.85,
+      "rationale": "SOURCE firm won a major contract, implying increased future demand for its products/services; since TARGET supplies to S"
+    },
+    "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.35,
+      "rationale": "SOURCE won a major contract → likely increases its future demand for inputs → TARGET (as a supplier to SOURCE’s supplier"
+    },
+    "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.35,
+      "rationale": "A major_contract at the SOURCE (a customer of TARGET) implies increased future demand for TARGET's products, suggesting "
+    },
+    "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Same-industry peer linkage with low link strength implies weak competitive or sentiment spillover; a major contract at o"
+    },
+    "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "A major_contract at the SOURCE firm is a positive idiosyncratic signal, but with same_industry relation at hop=2 and low"
+    },
+    "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Major contract at a source firm in the same industry has weak and attenuated spillover at hop=3 with low link strength; "
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.4,
+      "rationale": "SOURCE won a major contract, implying increased downstream demand or capacity utilization; as SOURCE supplies TO TARGET,"
+    },
+    "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": 1,
+      "confidence": 0.75,
+      "rationale": "SOURCE secured a major contract, implying increased downstream demand and likely higher order volume for TARGET, which i"
+    },
+    "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 1,
+      "confidence": 0.3,
+      "rationale": "A major_contract at the SOURCE firm signals strong downstream demand; as SOURCE supplies TO TARGET (supplies_to), this m"
+    },
+    "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Major contract at SOURCE implies stronger demand or operational momentum, but with hop=3 and low link_strength, the supp"
+    },
+    "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), lowering expected revenu"
+    },
+    "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.35,
+      "rationale": "SOURCE has a production halt and buys_from TARGET, meaning TARGET is a supplier to SOURCE. A production halt at SOURCE r"
+    },
+    "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at SOURCE (a customer of TARGET) would reduce orders to TARGET, implying DOWN pressure—but hop=3 indicat"
+    },
+    "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.3,
+      "rationale": "Production halt at a same-industry peer has weak spillover impact due to low link strength and hop=1; industry co-moveme"
+    },
+    "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at a source firm in the same industry has weak spillover to a target firm two hops away with low link st"
+    },
+    "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at a source firm in the same industry has weak spillover to a target firm three hops away via low-streng"
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+      "direction": -1,
+      "confidence": 0.4,
+      "rationale": "SOURCE's production halt disrupts supply to TARGET, raising TARGET's input risk and potential production delays; however"
+    },
+    "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+      "direction": -1,
+      "confidence": 0.75,
+      "rationale": "SOURCE's production halt directly disrupts supply to TARGET, causing potential input shortages, production delays, or co"
+    },
+    "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at SOURCE affects its immediate customers (hop=1), but at hop=2—i.e., suppliers of those customers—the s"
+    },
+    "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+      "direction": 0,
+      "confidence": 0.2,
+      "rationale": "Production halt at SOURCE affects its immediate customers (hop=1), but spillover attenuates sharply with distance; hop=3"
+    }
+  }
+}

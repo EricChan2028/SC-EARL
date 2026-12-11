@@ -1,0 +1,94 @@
+{
+  "magnitude_mode": "preevent",
+  "table": {
+    "SC-EARL (KG+LLM gate)": {
+      "ann_return": 0.0018723232021167213,
+      "sharpe": 0.8675103636180073,
+      "max_drawdown": -0.002946949066405843,
+      "calmar": 0.6353429120391622,
+      "hit_rate": 0.4889418568302595,
+      "n": 930222,
+      "n_traded": 25592,
+      "n_days": 635,
+      "t_stat_daily": 1.3760018997147514,
+      "sharpe_per_decision": -0.2995126255286746,
+      "propagation_hit_rate": 0.4927845181042805
+    },
+    "GraphOnly (calibrated sign)": {
+      "ann_return": -0.02167368885783505,
+      "sharpe": -1.1933029696156339,
+      "max_drawdown": -0.09664692145596944,
+      "calmar": -0.22425638117697236,
+      "hit_rate": 0.49850465802786864,
+      "n": 930222,
+      "n_traded": 930222,
+      "n_days": 635,
+      "t_stat_daily": -1.8927579558077905,
+      "sharpe_per_decision": 0.06718070590583365,
+      "propagation_hit_rate": 0.4927845181042805
+    },
+    "GraphOnly (raw)": {
+      "ann_return": -0.02167368885783505,
+      "sharpe": -1.1933029696156339,
+      "max_drawdown": -0.09664692145596944,
+      "calmar": -0.22425638117697236,
+      "hit_rate": 0.49850465802786864,
+      "n": 930222,
+      "n_traded": 930222,
+      "n_days": 635,
+      "t_stat_daily": -1.8927579558077905,
+      "sharpe_per_decision": 0.06718070590583365,
+      "propagation_hit_rate": 0.4927845181042805
+    },
+    "LLMOnly": {
+      "ann_return": -0.0009178937444257462,
+      "sharpe": -0.12802390632202354,
+      "max_drawdown": -0.023264326531214793,
+      "calmar": -0.03945498887125368,
+      "hit_rate": 0.420075487095787,
+      "n": 930222,
+      "n_traded": 49015,
+      "n_days": 635,
+      "t_stat_daily": -0.20306516763505406,
+      "sharpe_per_decision": -1.8990849756633297,
+      "propagation_hit_rate": 0.4927845181042805
+    },
+    "BuyHold": {
+      "ann_return": 0.21485599627588092,
+      "sharpe": 1.7207595161838265,
+      "max_drawdown": -0.24170413449112427,
+      "calmar": 0.8889214771908746,
+      "hit_rate": 0.5754841317448953,
+      "n": 930222,
+      "n_traded": 930222,
+      "n_days": 635,
+      "t_stat_daily": 2.729383354289509,
+      "sharpe_per_decision": 3.8517308678785915,
+      "propagation_hit_rate": 0.4927845181042805
+    },
+    "Random": {
+      "ann_return": -0.06327685793829707,
+      "sharpe": -11.768092162611781,
+      "max_drawdown": -0.1515814939457937,
+      "calmar": -0.41744448013230256,
+      "hit_rate": 0.4892947956733872,
+      "n": 930222,
+      "n_traded": 619792,
+      "n_days": 635,
+      "t_stat_daily": -18.665963864074175,
+      "sharpe_per_decision": -0.22111481461383894,
+      "propagation_hit_rate": 0.4927845181042805
+    }
+  },
+  "fusion_params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 0.0,
+    "conflict_conf": 0.5,
+    "mom_tilt": 0.0
+  },
+  "graph_sign_calibrated": 1.0,
+  "train_rows": 1648034,
+  "test_rows": 930222,
+  "elapsed_s": 17.2
+}

@@ -1,0 +1,101 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "protocol": "SC-EARL main-split test actions held fixed; legs = daily-portfolio metrics of the traded subset (pattern of aaai_fullscale.py::stage_legs_costs, via the original evaluate_actions/perf_metrics pipeline); costs one-way",
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "fusion_params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+  },
+  "headline_net10bps": {
+    "ann_return": 0.018268271368722777,
+    "sharpe": 1.4364259022718882,
+    "max_drawdown": -0.006535737975779013,
+    "calmar": 2.79513521405365,
+    "hit_rate": 0.5148305084745762,
+    "n": 2179,
+    "n_traded": 472
+  },
+  "legs": {
+    "long_only": {
+      "ann_return": -0.29645465630637313,
+      "sharpe": -3.737415056133933,
+      "max_drawdown": -0.15600872339175,
+      "calmar": -1.9002441008382092,
+      "hit_rate": 0.4956521739130435,
+      "n": 230,
+      "n_traded": 230,
+      "mean_net_bps_per_trade": 9.451994323514526,
+      "mean_gross_bps_per_trade": 19.451994323514537
+    },
+    "short_only": {
+      "ann_return": 0.35109334622257937,
+      "sharpe": 3.012631709262009,
+      "max_drawdown": -0.057405328458054,
+      "calmar": 6.116041065299483,
+      "hit_rate": 0.5330578512396694,
+      "n": 242,
+      "n_traded": 242,
+      "mean_net_bps_per_trade": 6.8952058375224805,
+      "mean_gross_bps_per_trade": 16.89520583752249
+    },
+    "both": {
+      "ann_return": 0.07047056584882871,
+      "sharpe": 1.3173334675120796,
+      "max_drawdown": -0.025408035212989385,
+      "calmar": 2.7735543207224618,
+      "hit_rate": 0.5148305084745762,
+      "n": 472,
+      "n_traded": 472,
+      "mean_net_bps_per_trade": 8.141098531967758,
+      "mean_gross_bps_per_trade": 18.141098531967767
+    }
+  },
+  "cost_stress": {
+    "gross_0bps": {
+      "ann_return": 0.03684354037973936,
+      "sharpe": 2.8587065837235226,
+      "max_drawdown": -0.005399141932721154,
+      "calmar": 6.823962183625415,
+      "hit_rate": 0.5331905781584583,
+      "n": 2179,
+      "n_traded": 467,
+      "mean_net_bps_per_trade": 18.141098531967767
+    },
+    "net_10bps": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472,
+      "mean_net_bps_per_trade": 8.141098531967758
+    },
+    "net_30bps": {
+      "ann_return": -0.017893768076625016,
+      "sharpe": -1.4253548512966145,
+      "max_drawdown": -0.01660957531706952,
+      "calmar": -1.0773164114050782,
+      "hit_rate": 0.4851694915254237,
+      "n": 2179,
+      "n_traded": 472,
+      "mean_net_bps_per_trade": -11.858901468032247
+    }
+  },
+  "runtime_sec": 2.3
+}

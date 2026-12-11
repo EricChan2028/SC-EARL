@@ -1,0 +1,66 @@
+{
+ "results": {
+  "30": {
+   "point_in_time": {
+    "table1": 1.4364259022718886,
+    "traded": 472,
+    "mtm_rt": 0.8377757649904566,
+    "mtm_gross": 2.4913823399127266
+   },
+   "full_sample": {
+    "table1": 4.196411267213596,
+    "traded": 452,
+    "mtm_rt": 2.2695457270093895,
+    "mtm_gross": 3.624412887268165
+   },
+   "train_only": {
+    "table1": 1.1240845265129598,
+    "traded": 473,
+    "mtm_rt": 0.44272673881347796,
+    "mtm_gross": 2.1684302764376837
+   }
+  },
+  "500": {
+   "point_in_time": {
+    "table1": 0.9843604744786157,
+    "traded": 25578,
+    "params": {
+     "graph_sign": 1.0,
+     "imp_gate": 0.4,
+     "conflict_cut": 1.0,
+     "conflict_conf": 0.3,
+     "mom_tilt": 0.0
+    },
+    "mtm_rt": -0.08560148563140768,
+    "mtm_gross": 1.2475405666103274
+   },
+   "train_only": {
+    "table1": 0.8980190481230426,
+    "traded": 25635,
+    "params": {
+     "graph_sign": 1.0,
+     "imp_gate": 0.4,
+     "conflict_cut": 1.0,
+     "conflict_conf": 0.3,
+     "mom_tilt": 0.0
+    },
+    "mtm_rt": -0.09182462443113171,
+    "mtm_gross": 1.266506909201913
+   },
+   "full_sample": {
+    "table1": 5.811320774198734,
+    "traded": 25616,
+    "params": {
+     "graph_sign": 1.0,
+     "imp_gate": 0.4,
+     "conflict_cut": 1.0,
+     "conflict_conf": 0.3,
+     "mom_tilt": 0.0
+    },
+    "mtm_rt": 3.192815205408917,
+    "mtm_gross": 4.235503483091153
+   }
+  }
+ },
+ "runtime_s": 50.2
+}

@@ -1,0 +1,181 @@
+{
+  "tag": "pt_baselines",
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "hold_days": 3,
+  "txn_cost_one_way": 0.001,
+  "n_train_decisions": 5368,
+  "n_test_decisions": 2179,
+  "matched_trade_count": 472,
+  "feature_names": [
+    "tanh(phi_obs*5)",
+    "hop_norm",
+    "tanh(in_deg/10)",
+    "tanh(out_deg/10)",
+    "tanh(r5*20)",
+    "tanh(v5*20)",
+    "etype=major_contract",
+    "etype=production_halt",
+    "etype=price_hike",
+    "etype=capacity_expansion",
+    "etype=guidance_cut",
+    "|tanh(phi_obs*5)|",
+    "sign(phi_obs)"
+  ],
+  "note": "All learners use SC-EARL state features WITHOUT the LLM column plus |phi| and sign(phi); evaluated net of 10bps via the identical evaluate_actions/perf_metrics pipeline on the same test stream. Pretest spec: look-ahead-free directed edges fit strictly before the first test day.",
+  "hyperparams": {
+    "logistic": {
+      "C": 1.0,
+      "inner_cv_auc": 0.5368,
+      "test_frac_long": 0.382744378155117
+    },
+    "ridge": {
+      "alpha": 1000.0,
+      "inner_cv_mse": 0.0018034359219252735,
+      "test_frac_long": 0.5553005966039468
+    },
+    "hgb": {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "n_iter_fitted": 215,
+      "inner_cv_auc": 0.5384,
+      "test_frac_long": 0.4593850390087196
+    }
+  },
+  "regime_baseline": {
+    "rule": "rolling 20d cross-sectional mean |return|, median split (train)",
+    "threshold": 0.016286716854482713,
+    "hmmlearn_available": false,
+    "low-vol": {
+      "beta": 1.0,
+      "train_n": 2446,
+      "train_mean_net_pnl": 0.0005436039446052176,
+      "train_per_dec_sharpe": 0.23773255467945179,
+      "selected": true,
+      "test_n": 2179
+    },
+    "high-vol": {
+      "beta": 1.0,
+      "train_n": 2922,
+      "train_mean_net_pnl": 0.001513076029194094,
+      "train_per_dec_sharpe": 0.4664247781016619,
+      "selected": true,
+      "test_n": 0
+    }
+  },
+  "results": {
+    "SC-EARL (KG+LLM gate) [in-run ref]": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179.0,
+      "n_traded": 472.0,
+      "per_dec_sharpe": 0.46020653298466235
+    },
+    "GraphOnly [in-run ref]": {
+      "ann_return": -0.05719466222472569,
+      "sharpe": -2.5851218599265224,
+      "max_drawdown": -0.04311723419156229,
+      "calmar": -1.3264919073726615,
+      "hit_rate": 0.49701698026617713,
+      "n": 2179.0,
+      "n_traded": 2179.0,
+      "per_dec_sharpe": -0.5580591975681093
+    },
+    "Logistic-L2 (all decisions)": {
+      "ann_return": -0.033218670498672886,
+      "sharpe": -0.5605021373275767,
+      "max_drawdown": -0.06074839686317759,
+      "calmar": -0.5468238210951281,
+      "hit_rate": 0.45296007342817807,
+      "n": 2179.0,
+      "n_traded": 2179.0,
+      "per_dec_sharpe": -1.5038165589712065
+    },
+    "Logistic-L2 (top-|score| matched)": {
+      "ann_return": 0.05002014742482963,
+      "sharpe": 1.955382562616719,
+      "max_drawdown": -0.017132504683991957,
+      "calmar": 2.9196050632717583,
+      "hit_rate": 0.559322033898305,
+      "n": 2179.0,
+      "n_traded": 472.0,
+      "per_dec_sharpe": 1.2047061798792043
+    },
+    "Ridge (all decisions)": {
+      "ann_return": -0.0521146974789799,
+      "sharpe": -0.8132697172169153,
+      "max_drawdown": -0.08814751770119253,
+      "calmar": -0.5912213847592401,
+      "hit_rate": 0.4639743001376778,
+      "n": 2179.0,
+      "n_traded": 2179.0,
+      "per_dec_sharpe": -1.238346082804528
+    },
+    "Ridge (top-|score| matched)": {
+      "ann_return": -0.06377391235796437,
+      "sharpe": -2.3653839749921226,
+      "max_drawdown": -0.03815678096416427,
+      "calmar": -1.6713651085029315,
+      "hit_rate": 0.4639830508474576,
+      "n": 2179.0,
+      "n_traded": 472.0,
+      "per_dec_sharpe": -1.2541815711555957
+    },
+    "HistGB (all decisions)": {
+      "ann_return": -0.03886841457557222,
+      "sharpe": -1.3245798771863306,
+      "max_drawdown": -0.03586350079475332,
+      "calmar": -1.0837875197107005,
+      "hit_rate": 0.5048187241854062,
+      "n": 2179.0,
+      "n_traded": 2179.0,
+      "per_dec_sharpe": -0.0655807635175533
+    },
+    "HistGB (top-|score| matched)": {
+      "ann_return": -0.04516609991636511,
+      "sharpe": -2.697317954410938,
+      "max_drawdown": -0.02888522730407878,
+      "calmar": -1.5636401070807475,
+      "hit_rate": 0.4915254237288136,
+      "n": 2179.0,
+      "n_traded": 472.0,
+      "per_dec_sharpe": -0.9957557519100685
+    },
+    "Regime-switch graph (vol-median)": {
+      "ann_return": -0.05719466222472569,
+      "sharpe": -2.5851218599265224,
+      "max_drawdown": -0.04311723419156229,
+      "calmar": -1.3264919073726615,
+      "hit_rate": 0.49701698026617713,
+      "n": 2179.0,
+      "n_traded": 2179.0,
+      "per_dec_sharpe": -0.5580591975681093
+    }
+  },
+  "paper_references": {
+    "SC-EARL (pretest headline)": {
+      "sharpe": 1.436,
+      "hit_rate": 0.515,
+      "n_traded": 472
+    },
+    "MDGNN (pretest headline)": {
+      "sharpe": -4.074
+    },
+    "GraphOnly (pretest headline)": {
+      "sharpe": -2.585
+    },
+    "LLMOnly (pretest headline)": {
+      "sharpe": 1.733,
+      "n_traded": 776
+    },
+    "ORIGINAL leaky-graph numbers (comparison only, docs/EXP_simplebaselines.md)": {
+      "SC-EARL": 4.2,
+      "Logistic-L2 matched": 3.8,
+      "HistGB all": -2.91,
+      "MDGNN": -2.77,
+      "GraphOnly": -0.98
+    }
+  }
+}

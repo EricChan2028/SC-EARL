@@ -1,0 +1,23 @@
+{
+  "pretest_end": "2023-12-28",
+  "n_return_rows": 1455,
+  "drift_vs_leaky": {
+    "n_ref": 4000,
+    "n_cand": 4000,
+    "counts_ref": {
+      "supplies_to": 3044,
+      "buys_from": 956
+    },
+    "counts_cand": {
+      "supplies_to": 2860,
+      "buys_from": 1140
+    },
+    "jaccard_pairs": 0.34431188035624266,
+    "jaccard_keyed": 0.34431188035624266,
+    "n_common_pairs": 2049,
+    "relation_flips_on_common": 0,
+    "relation_flip_frac": 0.0,
+    "weight_corr_on_common": 0.621858332570898,
+    "weight_mean_absdiff_on_common": 0.012721079156437535
+  }
+}

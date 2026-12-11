@@ -1,0 +1,59 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "chosen_C": 1.0,
+  "matched_k": 472,
+  "by_C_at_k472": {
+    "0.001": {
+      "net_sharpe": 0.85,
+      "hit": 0.54,
+      "traded": 472
+    },
+    "0.01": {
+      "net_sharpe": 1.81,
+      "hit": 0.555,
+      "traded": 472
+    },
+    "0.1": {
+      "net_sharpe": 1.94,
+      "hit": 0.559,
+      "traded": 472
+    },
+    "1.0": {
+      "net_sharpe": 1.96,
+      "hit": 0.559,
+      "traded": 472
+    },
+    "10.0": {
+      "net_sharpe": 1.92,
+      "hit": 0.557,
+      "traded": 472
+    }
+  },
+  "by_k_at_C1": {
+    "200": {
+      "net_sharpe": 2.17,
+      "hit": 0.615,
+      "traded": 200
+    },
+    "300": {
+      "net_sharpe": 2.25,
+      "hit": 0.577,
+      "traded": 300
+    },
+    "472": {
+      "net_sharpe": 1.96,
+      "hit": 0.559,
+      "traded": 472
+    },
+    "600": {
+      "net_sharpe": 1.47,
+      "hit": 0.543,
+      "traded": 600
+    },
+    "900": {
+      "net_sharpe": 0.51,
+      "hit": 0.497,
+      "traded": 900
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "panel": {
+    "n_stocks": 30,
+    "n_days": 484,
+    "first": "2022-01-04",
+    "last": "2023-12-29"
+  },
+  "split": {
+    "train": [
+      "2022-01-04",
+      "2023-03-16"
+    ],
+    "test": [
+      "2023-07-06",
+      "2023-12-29"
+    ],
+    "i_train_end_excl": 290
+  },
+  "original_counts": {
+    "supplies_to": 95,
+    "buys_from": 74,
+    "same_industry": 16
+  },
+  "step1_weight_check": {
+    "n_directed": 169,
+    "corr_fileweight_vs_abscc": 0.9999999999323276,
+    "max_absdiff": 4.885655660313848e-07,
+    "frac_within_0p01": 1.0,
+    "sign_convention_match": 1.0
+  },
+  "step1_outdeg": {
+    "min": 2,
+    "max": 6,
+    "mean": 5.633333333333334,
+    "n_sources": 30,
+    "min_file_weight": 0.050077
+  },
+  "step1_reproduction_by_topk": {
+    "6": {
+      "n_edges": 169,
+      "set_equal": true,
+      "n_missing": 0,
+      "n_extra": 0
+    },
+    "7": {
+      "n_edges": 195,
+      "set_equal": false,
+      "n_missing": 0,
+      "n_extra": 26
+    },
+    "8": {
+      "n_edges": 218,
+      "set_equal": false,
+      "n_missing": 0,
+      "n_extra": 49
+    },
+    "9": {
+      "n_edges": 236,
+      "set_equal": false,
+      "n_missing": 0,
+      "n_extra": 67
+    },
+    "10": {
+      "n_edges": 248,
+      "set_equal": false,
+      "n_missing": 0,
+      "n_extra": 79
+    }
+  },
+  "step1_recipe": {
+    "lag": 1,
+    "weight": "abs(lead-lag cc)",
+    "sign": "cc>0 -> supplies_to else buys_from",
+    "min_weight": 0.05,
+    "topk": 6,
+    "note": "exact reproduction of the file's directed edge set"
+  },
+  "clean_window": {
+    "n_days": 290,
+    "first": "2022-01-04",
+    "last": "2023-03-16"
+  },
+  "clean_counts": {
+    "supplies_to": 90,
+    "buys_from": 90,
+    "same_industry": 16,
+    "total": 196
+  },
+  "step3_drift": {
+    "directed_original": 169,
+    "directed_clean": 180,
+    "jaccard_src_dst_relation": 0.4788135593220339,
+    "jaccard_src_dst": 0.4788135593220339,
+    "n_common_pairs": 113,
+    "n_relation_flips": 0,
+    "flipped_pairs": [],
+    "weight_corr_common_pairs": 0.8016311695033655,
+    "n_pairs_only_original": 56,
+    "n_pairs_only_clean": 67
+  },
+  "step3_cc_matrix_corr_train_vs_full": 0.8871459135554949
+}

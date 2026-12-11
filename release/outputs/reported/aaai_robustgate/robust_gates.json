@@ -1,0 +1,301 @@
+{
+  "task": "E6 invariant/DRO gate learners (reviewer Q5)",
+  "tag": "robustgate",
+  "config": "configs/uploaded.yaml",
+  "n_train": 5368,
+  "n_test": 2180,
+  "beta": 1.0,
+  "matched_fraction": 0.20733944954128442,
+  "label_base_rate_train": 0.5126676602086438,
+  "sharpe_convention": "per-decision Sharpe over traded decisions, gross directional PnL beta*sign(gp)*fwd, mean/std*sqrt(252); sharpe_net subtracts 10bps one-way per traded decision",
+  "test_note": "paired bootstrap over test decisions; Wilcoxon on overlapping trades is degenerate (all gates trade the same direction, so overlapping PnLs are identical)",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "n_envs": 4,
+  "table": {
+    "LLM-confidence gate (SC-EARL)": {
+      "sharpe": 2.5650758079684666,
+      "sharpe_net": 2.008150638463575,
+      "hit": 0.5558035714285714,
+      "mean_pnl": 0.0046057817969491835,
+      "mean_pnl_net": 0.0036057817969491826,
+      "traded": 448,
+      "overlap_with_llm_gate": 1.0
+    },
+    "|phi| gate (structural)": {
+      "sharpe": 2.213441126666625,
+      "sharpe_net": 1.659509226027091,
+      "hit": 0.5456570155902004,
+      "mean_pnl": 0.003995872279807559,
+      "mean_pnl_net": 0.0029958722798075575,
+      "traded": 449,
+      "overlap_with_llm_gate": 0.9599109131403119
+    },
+    "no gate (all)": {
+      "sharpe": 0.3647543936946349,
+      "sharpe_net": -0.20356613629267253,
+      "hit": 0.5322429906542057,
+      "mean_pnl": 0.000641811045789216,
+      "mean_pnl_net": -0.00035818895421078505,
+      "traded": 2140,
+      "overlap_with_llm_gate": 0.20934579439252338
+    },
+    "Plain logistic gate (nested CV)": {
+      "sharpe": 0.9390826541041923,
+      "sharpe_net": 0.4204957662565671,
+      "hit": 0.5267857142857143,
+      "mean_pnl": 0.0018108492060063825,
+      "mean_pnl_net": 0.0008108492060063818,
+      "traded": 448,
+      "overlap_with_llm_gate": 0.6339285714285714
+    },
+    "Env-ensemble logistic (min/worst-case)": {
+      "sharpe": 0.28564994005943384,
+      "sharpe_net": -0.24127649917634741,
+      "hit": 0.5377777777777778,
+      "mean_pnl": 0.0005421059161003984,
+      "mean_pnl_net": -0.0004578940838996025,
+      "traded": 450,
+      "overlap_with_llm_gate": 0.36444444444444446
+    },
+    "Env-ensemble logistic (mean)": {
+      "sharpe": 1.0238001211641063,
+      "sharpe_net": 0.5186211646081897,
+      "hit": 0.5647321428571429,
+      "mean_pnl": 0.0020266088044203524,
+      "mean_pnl_net": 0.0010266088044203515,
+      "traded": 448,
+      "overlap_with_llm_gate": 0.546875
+    },
+    "GBM gate (HistGB, early stop, ts-CV)": {
+      "sharpe": 0.06479741699955116,
+      "sharpe_net": -0.5260294725438014,
+      "hit": 0.5271922055689295,
+      "mean_pnl": 0.0001142483840587544,
+      "mean_pnl_net": -0.0008857516159412465,
+      "traded": 448,
+      "overlap_with_llm_gate": 0.4061156265022824,
+      "sharpe_std_across_seeds": 0.5151966056456875,
+      "sharpe_per_seed": [
+        -0.7968,
+        -0.0387,
+        0.426,
+        0.7282,
+        0.0053
+      ]
+    },
+    "IRM gate (IRMv1, 4 time envs)": {
+      "sharpe": 0.355347875782378,
+      "sharpe_net": -0.1647811527608721,
+      "hit": 0.5185747302743404,
+      "mean_pnl": 0.0006797212007135638,
+      "mean_pnl_net": -0.00032027879928643707,
+      "traded": 448,
+      "overlap_with_llm_gate": 0.5825262613472525,
+      "sharpe_std_across_seeds": 0.227512430892897,
+      "sharpe_per_seed": [
+        0.5346,
+        0.7018,
+        0.1719,
+        0.0994,
+        0.269
+      ]
+    },
+    "Group-DRO gate (4 time envs)": {
+      "sharpe": 0.19539378773435573,
+      "sharpe_net": -0.31869955493029944,
+      "hit": 0.508685968819599,
+      "mean_pnl": 0.00038003679304985966,
+      "mean_pnl_net": -0.0006199632069501411,
+      "traded": 449,
+      "overlap_with_llm_gate": 0.5812917594654788,
+      "sharpe_std_across_seeds": 0.028535819716184165,
+      "sharpe_per_seed": [
+        0.2303,
+        0.2303,
+        0.1721,
+        0.1721,
+        0.1721
+      ]
+    }
+  },
+  "bootstrap_vs_llm": {
+    "|phi| gate (structural)": {
+      "p_boot_one_sided": 0.0766,
+      "sharpe_gap_mean": 0.3469381590367806,
+      "sharpe_gap_ci95": [
+        -0.11719895217021795,
+        0.8355453165658707
+      ],
+      "n_overlap_trades": 431
+    },
+    "no gate (all)": {
+      "p_boot_one_sided": 0.0002,
+      "sharpe_gap_mean": 2.194168585263078,
+      "sharpe_gap_ci95": [
+        0.8714262942089828,
+        3.5265120294553913
+      ],
+      "n_overlap_trades": 448
+    },
+    "Plain logistic gate (nested CV)": {
+      "p_boot_one_sided": 0.008,
+      "sharpe_gap_mean": 1.6231748671189872,
+      "sharpe_gap_ci95": [
+        0.3194255655302285,
+        2.952032731430495
+      ],
+      "n_overlap_trades": 284
+    },
+    "Env-ensemble logistic (min/worst-case)": {
+      "p_boot_one_sided": 0.005,
+      "sharpe_gap_mean": 2.2397488979054607,
+      "sharpe_gap_ci95": [
+        0.5253670167585324,
+        3.9782729235710304
+      ],
+      "n_overlap_trades": 164
+    },
+    "Env-ensemble logistic (mean)": {
+      "p_boot_one_sided": 0.02,
+      "sharpe_gap_mean": 1.5161979226588613,
+      "sharpe_gap_ci95": [
+        0.0493341836594712,
+        3.0184366274419445
+      ],
+      "n_overlap_trades": 245
+    },
+    "GBM gate (HistGB, early stop, ts-CV)": {
+      "p_boot_one_sided": 0.0,
+      "sharpe_gap_mean": 3.3613243052389823,
+      "sharpe_gap_ci95": [
+        1.6572856570367702,
+        5.0243099903989545
+      ],
+      "n_overlap_trades": 169
+    },
+    "IRM gate (IRMv1, 4 time envs)": {
+      "p_boot_one_sided": 0.0022,
+      "sharpe_gap_mean": 2.0070591973734144,
+      "sharpe_gap_ci95": [
+        0.6187341423639063,
+        3.363856294663884
+      ],
+      "n_overlap_trades": 280
+    },
+    "Group-DRO gate (4 time envs)": {
+      "p_boot_one_sided": 0.0002,
+      "sharpe_gap_mean": 2.3213181497797777,
+      "sharpe_gap_ci95": [
+        1.002501336038186,
+        3.7363448349412396
+      ],
+      "n_overlap_trades": 261
+    }
+  },
+  "meta": {
+    "plain_logistic": {
+      "l2": 10.0,
+      "cv_acc": 0.5145305514157973
+    },
+    "env_ensemble": {
+      "l2": 10.0,
+      "n_envs": 4,
+      "env_sizes": [
+        1342,
+        1342,
+        1342,
+        1342
+      ],
+      "env_label_rates": [
+        0.49850968703427717,
+        0.5067064083457526,
+        0.5327868852459017,
+        0.5126676602086438
+      ]
+    },
+    "per_seed_hp": {
+      "GBM gate (HistGB, early stop, ts-CV)": [
+        {
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 10.0,
+          "cv_acc": 0.5288127173373075
+        },
+        {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 1.0,
+          "cv_acc": 0.527819175360159
+        },
+        {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 7,
+          "l2_regularization": 1.0,
+          "cv_acc": 0.5201192250372578
+        },
+        {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 10.0,
+          "cv_acc": 0.5240933929458519
+        },
+        {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0,
+          "cv_acc": 0.5221063089915549
+        }
+      ],
+      "IRM gate (IRMv1, 4 time envs)": [
+        {
+          "lambda_irm": 1000.0,
+          "cv_acc": 0.5129160457029309
+        },
+        {
+          "lambda_irm": 1000.0,
+          "cv_acc": 0.5109289617486339
+        },
+        {
+          "lambda_irm": 1000.0,
+          "cv_acc": 0.5089418777943369
+        },
+        {
+          "lambda_irm": 1000.0,
+          "cv_acc": 0.5069547938400398
+        },
+        {
+          "lambda_irm": 1000.0,
+          "cv_acc": 0.5096870342771981
+        }
+      ],
+      "Group-DRO gate (4 time envs)": [
+        {
+          "eta_q": 1.0,
+          "cv_acc": 0.5126676602086438
+        },
+        {
+          "eta_q": 1.0,
+          "cv_acc": 0.5114257327372081
+        },
+        {
+          "eta_q": 1.0,
+          "cv_acc": 0.5119225037257825
+        },
+        {
+          "eta_q": 1.0,
+          "cv_acc": 0.5121708892200695
+        },
+        {
+          "eta_q": 1.0,
+          "cv_acc": 0.5119225037257825
+        }
+      ]
+    }
+  }
+}

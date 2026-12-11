@@ -1,0 +1,211 @@
+{
+  "config": "configs/uploaded.yaml",
+  "eta": 0.4,
+  "txn_cost": 0.001,
+  "hold_days": 3,
+  "models": {
+    "qwen-plus": {
+      "model": "qwen-plus",
+      "cache_path": "outputs/cache_llmfamily/llm_cache.json",
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "sharpe": 4.196411267213596,
+      "hit_rate": 0.5464601769911505,
+      "n_traded": 452,
+      "n_decisions": 2180,
+      "ann_return": 0.05272844531840026,
+      "max_drawdown": -0.007839445291925023,
+      "llm_dir_acc_traded": 0.5669642857142857,
+      "n_dir_acc_traded": 448,
+      "llm_dir_acc_all": 0.5851680185399768,
+      "n_dir_acc_all": 863,
+      "abstention_frac": 0.5963302752293578,
+      "mean_confidence": 0.15793576836585999,
+      "conf_half_sharpe_low": -1.058458572533792,
+      "conf_half_sharpe_high": 0.6272715894910464,
+      "conf_half_gap": 1.6857301620248384,
+      "gate_llm_sharpe_net": 1.9940644158973853,
+      "gate_phi_sharpe_net": 1.6501975694573952,
+      "gate_llm_sharpe_gross": 2.5650758079684666,
+      "gate_phi_sharpe_gross": 2.213441126666625,
+      "gate_trades": 452,
+      "n_new_api_calls": 0,
+      "n_unique_payloads": 39,
+      "parse_errors": 0
+    },
+    "qwen-turbo": {
+      "model": "qwen-turbo",
+      "cache_path": "outputs/cache_llm_qwen-turbo/llm_cache.json",
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "sharpe": 3.3682816978447563,
+      "hit_rate": 0.5575980392156863,
+      "n_traded": 816,
+      "n_decisions": 2180,
+      "ann_return": 0.07534972558752395,
+      "max_drawdown": -0.01136572423541775,
+      "llm_dir_acc_traded": 0.5733830845771144,
+      "n_dir_acc_traded": 804,
+      "llm_dir_acc_all": 0.5524364406779662,
+      "n_dir_acc_all": 1888,
+      "abstention_frac": 0.11697247706422019,
+      "mean_confidence": 0.30233943462371826,
+      "conf_half_sharpe_low": -1.8132668677449189,
+      "conf_half_sharpe_high": 1.432829970293524,
+      "conf_half_gap": 3.2460968380384427,
+      "gate_llm_sharpe_net": 1.7563579939360932,
+      "gate_phi_sharpe_net": 0.7351560953553874,
+      "gate_llm_sharpe_gross": 2.3481828429725047,
+      "gate_phi_sharpe_gross": 1.2891416910418656,
+      "gate_trades": 816,
+      "n_new_api_calls": 39,
+      "n_unique_payloads": 39,
+      "parse_errors": 0
+    },
+    "qwen-max": {
+      "model": "qwen-max",
+      "cache_path": "outputs/cache_llm_qwen-max/llm_cache.json",
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "sharpe": 0.039977115427259284,
+      "hit_rate": 0.5169491525423728,
+      "n_traded": 354,
+      "n_decisions": 2180,
+      "ann_return": 0.0002998749130334044,
+      "max_drawdown": -0.0062628768447981435,
+      "llm_dir_acc_traded": 0.5441595441595442,
+      "n_dir_acc_traded": 351,
+      "llm_dir_acc_all": 0.5564671814671814,
+      "n_dir_acc_all": 2072,
+      "abstention_frac": 0.031192660550458717,
+      "mean_confidence": 0.2836238741874695,
+      "conf_half_sharpe_low": -0.624594723167833,
+      "conf_half_sharpe_high": 0.16226829785876587,
+      "conf_half_gap": 0.7868630210265989,
+      "gate_llm_sharpe_net": 0.5153772680683606,
+      "gate_phi_sharpe_net": 1.5840547930484272,
+      "gate_llm_sharpe_gross": 1.0527696219736256,
+      "gate_phi_sharpe_gross": 2.1233226981372693,
+      "gate_trades": 354,
+      "n_new_api_calls": 39,
+      "n_unique_payloads": 39,
+      "parse_errors": 0
+    },
+    "qwen-long": {
+      "model": "qwen-long",
+      "cache_path": "outputs/cache_llm_qwen-long/llm_cache.json",
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "sharpe": 4.196411267213596,
+      "hit_rate": 0.5464601769911505,
+      "n_traded": 452,
+      "n_decisions": 2180,
+      "ann_return": 0.05272844531840026,
+      "max_drawdown": -0.007839445291925023,
+      "llm_dir_acc_traded": 0.5669642857142857,
+      "n_dir_acc_traded": 448,
+      "llm_dir_acc_all": 0.5826952526799387,
+      "n_dir_acc_all": 1306,
+      "abstention_frac": 0.3889908256880734,
+      "mean_confidence": 0.21798163652420044,
+      "conf_half_sharpe_low": -1.0147968167256949,
+      "conf_half_sharpe_high": 0.5841381699593121,
+      "conf_half_gap": 1.5989349866850069,
+      "gate_llm_sharpe_net": 1.9940644158973853,
+      "gate_phi_sharpe_net": 1.6501975694573952,
+      "gate_llm_sharpe_gross": 2.5650758079684666,
+      "gate_phi_sharpe_gross": 2.213441126666625,
+      "gate_trades": 452,
+      "n_new_api_calls": 39,
+      "n_unique_payloads": 39,
+      "parse_errors": 0
+    }
+  },
+  "model_probe": {
+    "qwen-turbo": "ok",
+    "qwen-max": "ok",
+    "qwen2.5-7b-instruct": "PermissionDeniedError: Error code: 403 - {'error': {'message': 'Access denied. For details, see: https://help.aliyun.com/zh/model-studio/error-code#access-denied', 'type': 'access_denied', 'param': None, 'code': 'access_denied'}, 'id': 'chatcmpl-c80b8c7c-065d-99dc-8498-76c864c0f474', 'request_id': 'c80b8c7c-065d-99dc-8498-76c864c0f474'}",
+    "qwen2.5-72b-instruct": "PermissionDeniedError: Error code: 403 - {'error': {'message': 'Access denied. For details, see: https://help.aliyun.com/zh/model-studio/error-code#access-denied', 'type': 'access_denied', 'param': None, 'code': 'access_denied'}, 'id': 'chatcmpl-2626db07-77c4-9f20-a64a-c62985708315', 'request_id': '2626db07-77c4-9f20-a64a-c62985708315'}",
+    "qwen-long": "ok"
+  },
+  "api_failures": [
+    "probe model=qwen2.5-7b-instruct error=PermissionDeniedError: Error code: 403 - {'error': {'message': 'Access denied. For details, see: https://help.aliyun.com/zh/model-studio/error-code#access-denied', 'type': 'access_denied', 'param': None, 'code': 'access_denied'}, 'id': 'chatcmpl-c80b8c7c-065d-99dc-8498-76c864c0f474', 'request_id': 'c80b8c7c-065d-99dc-8498-76c864c0f474'}",
+    "probe model=qwen2.5-72b-instruct error=PermissionDeniedError: Error code: 403 - {'error': {'message': 'Access denied. For details, see: https://help.aliyun.com/zh/model-studio/error-code#access-denied', 'type': 'access_denied', 'param': None, 'code': 'access_denied'}, 'id': 'chatcmpl-2626db07-77c4-9f20-a64a-c62985708315', 'request_id': '2626db07-77c4-9f20-a64a-c62985708315'}"
+  ],
+  "cross_model_consistency": {
+    "qwen-turbo": {
+      "n_common_payloads": 39,
+      "direction_agreement_with_plus": 0.6666666666666666,
+      "confidence_spearman_with_plus": 0.6857877377091895,
+      "confidence_spearman_p": 1.4501544234953007e-06,
+      "mean_conf": 0.35256410256410264,
+      "mean_conf_plus": 0.3346153846153846
+    },
+    "qwen-max": {
+      "n_common_payloads": 39,
+      "direction_agreement_with_plus": 0.48717948717948717,
+      "confidence_spearman_with_plus": 0.7751497099500573,
+      "confidence_spearman_p": 6.906763066603899e-09,
+      "mean_conf": 0.3102564102564102,
+      "mean_conf_plus": 0.3346153846153846
+    },
+    "qwen-long": {
+      "n_common_payloads": 39,
+      "direction_agreement_with_plus": 0.8717948717948718,
+      "confidence_spearman_with_plus": 0.9155041659486624,
+      "confidence_spearman_p": 3.309857600358855e-16,
+      "mean_conf": 0.33076923076923076,
+      "mean_conf_plus": 0.3346153846153846
+    }
+  },
+  "bootstrap_gate_gap_qwen_plus": {
+    "n_boot": 1000,
+    "block_unit": "event_date",
+    "n_blocks": 39,
+    "eta": 0.4,
+    "matched_trades": 452,
+    "point_llm_gate_sharpe": 1.9940644158973853,
+    "point_phi_gate_sharpe": 1.6501975694573952,
+    "point_gap": 0.3438668464399901,
+    "gap_mean": 0.36698292078299766,
+    "gap_std": 0.3194985940598434,
+    "gap_ci95": [
+      -0.16576965544859126,
+      1.0787990478328802
+    ],
+    "gap_ci90": [
+      -0.09183184651048704,
+      0.9571403521295269
+    ],
+    "prob_gap_le_0": 0.113,
+    "llm_gate_sharpe_ci95": [
+      0.28845051242500835,
+      3.7507873510233036
+    ],
+    "phi_gate_sharpe_ci95": [
+      -0.18378064867221486,
+      3.371514218190747
+    ]
+  },
+  "runtime_sec": 303.8
+}

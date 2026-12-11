@@ -1,0 +1,226 @@
+{
+  "abs_phi_by_hop_theta0": {
+    "1": {
+      "n": 1705,
+      "q10": 0.0016703319959999999,
+      "q50": 0.0034821557982000003,
+      "q90": 0.00581954078916,
+      "max": 0.0125335008168
+    },
+    "2": {
+      "n": 3826,
+      "q10": 3.631602801363246e-05,
+      "q50": 0.0001206170310347639,
+      "q90": 0.0003218154030342439,
+      "max": 0.001203540620460298
+    },
+    "3": {
+      "n": 2016,
+      "q10": 7.9442725257281e-07,
+      "q50": 2.968715445001042e-06,
+      "q90": 8.820923438367304e-06,
+      "max": 2.987503174858423e-05
+    }
+  },
+  "patch_effectiveness_theta0.0005": {
+    "0.0": {
+      "train": [
+        1283,
+        "53c5e1fd4a0a"
+      ],
+      "test": [
+        496,
+        "c34f24f09f29"
+      ]
+    },
+    "0.5": {
+      "train": [
+        1283,
+        "53c5e1fd4a0a"
+      ],
+      "test": [
+        496,
+        "c34f24f09f29"
+      ]
+    },
+    "1.0": {
+      "train": [
+        1283,
+        "53c5e1fd4a0a"
+      ],
+      "test": [
+        496,
+        "c34f24f09f29"
+      ]
+    },
+    "50.0": {
+      "train": [
+        1212,
+        "c10cb2c7f8d0"
+      ],
+      "test": [
+        485,
+        "aa08e23d5f85"
+      ]
+    }
+  },
+  "stream_identity_by_prune_factor": {
+    "0.002": {
+      "0.0": {
+        "train": [
+          1088,
+          "2ab15e6c3e5f"
+        ],
+        "test": [
+          328,
+          "df1bdcb42b4f"
+        ]
+      },
+      "0.5": {
+        "train": [
+          1088,
+          "2ab15e6c3e5f"
+        ],
+        "test": [
+          328,
+          "df1bdcb42b4f"
+        ]
+      },
+      "1.0": {
+        "train": [
+          1088,
+          "2ab15e6c3e5f"
+        ],
+        "test": [
+          328,
+          "df1bdcb42b4f"
+        ]
+      }
+    },
+    "0.005": {
+      "0.0": {
+        "train": [
+          280,
+          "ba7e1211a73e"
+        ],
+        "test": [
+          51,
+          "efe4fafbea9c"
+        ]
+      },
+      "0.5": {
+        "train": [
+          280,
+          "ba7e1211a73e"
+        ],
+        "test": [
+          51,
+          "efe4fafbea9c"
+        ]
+      },
+      "1.0": {
+        "train": [
+          280,
+          "ba7e1211a73e"
+        ],
+        "test": [
+          51,
+          "efe4fafbea9c"
+        ]
+      }
+    }
+  },
+  "bfs_compute_cost": [
+    {
+      "theta": 0.0,
+      "prune_factor": 0.5,
+      "edge_relaxations": 36982,
+      "frontier_nodes": 5808,
+      "stream_train": 5368,
+      "stream_test": 2179
+    },
+    {
+      "theta": 0.002,
+      "prune_factor": 0.0,
+      "edge_relaxations": 36982,
+      "frontier_nodes": 5808,
+      "stream_train": 1088,
+      "stream_test": 328
+    },
+    {
+      "theta": 0.002,
+      "prune_factor": 0.5,
+      "edge_relaxations": 12673,
+      "frontier_nodes": 1954,
+      "stream_train": 1088,
+      "stream_test": 328
+    },
+    {
+      "theta": 0.002,
+      "prune_factor": 1.0,
+      "edge_relaxations": 10991,
+      "frontier_nodes": 1693,
+      "stream_train": 1088,
+      "stream_test": 328
+    },
+    {
+      "theta": 0.005,
+      "prune_factor": 0.0,
+      "edge_relaxations": 36982,
+      "frontier_nodes": 5808,
+      "stream_train": 280,
+      "stream_test": 51
+    },
+    {
+      "theta": 0.005,
+      "prune_factor": 0.5,
+      "edge_relaxations": 9572,
+      "frontier_nodes": 1473,
+      "stream_train": 280,
+      "stream_test": 51
+    },
+    {
+      "theta": 0.005,
+      "prune_factor": 1.0,
+      "edge_relaxations": 3955,
+      "frontier_nodes": 608,
+      "stream_train": 280,
+      "stream_test": 51
+    }
+  ],
+  "gamma_invariance": {
+    "0.4": {
+      "test_bucket_mix": {
+        "low": 2179,
+        "mid": 0,
+        "high": 0
+      },
+      "llm_conf_mean": 0.1638,
+      "llm_conf_ge_0_4": 472,
+      "n_traded": 472,
+      "actions_equal_gamma0.4": true
+    },
+    "0.6": {
+      "test_bucket_mix": {
+        "low": 2179,
+        "mid": 0,
+        "high": 0
+      },
+      "llm_conf_mean": 0.1638,
+      "llm_conf_ge_0_4": 472,
+      "n_traded": 472,
+      "actions_equal_gamma0.4": true
+    },
+    "0.8": {
+      "test_bucket_mix": {
+        "low": 2176,
+        "mid": 3,
+        "high": 0
+      },
+      "llm_conf_mean": 0.1643,
+      "llm_conf_ge_0_4": 472,
+      "n_traded": 472,
+      "actions_equal_gamma0.4": true
+    }
+  }
+}

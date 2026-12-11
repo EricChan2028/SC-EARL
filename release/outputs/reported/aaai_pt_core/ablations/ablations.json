@@ -1,0 +1,214 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "protocol": "scripts/ablations_real.py grid + decay-gamma sweep + preevent-magnitude variant; pretest spec; net 10bps; leaky-graph twin = outputs/ablations_real/ablations.json",
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "fusion_params_full": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+  },
+  "fusion_params_preevent": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 0.0,
+    "conflict_conf": 0.5,
+    "mom_tilt": 0.0
+  },
+  "table": {
+    "SC-EARL (full)": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "w/o importance gate": {
+      "ann_return": -0.05719466222472569,
+      "sharpe": -2.5851218599265224,
+      "max_drawdown": -0.04311723419156229,
+      "calmar": -1.3264919073726615,
+      "hit_rate": 0.49701698026617713,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "w/o conflict de-risk": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "w/o LLM (graph only)": {
+      "ann_return": -0.05719466222472569,
+      "sharpe": -2.5851218599265224,
+      "max_drawdown": -0.04311723419156229,
+      "calmar": -1.3264919073726615,
+      "hit_rate": 0.49701698026617713,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "gate thr=0.2": {
+      "ann_return": -0.047209188587579165,
+      "sharpe": -3.11466990703343,
+      "max_drawdown": -0.030209804487050466,
+      "calmar": -1.5627108280774487,
+      "hit_rate": 0.49504950495049505,
+      "n": 2179,
+      "n_traded": 909
+    },
+    "gate thr=0.3": {
+      "ann_return": -0.047209188587579165,
+      "sharpe": -3.11466990703343,
+      "max_drawdown": -0.030209804487050466,
+      "calmar": -1.5627108280774487,
+      "hit_rate": 0.49504950495049505,
+      "n": 2179,
+      "n_traded": 909
+    },
+    "gate thr=0.4": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "gate thr=0.5": {
+      "ann_return": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown": 0.0,
+      "calmar": 0.0,
+      "hit_rate": 0.0,
+      "n": 2179,
+      "n_traded": 0
+    },
+    "PPO fusion (overfit ctrl)": {
+      "ann_return": -0.010085178970923758,
+      "sharpe": -0.10315916259323091,
+      "max_drawdown": -0.0967513326841729,
+      "calmar": -0.10423814009612405,
+      "hit_rate": 0.46810463515374023,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "hops=1": {
+      "ann_return": 0.07425621044090014,
+      "sharpe": 1.3953932487070557,
+      "max_drawdown": -0.025286990207505404,
+      "calmar": 2.9365381102541694,
+      "hit_rate": 0.5148305084745762,
+      "n": 486,
+      "n_traded": 472
+    },
+    "hops=2": {
+      "ann_return": 0.023539985456573653,
+      "sharpe": 1.3817637664172444,
+      "max_drawdown": -0.008391996472187468,
+      "calmar": 2.8050518767237564,
+      "hit_rate": 0.5148305084745762,
+      "n": 1589,
+      "n_traded": 472
+    },
+    "hops=3": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "decay gamma=0.4": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "decay gamma=0.5": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "decay gamma=0.6": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "decay gamma=0.7": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "decay gamma=0.8": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "preevent magnitude (SC-EARL)": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "preevent magnitude (GraphOnly)": {
+      "ann_return": -0.05719466222472569,
+      "sharpe": -2.5851218599265224,
+      "max_drawdown": -0.04311723419156229,
+      "calmar": -1.3264919073726615,
+      "hit_rate": 0.49701698026617713,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "preevent magnitude (LLMOnly)": {
+      "ann_return": 0.051475630408917006,
+      "sharpe": 1.7326703648240436,
+      "max_drawdown": -0.028132193060867453,
+      "calmar": 1.8297766653212348,
+      "hit_rate": 0.5476804123711341,
+      "n": 2179,
+      "n_traded": 776
+    }
+  },
+  "runtime_sec": 25.6
+}

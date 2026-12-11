@@ -1,0 +1,207 @@
+{
+  "04d1a5340743c53d0d50666c09b80cb11b2779aa": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "163ce5687614934b43a9167da965ab59c13834fc": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "1e7f850c5c169eef8975b18b98f325562c739158": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "282e968d20d0b101a243d792678fda8138aad033": {
+    "direction": 1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "3b8d9f86d7ea26edcb31740dc1dfb375f2a62236": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "3cedcf7a23c7ef2b107c53dd0420b67ab8dea0c7": {
+    "direction": 1,
+    "confidence": 0.75,
+    "rationale": ""
+  },
+  "41530ec4faad9e5f20434d67bbffb24c3922cf1b": {
+    "direction": -1,
+    "confidence": 0.7,
+    "rationale": ""
+  },
+  "48f07fb3c04798b57357d1c5aaeb794d874b1bed": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "49ecc50534602e725522d0800672c8c6fa7a9493": {
+    "direction": -1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "4f83ccfdf07a9cfa426b1139428f439063288c59": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "590a4dfe6d622e07ea4469825d099c7bb9b6e78f": {
+    "direction": 1,
+    "confidence": 0.6,
+    "rationale": ""
+  },
+  "5c1a42e3e089db6f1c00670b9958be7de781dc6e": {
+    "direction": 1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "5cf2133bb8c5223d2f9cb963d98cd8a426df8702": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "60afc4153f20c1be90178f2e0ff08f79eb6104fe": {
+    "direction": -1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "65b1eb65a1e701fd7f26079d9a21e7540a3d669c": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "6843799bbaa9d4b095e5d7c5d0225c7a7cc1aa98": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "6bd92883df70a7518ded552f0cfa91af39a98133": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "6d80ec5e8985647bd9571c1fa5e12e7b614f5d57": {
+    "direction": -1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "77bc97eb58fe31eee5edfe6a653696ec788697e5": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "7892cad1b3524ceff896b235a0b0207d370dc29c": {
+    "direction": -1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "7def0e43030512077f6318ed9c6761177e278a67": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "80f921b4096651302983b6ec964bd32cad42a163": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "9662f406bcadfb3f7467e8967bbdbf3f7f53ef49": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "9b72c7277845be5b6fc42f44a407f4a2f6676eda": {
+    "direction": 1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "9de3f0562c0cf25ef14aae4ab3a22efe5c24ac9f": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "b1a86b0bef4de4cb3e67ec23da7ce74b3235ffa2": {
+    "direction": 1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "b29aa485312d8cbec33f0eba53500a8c62ee7839": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "c029ac48fe901c098bacebbe12ec822dfec0272f": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "c9367c759e75d451e0043f9090244c5a65638cd1": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "c96537a305f35e5dd72225c4dd5b2c10bb3aa817": {
+    "direction": -1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "ccee5bd3f9026f5d537736b662d43d6f1dd59339": {
+    "direction": -1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "cdf83c3cfa487744ad1f830382da567fd67de332": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "d7757194a87e5bfb911cec17672517f75720a97d": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "d925d38c4e344d77eb9f5ef2385eefb6e09cf2a6": {
+    "direction": 0,
+    "confidence": 0.5,
+    "rationale": ""
+  },
+  "dc9f3246e2d1856ef97bcdf5bbc64777921d9d4d": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "dfacb1af337421b7fba99ab2606ab6ee111bbbb3": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "e361c67c91fdd9064dc4276bcdc67663f5cb12de": {
+    "direction": 1,
+    "confidence": 0.75,
+    "rationale": ""
+  },
+  "e550f3356b34b2c1ee948a1ec2f683560aacde96": {
+    "direction": 0,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "e6c9844215546c0f8cda6eb8136587ff639288bd": {
+    "direction": -1,
+    "confidence": 0.3,
+    "rationale": ""
+  },
+  "e9ba69037052013f6140dccfc4d6d4c8155837ac": {
+    "direction": -1,
+    "confidence": 0.4,
+    "rationale": ""
+  },
+  "f01564db8037fa4b1813e575914664589c697093": {
+    "direction": 1,
+    "confidence": 0.3,
+    "rationale": ""
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "protocol": "walkforward.py protocol: 5 anchored folds, starts=linspace(0.45,0.78,5), test_frac=0.18, hold=3, RobustFusionTrader refit per fold, net 10bps",
+  "clean_recipe": "per-fold directed edges rebuilt from prices.iloc[:i_tr] (pct_change().dropna(), lag-1 cc, topk=6, min_w=0.05)",
+  "clean": [
+    {
+      "fold": 0,
+      "i_tr": 217,
+      "i_te": 304,
+      "train_end": "2022-11-25",
+      "test_span": [
+        "2022-11-28",
+        "2023-04-06"
+      ],
+      "n_directed_edges": 180,
+      "sc_earl": {
+        "sharpe": -0.6671,
+        "hit": 0.4824,
+        "n": 1548,
+        "n_traded": 340
+      },
+      "graph_only": {
+        "sharpe": -3.218,
+        "hit": 0.4793,
+        "n": 1548,
+        "n_traded": 1548
+      },
+      "llm_only": {
+        "sharpe": 2.6818,
+        "hit": 0.4932,
+        "n": 1548,
+        "n_traded": 442
+      }
+    },
+    {
+      "fold": 1,
+      "i_tr": 257,
+      "i_te": 344,
+      "train_end": "2023-01-30",
+      "test_span": [
+        "2023-01-31",
+        "2023-06-06"
+      ],
+      "n_directed_edges": 180,
+      "sc_earl": {
+        "sharpe": -1.961,
+        "hit": 0.4941,
+        "n": 2017,
+        "n_traded": 423
+      },
+      "graph_only": {
+        "sharpe": -5.9397,
+        "hit": 0.466,
+        "n": 2017,
+        "n_traded": 2017
+      },
+      "llm_only": {
+        "sharpe": -0.7846,
+        "hit": 0.4436,
+        "n": 2017,
+        "n_traded": 665
+      }
+    },
+    {
+      "fold": 2,
+      "i_tr": 297,
+      "i_te": 384,
+      "train_end": "2023-03-27",
+      "test_span": [
+        "2023-03-28",
+        "2023-08-03"
+      ],
+      "n_directed_edges": 180,
+      "sc_earl": {
+        "sharpe": 2.9005,
+        "hit": 0.5069,
+        "n": 2018,
+        "n_traded": 434
+      },
+      "graph_only": {
+        "sharpe": 1.6716,
+        "hit": 0.5005,
+        "n": 2018,
+        "n_traded": 2018
+      },
+      "llm_only": {
+        "sharpe": -1.7275,
+        "hit": 0.4637,
+        "n": 2018,
+        "n_traded": 619
+      }
+    },
+    {
+      "fold": 3,
+      "i_tr": 337,
+      "i_te": 424,
+      "train_end": "2023-05-26",
+      "test_span": [
+        "2023-05-29",
+        "2023-09-28"
+      ],
+      "n_directed_edges": 178,
+      "sc_earl": {
+        "sharpe": 1.4332,
+        "hit": 0.5098,
+        "n": 1703,
+        "n_traded": 357
+      },
+      "graph_only": {
+        "sharpe": 0.7709,
+        "hit": 0.5062,
+        "n": 1703,
+        "n_traded": 1703
+      },
+      "llm_only": {
+        "sharpe": -2.5733,
+        "hit": 0.5051,
+        "n": 1703,
+        "n_traded": 491
+      }
+    },
+    {
+      "fold": 4,
+      "i_tr": 377,
+      "i_te": 464,
+      "train_end": "2023-07-25",
+      "test_span": [
+        "2023-07-26",
+        "2023-12-01"
+      ],
+      "n_directed_edges": 176,
+      "sc_earl": {
+        "sharpe": -0.5251,
+        "hit": 0.5119,
+        "n": 1388,
+        "n_traded": 293
+      },
+      "graph_only": {
+        "sharpe": -5.5121,
+        "hit": 0.4777,
+        "n": 1388,
+        "n_traded": 1388
+      },
+      "llm_only": {
+        "sharpe": -1.9199,
+        "hit": 0.4526,
+        "n": 1388,
+        "n_traded": 506
+      }
+    }
+  ],
+  "clean_summary": {
+    "n_folds": 5,
+    "scearl_mean": 0.2361,
+    "graph_mean": -2.4455,
+    "llm_mean": -0.8647,
+    "scearl_beats_graph": "5/5",
+    "scearl_beats_llm": "3/5",
+    "mean_gap_vs_graph": 2.6816
+  },
+  "orig": [
+    {
+      "fold": 0,
+      "i_tr": 217,
+      "i_te": 304,
+      "train_end": "2022-11-25",
+      "test_span": [
+        "2022-11-28",
+        "2023-04-06"
+      ],
+      "n_directed_edges": 169,
+      "sc_earl": {
+        "sharpe": 7.783,
+        "hit": 0.5474,
+        "n": 1549,
+        "n_traded": 327
+      },
+      "graph_only": {
+        "sharpe": 3.7665,
+        "hit": 0.4964,
+        "n": 1549,
+        "n_traded": 1549
+      },
+      "llm_only": {
+        "sharpe": 3.3374,
+        "hit": 0.5378,
+        "n": 1549,
+        "n_traded": 437
+      }
+    },
+    {
+      "fold": 1,
+      "i_tr": 257,
+      "i_te": 344,
+      "train_end": "2023-01-30",
+      "test_span": [
+        "2023-01-31",
+        "2023-06-06"
+      ],
+      "n_directed_edges": 169,
+      "sc_earl": {
+        "sharpe": 8.6236,
+        "hit": 0.5468,
+        "n": 1910,
+        "n_traded": 406
+      },
+      "graph_only": {
+        "sharpe": 1.8821,
+        "hit": 0.4942,
+        "n": 1910,
+        "n_traded": 1910
+      },
+      "llm_only": {
+        "sharpe": -1.3675,
+        "hit": 0.4516,
+        "n": 1910,
+        "n_traded": 640
+      }
+    },
+    {
+      "fold": 2,
+      "i_tr": 297,
+      "i_te": 384,
+      "train_end": "2023-03-27",
+      "test_span": [
+        "2023-03-28",
+        "2023-08-03"
+      ],
+      "n_directed_edges": 169,
+      "sc_earl": {
+        "sharpe": 9.6425,
+        "hit": 0.55,
+        "n": 1961,
+        "n_traded": 420
+      },
+      "graph_only": {
+        "sharpe": 1.9408,
+        "hit": 0.5059,
+        "n": 1961,
+        "n_traded": 1961
+      },
+      "llm_only": {
+        "sharpe": -1.6399,
+        "hit": 0.4639,
+        "n": 1961,
+        "n_traded": 610
+      }
+    },
+    {
+      "fold": 3,
+      "i_tr": 337,
+      "i_te": 424,
+      "train_end": "2023-05-26",
+      "test_span": [
+        "2023-05-29",
+        "2023-09-28"
+      ],
+      "n_directed_edges": 169,
+      "sc_earl": {
+        "sharpe": 5.095,
+        "hit": 0.5403,
+        "n": 1632,
+        "n_traded": 335
+      },
+      "graph_only": {
+        "sharpe": 0.2314,
+        "hit": 0.5012,
+        "n": 1632,
+        "n_traded": 1632
+      },
+      "llm_only": {
+        "sharpe": -2.2572,
+        "hit": 0.4883,
+        "n": 1632,
+        "n_traded": 469
+      }
+    },
+    {
+      "fold": 4,
+      "i_tr": 377,
+      "i_te": 464,
+      "train_end": "2023-07-25",
+      "test_span": [
+        "2023-07-26",
+        "2023-12-01"
+      ],
+      "n_directed_edges": 169,
+      "sc_earl": {
+        "sharpe": 0.7371,
+        "hit": 0.5071,
+        "n": 1363,
+        "n_traded": 280
+      },
+      "graph_only": {
+        "sharpe": -4.9544,
+        "hit": 0.4916,
+        "n": 1363,
+        "n_traded": 1363
+      },
+      "llm_only": {
+        "sharpe": -1.5016,
+        "hit": 0.4567,
+        "n": 1363,
+        "n_traded": 497
+      }
+    }
+  ],
+  "orig_summary": {
+    "n_folds": 5,
+    "scearl_mean": 6.3762,
+    "graph_mean": 0.5733,
+    "llm_mean": -0.6858,
+    "scearl_beats_graph": "5/5",
+    "scearl_beats_llm": "5/5",
+    "mean_gap_vs_graph": 5.803
+  }
+}

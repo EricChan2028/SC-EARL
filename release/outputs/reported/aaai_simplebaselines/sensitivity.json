@@ -1,0 +1,56 @@
+{
+  "by_C_at_k452": {
+    "0.001": {
+      "net_sharpe": 3.01,
+      "hit": 0.58,
+      "traded": 452
+    },
+    "0.01": {
+      "net_sharpe": 3.63,
+      "hit": 0.586,
+      "traded": 452
+    },
+    "0.1": {
+      "net_sharpe": 3.73,
+      "hit": 0.591,
+      "traded": 452
+    },
+    "1.0": {
+      "net_sharpe": 3.73,
+      "hit": 0.591,
+      "traded": 452
+    },
+    "10.0": {
+      "net_sharpe": 3.8,
+      "hit": 0.591,
+      "traded": 452
+    }
+  },
+  "by_k_at_C10": {
+    "200": {
+      "net_sharpe": 3.89,
+      "hit": 0.63,
+      "traded": 200
+    },
+    "300": {
+      "net_sharpe": 3.84,
+      "hit": 0.607,
+      "traded": 300
+    },
+    "452": {
+      "net_sharpe": 3.8,
+      "hit": 0.591,
+      "traded": 452
+    },
+    "600": {
+      "net_sharpe": 2.41,
+      "hit": 0.542,
+      "traded": 600
+    },
+    "900": {
+      "net_sharpe": 2.38,
+      "hit": 0.511,
+      "traded": 900
+    }
+  }
+}

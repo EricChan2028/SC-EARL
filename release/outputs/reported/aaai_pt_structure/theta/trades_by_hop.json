@@ -1,0 +1,22 @@
+{
+  "note": "post-hoc breakdown of the theta=0/gamma=0.6/pf=0.5 pretest baseline (472 trades) by hop; same pipeline as scripts/aaai_pt_theta.py run_one",
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "total_traded": 472,
+  "by_hop": {
+    "1": {
+      "candidates": 486,
+      "traded": 472,
+      "mean_traded_pnl_bps": 8.14
+    },
+    "2": {
+      "candidates": 1103,
+      "traded": 0,
+      "mean_traded_pnl_bps": null
+    },
+    "3": {
+      "candidates": 590,
+      "traded": 0,
+      "mean_traded_pnl_bps": null
+    }
+  }
+}

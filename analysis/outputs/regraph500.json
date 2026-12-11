@@ -1,0 +1,46 @@
+{
+ "n_days": 1942,
+ "n_stocks": 500,
+ "first_test": "2023-12-29",
+ "pretest_rows": 1456,
+ "pretest": {
+  "topk": 8,
+  "minw": 0.0,
+  "n_mine": 4000,
+  "n_released": 4000,
+  "n_common": 4000,
+  "set_equal": true,
+  "relation_flips": 0,
+  "max_weight_absdiff": 5.06544195949532e-07
+ },
+ "full_sample": {
+  "topk": 8,
+  "minw": 0.0,
+  "n_mine": 4000,
+  "n_released": 4000,
+  "n_common": 4000,
+  "set_equal": true,
+  "relation_flips": 0,
+  "max_weight_absdiff": 6.998379416395251e-07
+ },
+ "leak_mechanism": {
+  "only_full_sample": {
+   "n": 1951,
+   "mean_abs_test_C": 0.10660457170136524,
+   "sign_agree_test": 0.9964120963608406
+  },
+  "only_pretest": {
+   "n": 1951,
+   "mean_abs_test_C": 0.03848793876125515,
+   "sign_agree_test": 0.3654536135315223
+  },
+  "in_both": {
+   "n": 2049,
+   "mean_abs_test_C": 0.05435436285319376,
+   "sign_agree_test": 0.8257686676427526
+  }
+ },
+ "jaccard_pretest_vs_full": 0.34431188035624266,
+ "corr_testC_pretestC_allpairs": 0.08034694602708611,
+ "corr_testC_fullC_allpairs": 0.5030822074706948
+}

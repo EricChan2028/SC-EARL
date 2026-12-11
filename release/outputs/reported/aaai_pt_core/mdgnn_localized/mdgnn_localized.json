@@ -1,0 +1,65 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "protocol": "scearl.gnn_baseline.train_eval_mdgnn_localized reused VERBATIM (the reviewer-Q7 function behind the leaky-graph -1.32, outputs/mdgnn_loc.log); pretest spec, identical decision stream, hold=3, net 10bps, seed 2026; plain MDGNN quoted from outputs/aaai_pt_core/significance/report.json, not re-run",
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "fusion_params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+  },
+  "metrics": {
+    "MDGNN (pretest, quoted)": {
+      "ann_return": -0.19711864839441695,
+      "sharpe": -4.0737316336128195,
+      "max_drawdown": -0.11017352311305902,
+      "calmar": -1.789165335035592,
+      "hit_rate": 0.4768242312987609,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "MDGNN-localized (pretest)": {
+      "ann_return": -0.06897500974035642,
+      "sharpe": -1.5118599612956114,
+      "max_drawdown": -0.04303675338612447,
+      "calmar": -1.6027001181969278,
+      "hit_rate": 0.45892611289582375,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "SC-EARL (pretest, sanity)": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    }
+  },
+  "action_mix_localized": {
+    "1": 727,
+    "2": 1452
+  },
+  "leaky_graph_twins": {
+    "MDGNN-localized": -1.321,
+    "MDGNN (leaky headline, significance_real)": -2.772,
+    "MDGNN (REVISION_RESULTS.md sec E same-run twin)": -1.2,
+    "note": "REVISION_RESULTS.md section E lists plain MDGNN -1.20 from its own re-run; the paper's leaky headline plain MDGNN is -2.77 (outputs/significance_real/report.json)"
+  },
+  "localized_train_eval_sec": 193.8,
+  "runtime_sec": 196.4
+}

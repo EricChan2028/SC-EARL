@@ -1,0 +1,1061 @@
+{
+ "000338": {
+  "date": "2023-12-01",
+  "sign": -1,
+  "magnitude": 0.067114,
+  "targets": [
+   {
+    "target": "000301",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000338",
+    "phi": -0.0042693765732,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.01302606347952373,
+     -0.027054142623250677,
+     -0.027054142623250677
+    ]
+   },
+   {
+    "target": "000425",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000338",
+    "phi": -0.004076209058399999,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.016216218487172585,
+     -0.041441440305963084,
+     -0.04684684457589028
+    ]
+   },
+   {
+    "target": "000876",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000338",
+    "phi": -0.004027605099599999,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.017543865018575966,
+     0.010964910731821043,
+     0.04605263292131068
+    ]
+   },
+   {
+    "target": "000568",
+    "hop": 1,
+    "relation": "buys_from",
+    "parent": "000338",
+    "phi": 0.0036849210155999994,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=1; link_strength=low",
+    "kappa": 0.45,
+    "d": -1,
+    "rationale": "SOURCE is a customer of TARGET (buys_from), so SOURCE's production halt likely reduces near-term orders for TARGET, pres",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.017673267266615555,
+     -0.046485148582483315,
+     -0.0521287128186847
+    ]
+   },
+   {
+    "target": "000408",
+    "hop": 1,
+    "relation": "buys_from",
+    "parent": "000338",
+    "phi": 0.0035453507411999994,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=1; link_strength=low",
+    "kappa": 0.45,
+    "d": -1,
+    "rationale": "SOURCE is a customer of TARGET (buys_from), so SOURCE's production halt likely reduces near-term orders for TARGET, pres",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.007115947021568925,
+     -0.012138973396431552,
+     0.0020929206467059647
+    ]
+   },
+   {
+    "target": "000708",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000338",
+    "phi": -0.0035280353291999994,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.0007087102810142687,
+     -0.017009207001432936,
+     -0.04110558803838216
+    ]
+   },
+   {
+    "target": "000858",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000425",
+    "phi": 0.0003270400054603982,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009238502904622803,
+     -0.030840296086551255,
+     -0.021126282266411556
+    ]
+   },
+   {
+    "target": "000596",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000301",
+    "phi": 0.0003041917123591943,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.036504992308928674,
+     -0.05836852302575524,
+     -0.054106318142295495
+    ]
+   },
+   {
+    "target": "000792",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000301",
+    "phi": 0.0002325143749690837,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.0031269633725422574,
+     -0.022514080037981055,
+     0.013133199963983433
+    ]
+   },
+   {
+    "target": "000661",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000568",
+    "phi": 0.0002285888978832828,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.03127950104912103,
+     -0.03813959347668383,
+     -0.03883189559703715
+    ]
+   },
+   {
+    "target": "000157",
+    "hop": 2,
+    "relation": "same_industry",
+    "parent": "000425",
+    "phi": -0.00022011528915359994,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=same_industry; hop=2; link_strength=low",
+    "kappa": 0.25,
+    "d": 0,
+    "rationale": "Production halt at a source firm in the same industry exerts weak spillover to a target firm two hops away with low link",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.007812499632408931,
+     -0.009374998568329462,
+     -0.009374998568329462
+    ]
+   },
+   {
+    "target": "000807",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000425",
+    "phi": -0.00021190203078855357,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.061863740905072184,
+     -0.0845732140995451,
+     -0.0798747162211848
+    ]
+   },
+   {
+    "target": "000776",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000408",
+    "phi": 0.00019011857259067266,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.005513448056371439,
+     -0.019297045520624834,
+     -0.01998622369308689
+    ]
+   },
+   {
+    "target": "000895",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000425",
+    "phi": -0.0001897302962891596,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.0,
+     -0.004240554264496987,
+     -0.0007710090290500293
+    ]
+   },
+   {
+    "target": "000617",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.0001247628009619012,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.003514940250970766,
+     -0.024604581756795252,
+     -0.029876992133251457
+    ]
+   },
+   {
+    "target": "000768",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000408",
+    "phi": 0.00012335565736304596,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.009107469472400043,
+     -0.018670306082111843,
+     0.0009107476142198312
+    ]
+   },
+   {
+    "target": "000166",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000568",
+    "phi": -0.00012206846232485307,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.0043668608858806746,
+     -0.01746715782899244,
+     -0.024017449157813564
+    ]
+   },
+   {
+    "target": "000002",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.00012191947286578758,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.019298245477000764,
+     -0.05350877187263248,
+     -0.04824561401526872
+    ]
+   },
+   {
+    "target": "000651",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000408",
+    "phi": -3.9749583617619105e-05,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.009230769230769154,
+     -0.0009230769427194252,
+     -0.0024615383829681425
+    ]
+   },
+   {
+    "target": "000625",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000301",
+    "phi": -3.864477259200776e-05,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.004171010901923511,
+     -0.007820650682023866,
+     0.006777889804004955
+    ]
+   },
+   {
+    "target": "000538",
+    "hop": 3,
+    "relation": "supplies_to",
+    "parent": "000625",
+    "phi": 5.831735590099462e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.012909631988743064,
+     -0.02105263135187796,
+     -0.02661370372894789
+    ]
+   },
+   {
+    "target": "000938",
+    "hop": 3,
+    "relation": "supplies_to",
+    "parent": "000661",
+    "phi": 5.511246363253985e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.006196381517887262,
+     -0.06339371207800892,
+     -0.0648236493825528
+    ]
+   },
+   {
+    "target": "000630",
+    "hop": 3,
+    "relation": "supplies_to",
+    "parent": "000807",
+    "phi": -5.0179028120740615e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.013114748303634682,
+     -0.009836064819985113,
+     -0.0032786978526855304
+    ]
+   },
+   {
+    "target": "000063",
+    "hop": 3,
+    "relation": "buys_from",
+    "parent": "000792",
+    "phi": -3.1140649872551794e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.013771998793799756,
+     -0.040550881119702065,
+     -0.03557765965748272
+    ]
+   },
+   {
+    "target": "000786",
+    "hop": 3,
+    "relation": "buys_from",
+    "parent": "000807",
+    "phi": 3.1136986117044837e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009540326327502124,
+     -0.01951431125168923,
+     -0.019080657588324446
+    ]
+   },
+   {
+    "target": "000725",
+    "hop": 3,
+    "relation": "supplies_to",
+    "parent": "000617",
+    "phi": -1.3690675879684867e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.002583953129639438,
+     -0.02067183195200406,
+     -0.002583953129639438
+    ]
+   },
+   {
+    "target": "000100",
+    "hop": 3,
+    "relation": "buys_from",
+    "parent": "000768",
+    "phi": -1.3482546375371374e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009569352163985578,
+     -0.021531042368967523,
+     -0.014354028245978312
+    ]
+   },
+   {
+    "target": "000333",
+    "hop": 3,
+    "relation": "same_industry",
+    "parent": "000651",
+    "phi": -1.2878865092108588e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=same_industry; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at a source firm in the same industry has weak spillover to a target firm three hops away with low link ",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009099897933491197,
+     -0.02631058126035668,
+     -0.02710187824405197
+    ]
+   }
+  ]
+ },
+ "000876": {
+  "date": "2023-12-01",
+  "sign": -1,
+  "magnitude": 0.088,
+  "targets": [
+   {
+    "target": "000807",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.007137134399999998,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.061863740905072184,
+     -0.0845732140995451,
+     -0.0798747162211848
+    ]
+   },
+   {
+    "target": "000617",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.004543281599999999,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.003514940250970766,
+     -0.024604581756795252,
+     -0.029876992133251457
+    ]
+   },
+   {
+    "target": "000002",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.004439740799999999,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.019298245477000764,
+     -0.05350877187263248,
+     -0.04824561401526872
+    ]
+   },
+   {
+    "target": "000408",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.0042771167999999995,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.007115947021568925,
+     -0.012138973396431552,
+     0.0020929206467059647
+    ]
+   },
+   {
+    "target": "000708",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.004128695999999999,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.0007087102810142687,
+     -0.017009207001432936,
+     -0.04110558803838216
+    ]
+   },
+   {
+    "target": "000792",
+    "hop": 1,
+    "relation": "supplies_to",
+    "parent": "000876",
+    "phi": -0.0037186512,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=1; link_strength=low",
+    "kappa": 0.4,
+    "d": -1,
+    "rationale": "SOURCE's production halt disrupts supply to TARGET, potentially causing input shortages, production delays, or cost incr",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.0031269633725422574,
+     -0.022514080037981055,
+     0.013133199963983433
+    ]
+   },
+   {
+    "target": "000568",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000617",
+    "phi": 0.00045008622393292796,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.017673267266615555,
+     -0.046485148582483315,
+     -0.0521287128186847
+    ]
+   },
+   {
+    "target": "000768",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000807",
+    "phi": -0.00044116501077158386,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.009107469472400043,
+     -0.018670306082111843,
+     0.0009107476142198312
+    ]
+   },
+   {
+    "target": "000895",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000807",
+    "phi": -0.0003890970164125439,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.0,
+     -0.004240554264496987,
+     -0.0007710090290500293
+    ]
+   },
+   {
+    "target": "000063",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000807",
+    "phi": 0.0003169502653933439,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.013771998793799756,
+     -0.040550881119702065,
+     -0.03557765965748272
+    ]
+   },
+   {
+    "target": "000301",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000408",
+    "phi": -0.000310426249459392,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.01302606347952373,
+     -0.027054142623250677,
+     -0.027054142623250677
+    ]
+   },
+   {
+    "target": "000651",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000408",
+    "phi": -0.00029893132850169595,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.009230769230769154,
+     -0.0009230769427194252,
+     -0.0024615383829681425
+    ]
+   },
+   {
+    "target": "000630",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000807",
+    "phi": -0.00028168242530630396,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.013114748303634682,
+     -0.009836064819985113,
+     -0.0032786978526855304
+    ]
+   },
+   {
+    "target": "000661",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000408",
+    "phi": -0.000254317970275776,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.03127950104912103,
+     -0.03813959347668383,
+     -0.03883189559703715
+    ]
+   },
+   {
+    "target": "000625",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000408",
+    "phi": -0.00024178178429222393,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.004171010901923511,
+     -0.007820650682023866,
+     0.006777889804004955
+    ]
+   },
+   {
+    "target": "000786",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000807",
+    "phi": 0.00017478899242675196,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009540326327502124,
+     -0.01951431125168923,
+     -0.019080657588324446
+    ]
+   },
+   {
+    "target": "000776",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000002",
+    "phi": 0.00015099759081158392,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.005513448056371439,
+     -0.019297045520624834,
+     -0.01998622369308689
+    ]
+   },
+   {
+    "target": "000166",
+    "hop": 2,
+    "relation": "buys_from",
+    "parent": "000002",
+    "phi": 0.00014057107320959996,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=2; link_strength=low",
+    "kappa": 0.35,
+    "d": -1,
+    "rationale": "SOURCE's production halt reduces its demand for TARGET's goods (since SOURCE buys_from TARGET), implying lower future or",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.0043668608858806746,
+     -0.01746715782899244,
+     -0.024017449157813564
+    ]
+   },
+   {
+    "target": "000725",
+    "hop": 2,
+    "relation": "supplies_to",
+    "parent": "000617",
+    "phi": -0.00014004992648275195,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=2; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE (a supplier to an intermediate firm) propagates two hops to TARGET via a weak supply-chain lin",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.002583953129639438,
+     -0.02067183195200406,
+     -0.002583953129639438
+    ]
+   },
+   {
+    "target": "000858",
+    "hop": 3,
+    "relation": "buys_from",
+    "parent": "000630",
+    "phi": 2.5366951850943836e-05,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009238502904622803,
+     -0.030840296086551255,
+     -0.021126282266411556
+    ]
+   },
+   {
+    "target": "000596",
+    "hop": 3,
+    "relation": "same_industry",
+    "parent": "000568",
+    "phi": 2.368451350583481e-05,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=same_industry; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at a source firm in the same industry has weak spillover to a target firm three hops away with low link ",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.036504992308928674,
+     -0.05836852302575524,
+     -0.054106318142295495
+    ]
+   },
+   {
+    "target": "000938",
+    "hop": 3,
+    "relation": "supplies_to",
+    "parent": "000768",
+    "phi": -1.0916440687605624e-05,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.006196381517887262,
+     -0.06339371207800892,
+     -0.0648236493825528
+    ]
+   },
+   {
+    "target": "000538",
+    "hop": 3,
+    "relation": "supplies_to",
+    "parent": "000786",
+    "phi": -5.986841579758226e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.012909631988743064,
+     -0.02105263135187796,
+     -0.02661370372894789
+    ]
+   },
+   {
+    "target": "000333",
+    "hop": 3,
+    "relation": "supplies_to",
+    "parent": "000786",
+    "phi": -5.9842712646721736e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=supplies_to; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Production halt at SOURCE affects its direct customers (hop=1), but spillover attenuates sharply with distance; hop=3 im",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009099897933491197,
+     -0.02631058126035668,
+     -0.02710187824405197
+    ]
+   },
+   {
+    "target": "000001",
+    "hop": 3,
+    "relation": "buys_from",
+    "parent": "000630",
+    "phi": 4.664559557399283e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.0031055906537341693,
+     -0.018633540961227713,
+     -0.016563147192071637
+    ]
+   },
+   {
+    "target": "000338",
+    "hop": 3,
+    "relation": "buys_from",
+    "parent": "000063",
+    "phi": -2.2334909633270075e-06,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom",
+    "g": -1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     0.012949640539670737,
+     0.008633092570862644,
+     0.01438848649585367
+    ]
+   },
+   {
+    "target": "000100",
+    "hop": 3,
+    "relation": "buys_from",
+    "parent": "000768",
+    "phi": 2.8423477533026684e-07,
+    "bucket": "low",
+    "payload": "event=production_halt; relation=buys_from; hop=3; link_strength=low",
+    "kappa": 0.2,
+    "d": 0,
+    "rationale": "Hop=3 implies indirect supply-chain linkage (e.g., SOURCE → Tier-1 customer → Tier-2 supplier → TARGET), diluting econom",
+    "g": 1,
+    "cum_ret_t_to_t3": [
+     0.0,
+     -0.009569352163985578,
+     -0.021531042368967523,
+     -0.014354028245978312
+    ]
+   }
+  ]
+ }
+}

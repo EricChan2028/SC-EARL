@@ -1,0 +1,12 @@
+{
+  "pretest_end": "2023-07-05",
+  "first_test": "2023-07-06",
+  "n_days_used": 363,
+  "n_directed_clean": 175,
+  "n_directed_orig": 169,
+  "jaccard": 0.6150234741784038,
+  "counts": {
+    "supplies_to": 92,
+    "buys_from": 83
+  }
+}

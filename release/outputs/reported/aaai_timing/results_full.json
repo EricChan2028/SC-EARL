@@ -1,0 +1,120 @@
+{
+  "config": "configs/aaai_timing_full.yaml",
+  "universe": {
+    "n_stocks": 500,
+    "n_events": 10000,
+    "n_edges": 5366,
+    "n_days": 1942
+  },
+  "splits": {
+    "train": [
+      "2018-01-02",
+      "2022-10-21"
+    ],
+    "test": [
+      "2023-12-29",
+      "2025-12-31"
+    ]
+  },
+  "stream": {
+    "train": 1599905,
+    "test": 901950
+  },
+  "hold_days": 3,
+  "txn_cost": 0.001,
+  "definition": {
+    "same_day": "fwd = P[t0+H]/P[t0]-1, entry event-day close",
+    "delayed": "fwd = P[t0+1+H]/P[t0+1]-1, entry NEXT trading-day close, same H"
+  },
+  "results": {
+    "same_day": {
+      "SC-EARL": {
+        "ann_return": 0.017828,
+        "sharpe": 5.811321,
+        "max_drawdown": -0.002678,
+        "calmar": 6.656358,
+        "hit_rate": 0.540834,
+        "n": 901950,
+        "n_traded": 25616
+      },
+      "GraphOnly": {
+        "ann_return": 0.052043,
+        "sharpe": 1.353464,
+        "max_drawdown": -0.113577,
+        "calmar": 0.458217,
+        "hit_rate": 0.50875,
+        "n": 901950,
+        "n_traded": 901950
+      }
+    },
+    "delayed": {
+      "SC-EARL": {
+        "ann_return": 0.0063,
+        "sharpe": 2.123735,
+        "max_drawdown": -0.003441,
+        "calmar": 1.830787,
+        "hit_rate": 0.463304,
+        "n": 901950,
+        "n_traded": 25616
+      },
+      "SC-EARL (same-day-fit policy, delayed fill)": {
+        "ann_return": 0.0063,
+        "sharpe": 2.123735,
+        "max_drawdown": -0.003441,
+        "calmar": 1.830787,
+        "hit_rate": 0.463304,
+        "n": 901950,
+        "n_traded": 25616
+      },
+      "GraphOnly": {
+        "ann_return": -0.007284,
+        "sharpe": -0.180925,
+        "max_drawdown": -0.110067,
+        "calmar": -0.066176,
+        "hit_rate": 0.485475,
+        "n": 901950,
+        "n_traded": 901950
+      }
+    }
+  },
+  "fusion_params": {
+    "same_day": {
+      "graph_sign": 1.0,
+      "imp_gate": 0.4,
+      "conflict_cut": 1.0,
+      "conflict_conf": 0.3,
+      "mom_tilt": 0.0
+    },
+    "delayed": {
+      "graph_sign": 1.0,
+      "imp_gate": 0.4,
+      "conflict_cut": 1.0,
+      "conflict_conf": 0.3,
+      "mom_tilt": 0.0
+    }
+  },
+  "label_diagnostics": {
+    "corr_same_vs_delayed_test_fwd": 0.6236,
+    "overlap_note": "H=3 windows share 2 of 3 days; entry shifted by one close"
+  },
+  "deployed_policy_per_trade_gross": {
+    "same_day_fwd": {
+      "mean_bps": 106.94,
+      "se_bps": 4.45,
+      "n": 25616
+    },
+    "delayed_fwd": {
+      "mean_bps": -45.81,
+      "se_bps": 4.31,
+      "n": 25616
+    },
+    "day1_move_conceded": {
+      "mean_bps": 132.89,
+      "se_bps": 2.51,
+      "n": 25616
+    },
+    "note": "gross directional return per traded decision (before 10bps cost), deployed same-day-fit SC-EARL trade set"
+  },
+  "action_agreement_scearl_same_vs_delayed": 1.0,
+  "runtime_sec": 453.3
+}

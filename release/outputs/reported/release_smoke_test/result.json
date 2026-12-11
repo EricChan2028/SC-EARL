@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "expected": {
+    "sharpe": 1.4364,
+    "n_traded": 472,
+    "hit_rate": 0.5148
+  },
+  "got": {
+    "sharpe": 1.436426,
+    "n_traded": 472,
+    "hit_rate": 0.514831,
+    "frozen_entries": 4135,
+    "provider": "frozen"
+  }
+}

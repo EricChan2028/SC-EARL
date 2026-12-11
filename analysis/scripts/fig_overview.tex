@@ -1,0 +1,317 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage{fontawesome5}
+\usetikzlibrary{arrows.meta,calc,backgrounds,shapes.arrows,shapes.geometric,decorations.pathreplacing,shadings}
+
+% ---- palette sampled pixel by pixel from the reference figure; no greys anywhere ----
+\definecolor{AFill}{HTML}{DAEEF2}    \definecolor{BFill}{HTML}{FFEADE}
+\definecolor{LegFill}{HTML}{B6DEEA}  \definecolor{Gold}{HTML}{FFC000}
+\definecolor{OrOut}{HTML}{E86600}    \definecolor{OrIn}{HTML}{F9BF8E}
+\definecolor{LyFill}{HTML}{FAC699}   \definecolor{LyBd}{HTML}{FF1900}
+\definecolor{Wf}{HTML}{F69D55}       \definecolor{Wb}{HTML}{EC6D04}
+\definecolor{Uf}{HTML}{FAD6BA}       \definecolor{Ub}{HTML}{F8B37D}
+\definecolor{Sf}{HTML}{AEDAE6}       \definecolor{Sb}{HTML}{006DC1}
+\definecolor{Vf}{HTML}{CAFFCA}       \definecolor{Vb}{HTML}{008200}
+\definecolor{Pk}{HTML}{FFB6C2}       \definecolor{PkBar}{HTML}{FFCECE}
+\definecolor{Rd}{HTML}{FF0000}       \definecolor{RdT}{HTML}{EE0000}
+\definecolor{Bl}{HTML}{187EC8}       \definecolor{BlT}{HTML}{0060BC}
+\definecolor{Navy}{HTML}{001E5F}     \definecolor{Pu}{HTML}{7030A0}
+\definecolor{OrDash}{HTML}{EB7D20}   \definecolor{ArPk}{HTML}{F2DEDA}
+\definecolor{ArBl}{HTML}{DCEEF9}     \definecolor{DkRed}{HTML}{A50000}
+\definecolor{DkGrn}{HTML}{005A00}    \definecolor{Snow}{HTML}{5B9BD5}
+
+\tikzset{
+  ttl/.style={font=\small\bfseries\itshape},
+  dsh/.style={dash pattern=on 5pt off 2.6pt,line width=.9pt},
+  grd/.style={draw=black,line width=.35pt},
+  ogrd/.style={draw=OrDash,line width=.7pt},
+  bigarr/.style={single arrow,line width=.9pt,minimum width=7.6mm,single arrow head extend=1.7mm,
+                 inner sep=1pt,font=\footnotesize\bfseries\itshape},
+  oarr/.style={-{Triangle[length=2.2mm,width=2.4mm]},OrDash,line width=1.6pt},
+  sarr/.style={-{Triangle[length=2mm,width=2mm]},OrDash,line width=1.2pt},
+  badge/.style={circle,fill=white,line width=.95pt,inner sep=0pt},
+  eS/.style={draw=Wb,line width=.85pt,-{Stealth[length=1.6mm,width=1.4mm]}},
+  eB/.style={draw=Sb,line width=.85pt,dash pattern=on 2.6pt off 1.6pt,-{Stealth[length=1.6mm,width=1.4mm]}},
+  eI/.style={draw=Pu,line width=1pt,dotted,-{Stealth[length=1.6mm,width=1.4mm]}},
+  chip/.style={rounded corners=2pt,line width=.7pt,inner xsep=2.5pt,inner ysep=1.2pt,font=\scriptsize},
+}
+\newcommand{\cardfont}{\fontsize{6.5}{7.8}\selectfont}% body text of the B2 cards
+\newcommand{\mygrid}[6][grd]{%
+  \foreach \c in {0,...,#4}{\draw[#1] ({#2+\c*#6},{#3}) -- ({#2+\c*#6},{#3-#5*#6});}%
+  \foreach \r in {0,...,#5}{\draw[#1] ({#2},{#3-\r*#6}) -- ({#2+#4*#6},{#3-\r*#6});}}
+% tiny cross-sectional return bars inside a day box: #1 = y centre, #2..#5 = signed heights
+\newcommand{\minibars}[5]{%
+  \foreach \h [count=\n from 0] in {#2,#3,#4,#5}{
+    \pgfmathsetmacro{\xx}{1.62+\n*0.06}
+    \ifdim\h pt>0pt \def\cc{Wf}\else \def\cc{Sf}\fi
+    \filldraw[fill=\cc,draw=black,line width=.45pt] (\xx,#1) rectangle ++(0.045,\h);}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+%============================== market column ===============================
+\draw[rounded corners=5pt,fill=BFill,draw=Gold,line width=.9pt] (0.06,7.62) rectangle (2.12,8.18);
+\node[font=\footnotesize\bfseries\itshape,text=BlT] at (1.09,7.90) {A-Share Market};
+\draw[rounded corners=6.5pt,fill=white,draw=OrOut,line width=.9pt] (0.06,4.38) rectangle (2.12,7.44);
+\draw[rounded corners=5pt,fill=white,draw=OrIn,line width=.9pt] (0.18,4.50) rectangle (2.00,7.32);
+\foreach \y/\t/\v in {6.92/Day $T$/{\mathbf r_T},5.64/Day 2/{\mathbf r_2},4.92/Day 1/{\mathbf r_1}}{
+  \draw[rounded corners=4.2pt,fill=LyFill,draw=LyBd,line width=1.05pt] (0.25,\y-0.25) rectangle (1.93,\y+0.25);
+  \node[font=\scriptsize\bfseries\itshape,anchor=east] at (1.14,\y) {\t};
+  \node[font=\footnotesize,text=DkRed,anchor=west] at (1.16,\y) {$\v$};}
+\minibars{6.92}{0.13}{-0.10}{0.07}{-0.16}
+\minibars{5.64}{-0.08}{0.15}{-0.12}{0.10}
+\minibars{4.92}{0.10}{0.06}{-0.14}{0.12}
+\node[font=\footnotesize\bfseries] at (1.09,6.32) {$\cdots$};
+\draw[-{Triangle[length=1.6mm,width=1.6mm]},line width=.8pt] (1.09,5.17)--(1.09,5.39);
+\draw[-{Triangle[length=1.6mm,width=1.6mm]},line width=.8pt] (1.09,5.89)--(1.09,6.15);
+\draw[-{Triangle[length=1.6mm,width=1.6mm]},line width=.8pt] (1.09,6.48)--(1.09,6.67);
+\draw[-{Triangle[length=2mm,width=2mm]},line width=.8pt] (2.12,5.95)--(2.34,5.95);
+
+%============================== (A) =========================================
+\fill[AFill,rounded corners=6.2pt] (2.34,4.38) rectangle (6.70,8.20);
+\node[ttl,text=BlT] at (4.52,7.96) {(A) Event Anomaly Detection};
+\begin{scope}[shift={(2.86,7.68)}]
+  \fill[white] (0,0) rectangle (2.64,-1.10);
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,11}{
+    \pgfmathtruncatemacro{\k}{mod(\i*7+\j*3+\i*\j,6)}
+    \ifcase\k \def\cc{white}\or \def\cc{Sf}\or \def\cc{Uf}\or \def\cc{white}\or \def\cc{Wf!60}\or \def\cc{Sf!55}\fi
+    % source row and event column: tint only the empty cells pink, so no colour is blended into grey
+    \pgfmathtruncatemacro{\hl}{(\i==2)||(\j==8)}
+    \ifnum\hl=1 \ifnum\k=0 \def\cc{Pk!50}\fi \ifnum\k=3 \def\cc{Pk!50}\fi \fi
+    \fill[\cc] (\j*0.22,-\i*0.22) rectangle ++(0.22,-0.22);}}
+  \fill[Rd] (8*0.22,-2*0.22) rectangle ++(0.22,-0.22);
+  \mygrid{0}{0}{12}{5}{0.22}
+  \draw[Rd,line width=.7pt] (0,-0.44) rectangle (2.64,-0.66);
+  \draw[Rd,line width=.7pt] (1.76,0) rectangle (1.98,-1.10);
+  \node[font=\footnotesize\itshape,rotate=90] at (-0.2,-0.55) {firms};
+  \node[font=\footnotesize\itshape] at (0.82,-1.30) {days};
+  \draw[-{Triangle[length=1.5mm,width=1.5mm]},line width=.6pt] (1.10,-1.30)--(1.62,-1.30);
+  \node[font=\footnotesize\bfseries\itshape,text=RdT] at (1.87,-1.30) {$t$};
+\end{scope}
+\node[font=\footnotesize\bfseries\itshape,text=RdT] at (5.64,7.13) {$s$};
+\shade[bottom color=Sf,top color=Wf!80,middle color=white] (5.80,6.64) rectangle (5.98,7.68);
+\draw[black,line width=.35pt] (5.80,6.64) rectangle (5.98,7.68);
+\node[font=\footnotesize,anchor=west] at (6.00,7.60) {$+$};
+\node[font=\footnotesize,anchor=west] at (6.00,7.16) {$r$};
+\node[font=\footnotesize,anchor=west] at (6.00,6.72) {$-$};
+\draw[Rd,dsh] (4.73,7.13) circle (0.21);
+\draw[Rd,dsh,line width=.8pt] (4.58,6.98)--(2.52,6.16);
+\draw[Rd,dsh,line width=.8pt] (4.88,6.98)--(6.52,6.16);
+\draw[Rd,dsh,rounded corners=4pt,fill=white] (2.50,4.72) rectangle (6.54,6.16);
+\begin{scope}[shift={(2.71,5.42)},x=0.128cm,y=0.06cm]
+  \fill[Pk!55] plot coordinates {(0,3.08) (1,2.93) (2,2.93) (3,2.92) (4,2.87) (5,3.03) (6,2.99) (7,2.96) (8,2.95) (9,2.86) (10,2.86) (11,2.87) (12,2.92) (13,2.82) (14,2.40) (15,2.40) (16,2.81) (17,2.61) (18,2.45) (19,2.31) (20,2.16) (21,2.22) (22,2.15) (23,2.16) (24,2.09) (25,4.82) (26,4.97) (27,4.93) (28,5.57) (29,5.66)}
+     -- plot coordinates {(29,-6.07) (28,-6.07) (27,-5.86) (26,-5.83) (25,-5.77) (24,-2.08) (23,-2.29) (22,-2.23) (21,-2.39) (20,-2.20) (19,-2.28) (18,-2.33) (17,-2.39) (16,-2.44) (15,-2.36) (14,-2.36) (13,-2.99) (12,-3.33) (11,-3.36) (10,-3.39) (9,-3.42) (8,-3.43) (7,-3.49) (6,-3.49) (5,-3.88) (4,-3.96) (3,-3.87) (2,-3.87) (1,-3.87) (0,-3.91)} -- cycle;
+  \draw[black,line width=.3pt] (-0.5,0)--(29.5,0);
+  \draw[Rd,line width=.6pt,dash pattern=on 2pt off 1.5pt] (24,-9.6)--(24,8.2);
+  \draw[black,line width=.75pt,line join=round] plot coordinates {(0,-0.10) (1,-1.45) (2,-0.30) (3,-1.38) (4,0.90) (5,0.79) (6,0.00) (7,-0.69) (8,0.00) (9,-0.69) (10,-0.40) (11,0.30) (12,0.30) (13,-1.10) (14,-0.40) (15,2.33) (16,0.00) (17,0.40) (18,0.30) (19,0.79) (20,-1.36) (21,-0.59) (22,-0.79) (23,0.10) (24,-8.80) (25,1.75) (26,-0.65) (27,3.47) (28,1.05) (29,-2.28)};
+  \fill[Rd] (24,-8.80) circle (0.8mm);
+  \draw[decorate,decoration={brace,amplitude=2.5pt},DkRed,line width=.7pt] (4,4.0)--(23,4.0);
+  \node[font=\scriptsize\bfseries\itshape,text=DkRed] at (11.3,8.3) {20-day band: $\mu_{20}\pm2.5\sigma_{20}$};
+  \node[font=\footnotesize\bfseries,text=RdT,anchor=east] at (23.3,-7.0) {$z=-10.6$};
+\end{scope}
+\node[font=\footnotesize] at (4.52,4.53) {$|z|>2.5\ \Rightarrow\ e=(t,s,\tau,\sigma,m)$};
+
+%============================== (B1) ========================================
+\draw[Rd,dsh,rounded corners=4.2pt] (7.12,4.52) rectangle (12.10,8.20);
+\draw[Rd,dsh,rounded corners=4.2pt,fill=white] (6.98,4.38) rectangle (11.96,8.06);
+\node[font=\small\bfseries\itshape,text=RdT] at (9.47,4.61) {(B1) Point-in-Time $k$-Hop Activation};
+\node[font=\footnotesize] at (7.86,7.86) {lead--lag $C_{ij}$};
+\begin{scope}[shift={(7.24,7.66)}]
+  \fill[white] (0,0) rectangle (1.25,-1.25);
+  \foreach \i/\j in {0/2,1/4,2/0,3/1,4/3,0/3}{\fill[Wf] (\j*0.25,-\i*0.25) rectangle ++(0.25,-0.25);}
+  \foreach \i/\j in {1/0,2/4,3/2,4/1}{\fill[Sf] (\j*0.25,-\i*0.25) rectangle ++(0.25,-0.25);}
+  \mygrid{0}{0}{5}{5}{0.25}
+  \draw[Rd,line width=.9pt,dash pattern=on 2pt off 1.2pt] (-0.03,-0.22) rectangle (1.28,-0.53);
+\end{scope}
+\node[font=\footnotesize\itshape] at (7.94,6.20) {top-$k$ per row};
+\draw[-{Triangle[length=1.6mm,width=1.6mm]},line width=.7pt] (8.58,7.24) to[out=-20,in=125] (8.945,6.421);
+% lag-1 inset
+\draw[OrDash,line width=.7pt,dash pattern=on 3pt off 1.6pt,rounded corners=3pt] (8.62,7.30) rectangle (10.64,8.00);
+\draw[Wb,line width=.9pt,line join=round] plot coordinates {(8.70,7.80) (8.82,7.87) (8.94,7.74) (9.06,7.92) (9.18,7.79) (9.30,7.85) (9.42,7.78)};
+\draw[Sb,line width=.9pt,line join=round] plot coordinates {(8.82,7.49) (8.94,7.56) (9.06,7.43) (9.18,7.62) (9.30,7.48) (9.42,7.54) (9.54,7.47)};
+\draw[RdT,line width=.6pt,-{Stealth[length=1.2mm]}] (9.06,7.89) to[bend left=25] (9.18,7.65);
+\node[font=\scriptsize,text=Wb,anchor=west] at (9.44,7.81) {$r_i(t)$};
+\node[font=\scriptsize,text=Sb,anchor=west] at (9.56,7.49) {$r_j(t{+}1)$};
+% estimation window
+\node[text=Snow,font=\footnotesize] at (7.28,5.90) {\faSnowflake};
+\node[font=\scriptsize\bfseries\itshape,text=BlT,anchor=west] at (7.40,5.90) {fit before test};
+\filldraw[fill=Sb!80,draw=black,line width=.35pt] (7.20,5.48) rectangle (8.10,5.70);
+\filldraw[fill=Sf,draw=black,line width=.35pt] (8.10,5.48) rectangle (8.40,5.70);
+\filldraw[fill=Pk,draw=black,line width=.35pt] (8.40,5.48) rectangle (8.80,5.70);
+\node[font=\tiny\bfseries,text=white] at (7.65,5.59) {train};
+\node[font=\tiny\bfseries,text=BlT] at (8.25,5.59) {val};
+\node[font=\tiny\bfseries,text=DkRed] at (8.60,5.59) {test};
+\draw[Rd,dsh,line width=.8pt] (7.20,5.42)--(7.20,5.34)--(8.80,5.34)--(8.80,5.42);
+\node[font=\scriptsize\bfseries\itshape,text=RdT] at (8.06,5.12) {\faTimes\ full sample leaks};
+% ripple graph: a real subgraph of the example event's neighbourhood (source 000876, 2023-12-01);
+% hop 1 000617/000807(v)/000002 via supplies_to; hop 2 000568 (buys_from), 000768 (supplies_to),
+% 000776 (buys_from); hop 3 000596 (same_industry), 000938 (supplies_to); colours = sign of phi
+\coordinate (S) at (9.10,6.20);
+% hop rings; the hop-1 ring leaves a gap around the circled target v
+\draw[Rd,dash pattern=on 3pt off 2pt,line width=.7pt] ($(S)+(27:0.71)$) arc (27:62:0.71);
+\draw[Rd,dash pattern=on 3pt off 2pt,line width=.7pt] ($(S)+(-62:0.71)$) arc (-62:-27:0.71);
+\draw[OrDash,dash pattern=on 3pt off 2pt,line width=.6pt] ($(S)+(-42:1.32)$) arc (-42:42:1.32);
+\draw[Bl,dash pattern=on 3pt off 2pt,line width=.6pt] ($(S)+(-30:1.82)$) arc (-30:30:1.82);
+\node[badge,draw=Rd,fill=Pk,minimum size=5.4mm] (nS) at (S) {\textcolor{DkRed}{\scriptsize\faIndustry}};
+\node[badge,draw=Sb,minimum size=4.2mm] (na1) at ($(S)+(46:0.71)$)  {\textcolor{Sb}{\scriptsize\faIndustry}};
+\node[badge,draw=Sb,minimum size=4.2mm] (na2) at ($(S)+(0:0.71)$)   {\textcolor{Sb}{\scriptsize\faIndustry}};
+\node[badge,draw=Sb,minimum size=4.2mm] (na3) at ($(S)+(-46:0.71)$) {\textcolor{Sb}{\scriptsize\faIndustry}};
+\node[badge,draw=Ub,minimum size=4.1mm] (nb1) at ($(S)+(32:1.32)$)  {\textcolor{Wb!80}{\tiny\faIndustry}};
+\node[badge,draw=Sf,minimum size=4.1mm] (nb2) at ($(S)+(3:1.32)$)   {\textcolor{Sb!80}{\tiny\faIndustry}};
+\node[badge,draw=Ub,minimum size=4.1mm] (nb3) at ($(S)+(-27:1.32)$) {\textcolor{Wb!80}{\tiny\faIndustry}};
+\node[badge,draw=Uf,minimum size=3.7mm] (nc1) at ($(S)+(22:1.82)$)  {\textcolor{Wb!60}{\tiny\faIndustry}};
+\node[badge,draw=Sf,minimum size=3.7mm] (nc2) at ($(S)+(-24:1.82)$) {\textcolor{Sb!60}{\tiny\faIndustry}};
+\draw[eS] (nS)--(na1); \draw[eS] (nS)--(na2); \draw[eS] (nS)--(na3);
+\draw[eB] (na1)--(nb1); \draw[eS] (na2)--(nb2); \draw[eB] (na3)--(nb3);
+\draw[eI] (nb1)--(nc1); \draw[eS] (nb2)--(nc2);
+\draw[Rd,dsh,line width=.8pt] (na2) circle (0.27);
+\node[font=\footnotesize\bfseries\itshape,text=RdT] at ($(S)+(1.00,0.30)$) {$v$};
+\node[font=\scriptsize\bfseries\itshape,text=RdT] at (9.45,5.06) {hop 1};
+\node[font=\scriptsize\bfseries\itshape,text=Wb] at (10.15,5.06) {hop 2};
+\node[font=\scriptsize\bfseries\itshape,text=Sb] at (10.85,5.06) {hop 3};
+% legends: relations top right, sign of the potential bottom right
+\draw[eS] (10.74,7.80)--(10.97,7.80); \node[font=\scriptsize,anchor=west] at (10.98,7.80) {supplies};
+\draw[eB] (10.74,7.56)--(10.97,7.56); \node[font=\scriptsize,anchor=west] at (10.98,7.56) {buys};
+\draw[eI] (10.74,7.32)--(10.97,7.32); \node[font=\scriptsize,anchor=west] at (10.98,7.32) {industry};
+\node[font=\scriptsize,anchor=west] at (10.90,6.02) {\textcolor{Wb}{\faIndustry}\,$\hat\phi\!>\!0$};
+\node[font=\scriptsize,anchor=west] at (10.90,5.78) {\textcolor{Sb}{\faIndustry}\,$\hat\phi\!<\!0$};
+
+%============================== equation row ================================
+\node[anchor=west,font=\footnotesize] at (0.10,4.10)
+  {$z_{s,t}=(r_{s,t}-\mu_{20})/\sigma_{20},\;\;
+    C_{ij}=\mathrm{corr}\bigl(r_i(t),\,r_j(t{+}1)\bigr),\;\;
+    \hat\phi_h(v)=\gamma^{h}\sum_{u}\hat\phi_{h-1}(u)\,\mathrm{pol}(r_{uv})\,w_{uv}$};
+\draw[oarr] (11.86,4.34)--(11.86,3.84);
+
+%============================== (B2) ========================================
+\fill[BFill,rounded corners=6.2pt] (0.06,0.50) rectangle (12.10,3.80);
+\node[ttl,text=RdT,anchor=west] at (0.24,3.55) {(B2) LLM Propagation Reasoner as a Materiality Gate};
+\draw[rounded corners=3pt,fill=white,draw=Wb,line width=.9pt] (0.26,0.90) -- (0.26,2.90) -- (2.26,2.90) -- (2.48,2.68) -- (2.48,0.90) -- cycle;
+\fill[Uf,draw=Wb,line width=.7pt] (2.26,2.90) -- (2.26,2.68) -- (2.48,2.68) -- cycle;
+\node[font=\footnotesize\bfseries\itshape,text=Wb,anchor=west] at (0.32,2.70) {System Prompt};
+\node[font=\cardfont,anchor=north west,align=left,inner sep=0pt] at (0.36,2.45)
+  {supply-chain analyst;\\[1pt] reason on event and\\[1pt] relation semantics;\\[1pt] low $\kappa$ for far hops\\[1pt] or weak links};
+\node[font=\Large] at (2.69,2.00) {$+$};
+\foreach \o/\f in {0.16/Uf,0.08/Uf!50}{
+  \draw[rounded corners=3pt,fill=\f,draw=Ub,line width=.8pt] (2.90+\o,1.16+\o) rectangle (5.20+\o,2.80+\o);}
+\draw[rounded corners=3pt,fill=white,draw=Wb,line width=.9pt] (2.90,1.16) rectangle (5.20,2.80);
+\node[font=\footnotesize\bfseries\itshape,text=Wb,anchor=west] at (2.98,2.60) {Payload};
+\node[font=\scriptsize\bfseries\itshape,text=RdT,anchor=east] at (5.14,2.60) {$(e,v)$};
+\node[font=\cardfont,anchor=north west,align=left,inner sep=0pt] at (3.00,2.40)
+  {\textit{event}\,=\,production halt\\[1pt] \textit{relation}\,=\,supplies\_to\\[1pt] \textit{hop}\,=\,1\\[1pt] \textit{link strength}\,=\,low};
+\node[font=\scriptsize\bfseries\itshape,text=RdT] at (4.05,0.92) {\faBan\ no ticker, no date, no $\hat\phi$};
+\draw[sarr] (5.42,2.02)--(5.58,2.02);
+\draw[fill=Sf,draw=Bl,line width=1.1pt,line join=round] (5.62,1.37)--(5.62,2.67)--(6.87,2.36)--(6.87,1.68)--cycle;
+\node[font=\Large\itshape] at (6.245,2.02) {LLM};
+\node[text=Snow,font=\normalsize] at (6.84,2.66) {\faSnowflake};
+\draw[sarr] (6.93,2.02)--(7.08,2.02);
+% recorded output card
+\draw[rounded corners=3pt,fill=white,draw=Bl,line width=.9pt] (7.12,0.64) rectangle (9.06,2.80);
+\node[font=\footnotesize\bfseries\itshape,text=Bl,anchor=west] at (7.18,2.60) {LLM Output};
+\filldraw[fill=Pk,draw=Rd,line width=.5pt,rounded corners=1.5pt] (7.18,2.07) rectangle (9.00,2.41);
+\node[font=\cardfont,anchor=west] at (7.22,2.24) {\textit{direction}: $-1$};
+\filldraw[fill=Sf,draw=Bl,line width=.5pt,rounded corners=1.5pt] (7.18,1.68) rectangle (9.00,2.02);
+\node[font=\cardfont,anchor=west] at (7.22,1.85) {\textit{confidence}: $0.40$};
+\node[font=\cardfont,anchor=north west,align=left,inner sep=0pt] at (7.22,1.60)
+  {\textit{rationale}: ``\ldots halt\\[1pt] disrupts supply to\\[1pt] TARGET\ldots''};
+\draw[sarr] (9.12,2.05)--(9.28,2.05);
+% confidence spectrum, every bar framed in black
+\begin{scope}[shift={(9.56,1.25)}]
+  \draw[-{Triangle[length=1.4mm,width=1.4mm]},line width=.6pt] (-0.06,0)--(-0.06,1.72);
+  \draw[-{Triangle[length=1.4mm,width=1.4mm]},line width=.6pt] (-0.06,0)--(2.26,0);
+  \foreach \t in {0.2,0.4,0.6,0.8}{\draw[line width=.5pt] (-0.10,\t*1.65)--(-0.06,\t*1.65);}
+  \node[font=\tiny,anchor=east] at (-0.06,1.32) {0.8};
+  \node[font=\footnotesize] at (-0.06,1.86) {$\kappa$};
+  \foreach \v [count=\n from 0] in {0.85,0.75,0.75,0.45,0.45,0.45,0.45,0.45,0.4,0.4,0.4,0.4,0.35,0.35,0.35,0.35,0.35,0.3,0.3,0.3,0.3,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2}{
+    \ifnum\n<12 \def\cc{PkBar}\else \def\cc{Sf}\fi
+    \filldraw[fill=\cc,draw=black,line width=.5pt] (\n*0.056,0) rectangle ++(0.043,\v*1.65);}
+  \draw[RdT,dsh,line width=.9pt] (-0.06,0.66)--(2.20,0.66);
+  \node[font=\footnotesize,text=RdT] at (2.06,0.82) {$\eta$};
+  \node[font=\scriptsize\bfseries\itshape,text=RdT,anchor=west] at (0.30,1.56) {12 pass};
+  \node[font=\scriptsize\bfseries\itshape,text=Bl] at (1.30,0.88) {27 gated out};
+  \draw[decorate,decoration={brace,mirror,amplitude=3pt},RdT,line width=.7pt] (0,-0.07)--(0.659,-0.07);
+  \node[font=\scriptsize\bfseries\itshape,text=RdT] at (0.29,-0.33) {hop 1};
+  \draw[decorate,decoration={brace,mirror,amplitude=3pt},Bl,line width=.7pt] (0.676,-0.07)--(2.17,-0.07);
+  \node[font=\scriptsize\bfseries\itshape,text=Bl] at (1.52,-0.33) {hops 2--3, peers};
+  \node[font=\scriptsize\itshape] at (1.08,-0.58) {all 39 payloads, sorted};
+\end{scope}
+
+%============================== (C) =========================================
+\draw[rounded corners=3.3pt,fill=white,draw=Bl,line width=1.05pt] (12.42,0.60) rectangle (17.60,8.20);
+\node[ttl,text=Navy] at (15.01,7.95) {(C) Constrained Fusion};
+\node[font=\footnotesize\bfseries\itshape,text=BlT,rotate=90] at (12.68,4.15) {Constraint Beats Capacity};
+% g: the sign of the graph potential
+\draw[fill=Uf,draw=Wb,line width=1.1pt] (13.20,6.25) rectangle (14.60,7.65);
+\node[font=\Large] at (13.42,7.40) {$g$};
+\draw[line width=.45pt,-{Stealth[length=1.1mm]}] (13.36,6.92)--(14.48,6.92);
+\draw[line width=.45pt,-{Stealth[length=1.1mm]}] (13.92,6.36)--(13.92,7.42);
+\draw[Wb,line width=1.4pt] (13.56,6.56)--(13.92,6.56); \draw[Wb,line width=1.4pt] (13.92,7.26)--(14.26,7.26);
+\fill[Wb] (13.92,7.26) circle (0.45mm); \filldraw[fill=white,draw=Wb,line width=.6pt] (13.92,6.56) circle (0.45mm);
+\node[font=\tiny] at (14.40,7.11) {$\hat\phi$};
+\node[font=\tiny,anchor=east] at (13.90,7.26) {$+1$};
+\node[font=\tiny,anchor=west] at (13.94,6.56) {$-1$};
+\node[text=OrDash,font=\footnotesize] at (14.40,7.42) {\faFire};
+\node[font=\Large] at (15.05,6.95) {$\otimes$};
+% the materiality gate as a step at eta
+\draw[fill=Pk,draw=Rd,line width=1.1pt] (15.50,6.25) rectangle (16.90,7.65);
+\node[font=\Large] at (15.72,7.40) {$\mathbf{1}$};
+\draw[line width=.45pt,-{Stealth[length=1.1mm]}] (15.70,6.53)--(16.80,6.53);
+\draw[line width=.45pt,-{Stealth[length=1.1mm]}] (15.76,6.45)--(15.76,7.20);
+\draw[Rd,line width=1.4pt] (15.76,6.53)--(16.24,6.53); \draw[Rd,line width=1.4pt] (16.24,7.06)--(16.74,7.06);
+\draw[Rd,line width=.5pt,dash pattern=on 1.5pt off 1pt] (16.24,6.53)--(16.24,7.06);
+\node[font=\tiny,text=DkRed] at (16.24,6.38) {$\eta$};
+\node[font=\tiny] at (16.70,6.38) {$\kappa$};
+\node[text=OrDash,font=\footnotesize] at (16.70,7.42) {\faFire};
+\node[font=\footnotesize\bfseries\itshape,text=Navy,align=center] at (13.90,5.86) {Graph\\[-1pt] Direction};
+\node[font=\footnotesize\bfseries\itshape,text=RdT,align=center] at (16.20,5.86) {LLM\\[-1pt] Materiality};
+\draw[Bl,line width=.8pt] (13.90,5.50)--(13.90,5.40)--(16.20,5.40)--(16.20,5.50);
+\filldraw[fill=white,draw=Pu,line width=.9pt] (15.05,5.40) circle (0.155);
+\node[font=\scriptsize,text=Pu] at (15.05,5.40) {$\lambda$};
+\node[font=\scriptsize\itshape,text=Pu,anchor=west] at (15.78,5.25) {scale if $d\neq g$};
+\begin{scope}[shift={(14.39,5.18)}]
+  \fill[white] (0,0) rectangle (1.32,-1.32);
+  \foreach \i/\j in {0/1,1/4,3/3,5/2}{\fill[Vf] (\j*0.22,-\i*0.22) rectangle ++(0.22,-0.22);}
+  \foreach \i/\j in {0/4,2/0,2/5,4/1}{\fill[Pk] (\j*0.22,-\i*0.22) rectangle ++(0.22,-0.22);}
+  \mygrid[ogrd]{0}{0}{6}{6}{0.22}
+  \draw[Rd,dsh,line width=.8pt] (0.11,-0.55) circle (0.19);
+\end{scope}
+\node[font=\scriptsize\bfseries\itshape,text=RdT,anchor=east] at (14.24,4.63) {$(e,v)$};
+\node[font=\footnotesize\bfseries\itshape,text=RdT,align=center] at (13.45,4.16) {Gated\\[-1pt] Decision};
+\foreach \y/\c/\t in {4.98/Vf/long,4.58/Pk/short,4.18/white/flat}{
+  \filldraw[fill=\c,draw=OrDash,line width=.6pt] (15.98,\y-0.09) rectangle ++(0.18,0.18);
+  \node[font=\scriptsize,anchor=west] at (16.20,\y) {\t};}
+\node[font=\footnotesize] at (15.05,3.61) {$a=g\cdot\mathbf{1}_{\kappa\ge\eta}\cdot\lambda^{\mathbf{1}[d\neq g,\,\kappa\ge\zeta]}$};
+% holding timeline for the example decision: realised closes of v (000807) from the event-day close,
+% cumulative return 0, -6.19%, -8.46%, -7.99%; y = 3.04 - 6.385 * |return|
+\node[font=\footnotesize\bfseries\itshape,text=BlT] at (14.25,3.28) {Hold $H{=}3$ Days};
+\draw[Bl,dash pattern=on 2pt off 1.5pt,line width=.5pt] (13.45,3.04)--(17.05,3.04);
+\draw[Bl,line width=1.1pt,line join=round] plot coordinates {(13.45,3.04) (14.65,2.645) (15.85,2.500) (17.05,2.530)};
+\foreach \p in {(13.45,3.04),(14.65,2.645),(15.85,2.500),(17.05,2.530)}{\filldraw[fill=white,draw=Bl,line width=.8pt] \p circle (0.65mm);}
+\node[font=\tiny,anchor=south] at (14.65,2.67) {$-6.2\%$};
+\node[font=\tiny,anchor=south] at (15.85,2.53) {$-8.5\%$};
+\draw[RdT,line width=.8pt,{Triangle[length=1.3mm,width=1.3mm]}-{Triangle[length=1.3mm,width=1.3mm]}] (17.27,2.530)--(17.27,3.04);
+\node[font=\tiny,anchor=south] at (16.84,2.56) {$-8.0\%$};
+\node[font=\footnotesize,text=Bl] at (13.20,2.66) {$\rho_{v,t}$};
+\node[font=\scriptsize,anchor=east] at (13.38,3.04) {$0$};
+\filldraw[fill=Pk,draw=black,line width=.6pt,rounded corners=2pt] (13.45,2.03) rectangle (17.05,2.37);
+\node[font=\scriptsize\bfseries\itshape,text=DkRed] at (15.25,2.20) {short, entered at the close};
+\draw[-{Triangle[length=1.6mm,width=1.6mm]},line width=.7pt] (13.20,1.92)--(17.42,1.92);
+\foreach \x/\t in {13.45/t,14.65/t{+}1,15.85/t{+}2,17.05/t{+}3}{
+  \draw[line width=.6pt] (\x,1.86)--(\x,1.98);
+  \node[font=\scriptsize] at (\x,1.71) {$\t$};}
+\node[font=\footnotesize] at (15.05,1.18) {$\mathrm{PnL}=\pi\,\rho_{v,t}-c\,|\pi|,\quad c=10$ bps};
+
+%============================== big arrows ==================================
+\node[bigarr,draw=Rd,fill=ArPk,text=RdT,minimum height=7.6mm,minimum width=7mm,font=\scriptsize\bfseries\itshape,inner xsep=3pt] at (6.75,6.66) {Event};
+\node[bigarr,draw=Bl,fill=ArBl,text=BlT,minimum height=9.5mm] at (12.26,6.60) {Fuse};
+\node[bigarr,draw=Rd,fill=ArPk,text=RdT,minimum height=9.5mm] at (12.38,1.95) {Gate};
+
+%============================== legend ======================================
+\fill[LegFill] (12.42,0.04) rectangle (17.60,0.48);
+\node[text=Snow,font=\normalsize] at (12.92,0.26) {\faSnowflake};
+\node[font=\footnotesize\bfseries\itshape,text=BlT,anchor=west] at (13.12,0.26) {Frozen pre-test};
+\node[text=OrDash,font=\normalsize] at (15.45,0.26) {\faFire};
+\node[font=\footnotesize\bfseries\itshape,text=RdT,anchor=west] at (15.65,0.26) {Fitted on train};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,1671 @@
+{
+  "task": "pt_gatewf: walk-forward stress test of the three main-split gate-comparison winners (|recent move| gate, env-ensemble worst-case logistic gate, matched L2 logistic direction model)",
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "protocol": {
+    "folds": "aaai_cleangraph30_walkforward.py: 5 anchored folds, starts=linspace(0.45,0.78,5), test_frac=0.18, expanding train (0,i_tr), hold=3; per-fold directed edges rebuilt from prices.iloc[:i_tr] (lag-1 lead-lag cc, topk=6, min_w=0.05), same_industry rows unchanged",
+    "selectivity": "matched fraction = (lc_tr >= 0.4).mean() on the FOLD-TRAIN stream (train-implied; gate_ladder used the test-implied fraction on the main split -- the test-implied secondary table is also saved)",
+    "conventions": {
+      "per_dec": "per-decision Sharpe over traded decisions, gross directional PnL, mean/std*sqrt(252); net subtracts 10bps one-way per trade (aaai_robustgate.row_metrics)",
+      "pm": "evaluate_actions (net 10bps) -> perf_metrics daily-portfolio Sharpe (walkforward_clean.json convention)"
+    },
+    "fitting": "all fitting (fusion, learned logistic, env-ensemble, direction model) on fold-train only; seed 2026",
+    "txn_cost_one_way": 0.001,
+    "eta": 0.4,
+    "n_envs": 4
+  },
+  "sanity_main_split": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "walkforward_reference": "outputs/aaai_cleangraph30/walkforward_clean.json",
+  "mainsplit_reference_numbers": {
+    "gate_ladder": "outputs/aaai_pt_gates/gate_ladder_pretest.json: LLM 1.03/0.47, |gp| 0.82/0.26, learned logistic 0.21/-0.33, |recent move| 1.70/1.22, random 0.06/-0.51, no-gate 0.006/-0.55",
+    "robust_gates": "outputs/aaai_pt_gates/robust_gates_pretest.json: env-ensemble min 1.54/1.00, mean 0.34/-0.19",
+    "baselines": "outputs/aaai_pt_baselines/results.json: Logistic-L2 top-|score| matched pm-net 1.9554 (per-dec net 1.2047)"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "i_tr": 217,
+      "i_te": 304,
+      "train_end": "2022-11-25",
+      "test_span": [
+        "2022-11-28",
+        "2023-04-06"
+      ],
+      "n_directed_edges": 180,
+      "n_train": 4086,
+      "n_test": 1548,
+      "beta": 1.0,
+      "matched_frac_train": 0.22418012726382772,
+      "matched_frac_test": 0.22157622739018087,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 0.0,
+        "conflict_conf": 0.5,
+        "mom_tilt": 0.0
+      },
+      "learned_logistic": {
+        "l2": 10.0,
+        "cv_acc": 0.5237404428719015
+      },
+      "dir_model": {
+        "C": 0.01,
+        "inner_cv_auc": 0.5849
+      },
+      "sc_earl_pm": {
+        "sharpe": -0.6671,
+        "hit": 0.4824,
+        "n": 1548,
+        "n_traded": 340
+      },
+      "sc_earl_quoted": {
+        "sharpe": -0.6671,
+        "hit": 0.4824,
+        "n": 1548,
+        "n_traded": 340
+      }
+    },
+    {
+      "fold": 1,
+      "i_tr": 257,
+      "i_te": 344,
+      "train_end": "2023-01-30",
+      "test_span": [
+        "2023-01-31",
+        "2023-06-06"
+      ],
+      "n_directed_edges": 180,
+      "n_train": 5022,
+      "n_test": 2017,
+      "beta": 1.0,
+      "matched_frac_train": 0.20908004778972522,
+      "matched_frac_test": 0.20971740208230044,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "learned_logistic": {
+        "l2": 10.0,
+        "cv_acc": 0.5119510810262136
+      },
+      "dir_model": {
+        "C": 0.1,
+        "inner_cv_auc": 0.5291
+      },
+      "sc_earl_pm": {
+        "sharpe": -1.961,
+        "hit": 0.4941,
+        "n": 2017,
+        "n_traded": 423
+      },
+      "sc_earl_quoted": {
+        "sharpe": -1.961,
+        "hit": 0.4941,
+        "n": 2017,
+        "n_traded": 423
+      }
+    },
+    {
+      "fold": 2,
+      "i_tr": 297,
+      "i_te": 384,
+      "train_end": "2023-03-27",
+      "test_span": [
+        "2023-03-28",
+        "2023-08-03"
+      ],
+      "n_directed_edges": 180,
+      "n_train": 5699,
+      "n_test": 2018,
+      "beta": 1.0,
+      "matched_frac_train": 0.21477452184593787,
+      "matched_frac_test": 0.21506442021803765,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "learned_logistic": {
+        "l2": 10.0,
+        "cv_acc": 0.5162313966095013
+      },
+      "dir_model": {
+        "C": 10.0,
+        "inner_cv_auc": 0.5513
+      },
+      "sc_earl_pm": {
+        "sharpe": 2.9005,
+        "hit": 0.5069,
+        "n": 2018,
+        "n_traded": 434
+      },
+      "sc_earl_quoted": {
+        "sharpe": 2.9005,
+        "hit": 0.5069,
+        "n": 2018,
+        "n_traded": 434
+      }
+    },
+    {
+      "fold": 3,
+      "i_tr": 337,
+      "i_te": 424,
+      "train_end": "2023-05-26",
+      "test_span": [
+        "2023-05-29",
+        "2023-09-28"
+      ],
+      "n_directed_edges": 178,
+      "n_train": 6782,
+      "n_test": 1703,
+      "beta": 1.0,
+      "matched_frac_train": 0.21247419640224122,
+      "matched_frac_test": 0.20963006459189665,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "learned_logistic": {
+        "l2": 0.1,
+        "cv_acc": 0.5179877518506151
+      },
+      "dir_model": {
+        "C": 10.0,
+        "inner_cv_auc": 0.5504
+      },
+      "sc_earl_pm": {
+        "sharpe": 1.4332,
+        "hit": 0.5098,
+        "n": 1703,
+        "n_traded": 357
+      },
+      "sc_earl_quoted": {
+        "sharpe": 1.4332,
+        "hit": 0.5098,
+        "n": 1703,
+        "n_traded": 357
+      }
+    },
+    {
+      "fold": 4,
+      "i_tr": 377,
+      "i_te": 464,
+      "train_end": "2023-07-25",
+      "test_span": [
+        "2023-07-26",
+        "2023-12-01"
+      ],
+      "n_directed_edges": 176,
+      "n_train": 7492,
+      "n_test": 1388,
+      "beta": 1.0,
+      "matched_frac_train": 0.21542979177789642,
+      "matched_frac_test": 0.21109510086455333,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "learned_logistic": {
+        "l2": 10.0,
+        "cv_acc": 0.5145488521089162
+      },
+      "dir_model": {
+        "C": 0.001,
+        "inner_cv_auc": 0.5244
+      },
+      "sc_earl_pm": {
+        "sharpe": -0.5251,
+        "hit": 0.5119,
+        "n": 1388,
+        "n_traded": 293
+      },
+      "sc_earl_quoted": {
+        "sharpe": -0.5251,
+        "hit": 0.5119,
+        "n": 1388,
+        "n_traded": 293
+      }
+    }
+  ],
+  "per_fold_rows": {
+    "LLM-confidence gate": [
+      {
+        "sharpe": 0.6186549267481954,
+        "sharpe_net": 0.10522439177107554,
+        "hit": 0.5240549828178694,
+        "mean_pnl": 0.001204943774479181,
+        "mean_pnl_net": 0.0002049437744791801,
+        "traded": 582,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": 0.38744259991259217,
+        "sharpe_net": -0.08101461608356106,
+        "hit": 0.5095693779904307,
+        "mean_pnl": 0.0008270608001815347,
+        "mean_pnl_net": -0.0001729391998184662,
+        "traded": 418,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": 0.7884005403897422,
+        "sharpe_net": 0.30260829481594154,
+        "hit": 0.5327102803738317,
+        "mean_pnl": 0.0016229170958842953,
+        "mean_pnl_net": 0.0006229170958842944,
+        "traded": 428,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": -0.0022807260609556857,
+        "sharpe_net": -0.5642217921795643,
+        "hit": 0.5051903114186851,
+        "mean_pnl": -4.058657034462571e-06,
+        "mean_pnl_net": -0.0010040586570344635,
+        "traded": 578,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": -1.284713339079542,
+        "sharpe_net": -1.8600831133389635,
+        "hit": 0.49566724436741766,
+        "mean_pnl": -0.002232848155315671,
+        "mean_pnl_net": -0.0032328481553156718,
+        "traded": 577,
+        "overlap_with_llm_gate": 1.0
+      }
+    ],
+    "|graph potential| gate": [
+      {
+        "sharpe": 0.4518908475580489,
+        "sharpe_net": -0.06498477821688492,
+        "hit": 0.5043988269794721,
+        "mean_pnl": 0.0008742738582043696,
+        "mean_pnl_net": -0.00012572614179563128,
+        "traded": 341,
+        "overlap_with_llm_gate": 0.9472140762463344
+      },
+      {
+        "sharpe": 0.23709551424484474,
+        "sharpe_net": -0.23419770898701084,
+        "hit": 0.5047846889952153,
+        "mean_pnl": 0.0005030743124608952,
+        "mean_pnl_net": -0.0004969256875391057,
+        "traded": 418,
+        "overlap_with_llm_gate": 0.9521531100478469
+      },
+      {
+        "sharpe": 0.8531885615650006,
+        "sharpe_net": 0.3703408458246924,
+        "hit": 0.5314685314685315,
+        "mean_pnl": 0.00176699305754586,
+        "mean_pnl_net": 0.000766993057545859,
+        "traded": 429,
+        "overlap_with_llm_gate": 0.9487179487179487
+      },
+      {
+        "sharpe": 1.2547554187253716,
+        "sharpe_net": 0.7119564808007248,
+        "hit": 0.5277777777777778,
+        "mean_pnl": 0.002311639413892077,
+        "mean_pnl_net": 0.0013116394138920765,
+        "traded": 360,
+        "overlap_with_llm_gate": 0.9555555555555556
+      },
+      {
+        "sharpe": 0.4980092350806326,
+        "sharpe_net": -0.07818886419139125,
+        "hit": 0.5238095238095238,
+        "mean_pnl": 0.0008643021136477617,
+        "mean_pnl_net": -0.00013569788635223916,
+        "traded": 294,
+        "overlap_with_llm_gate": 0.9761904761904762
+      }
+    ],
+    "Learned logistic gate": [
+      {
+        "sharpe": -0.1194419611224378,
+        "sharpe_net": -0.7092319264308449,
+        "hit": 0.5146198830409356,
+        "mean_pnl": -0.00020251609581044752,
+        "mean_pnl_net": -0.0012025160958104484,
+        "traded": 342,
+        "overlap_with_llm_gate": 0.8888888888888888
+      },
+      {
+        "sharpe": -0.3262199081796619,
+        "sharpe_net": -0.7913461116888171,
+        "hit": 0.45933014354066987,
+        "mean_pnl": -0.0007013578373320803,
+        "mean_pnl_net": -0.0017013578373320812,
+        "traded": 418,
+        "overlap_with_llm_gate": 0.5885167464114832
+      },
+      {
+        "sharpe": 1.449905575584252,
+        "sharpe_net": 0.9641728609046785,
+        "hit": 0.5542452830188679,
+        "mean_pnl": 0.0029849864581197117,
+        "mean_pnl_net": 0.001984986458119711,
+        "traded": 424,
+        "overlap_with_llm_gate": 0.6344339622641509
+      },
+      {
+        "sharpe": 1.7566955048400272,
+        "sharpe_net": 1.1902779398076861,
+        "hit": 0.5403899721448467,
+        "mean_pnl": 0.0031014142450538685,
+        "mean_pnl_net": 0.0021014142450538676,
+        "traded": 359,
+        "overlap_with_llm_gate": 0.83008356545961
+      },
+      {
+        "sharpe": -0.9774157397036529,
+        "sharpe_net": -1.527266865559719,
+        "hit": 0.4915254237288136,
+        "mean_pnl": -0.00177760068815338,
+        "mean_pnl_net": -0.002777600688153381,
+        "traded": 295,
+        "overlap_with_llm_gate": 0.7016949152542373
+      }
+    ],
+    "|recent move| gate": [
+      {
+        "sharpe": -1.0642226010897866,
+        "sharpe_net": -1.4234473601041804,
+        "hit": 0.4604105571847507,
+        "mean_pnl": -0.0029625535946066145,
+        "mean_pnl_net": -0.003962553594606615,
+        "traded": 341,
+        "overlap_with_llm_gate": 0.35777126099706746
+      },
+      {
+        "sharpe": -1.2458743128615937,
+        "sharpe_net": -1.6037783586602314,
+        "hit": 0.441747572815534,
+        "mean_pnl": -0.003481028860910231,
+        "mean_pnl_net": -0.004481028860910232,
+        "traded": 412,
+        "overlap_with_llm_gate": 0.1941747572815534
+      },
+      {
+        "sharpe": 0.7098202094935704,
+        "sharpe_net": 0.3132737528582566,
+        "hit": 0.5151515151515151,
+        "mean_pnl": 0.001790005174970864,
+        "mean_pnl_net": 0.0007900051749708632,
+        "traded": 429,
+        "overlap_with_llm_gate": 0.18414918414918416
+      },
+      {
+        "sharpe": 2.07324373511553,
+        "sharpe_net": 1.5517184387449385,
+        "hit": 0.574585635359116,
+        "mean_pnl": 0.003975346449239734,
+        "mean_pnl_net": 0.0029753464492397338,
+        "traded": 362,
+        "overlap_with_llm_gate": 0.287292817679558
+      },
+      {
+        "sharpe": 0.07983667393814396,
+        "sharpe_net": -0.3858597792174711,
+        "hit": 0.55,
+        "mean_pnl": 0.00017143500534986072,
+        "mean_pnl_net": -0.0008285649946501402,
+        "traded": 300,
+        "overlap_with_llm_gate": 0.35
+      }
+    ],
+    "random gate (matched)": [
+      {
+        "sharpe": -0.6399963122547857,
+        "sharpe_net": -1.0996675734114678,
+        "hit": 0.49117647058823527,
+        "mean_pnl": -0.0013922913315145002,
+        "mean_pnl_net": -0.002392291331514501,
+        "traded": 340,
+        "overlap_with_llm_gate": 0.4
+      },
+      {
+        "sharpe": 0.7066565151272706,
+        "sharpe_net": 0.271217687003089,
+        "hit": 0.5264423076923077,
+        "mean_pnl": 0.0016228605936945565,
+        "mean_pnl_net": 0.0006228605936945555,
+        "traded": 416,
+        "overlap_with_llm_gate": 0.22355769230769232
+      },
+      {
+        "sharpe": 1.1039400294564996,
+        "sharpe_net": 0.6055305419769187,
+        "hit": 0.5480093676814989,
+        "mean_pnl": 0.0022149257933251677,
+        "mean_pnl_net": 0.0012149257933251666,
+        "traded": 427,
+        "overlap_with_llm_gate": 0.20608899297423888
+      },
+      {
+        "sharpe": -0.6027111332642204,
+        "sharpe_net": -1.128702199826279,
+        "hit": 0.5042016806722689,
+        "mean_pnl": -0.0011458581173319432,
+        "mean_pnl_net": -0.002145858117331944,
+        "traded": 357,
+        "overlap_with_llm_gate": 0.3753501400560224
+      },
+      {
+        "sharpe": -0.6649536967445056,
+        "sharpe_net": -1.1952021420143228,
+        "hit": 0.488135593220339,
+        "mean_pnl": -0.0012540417660369453,
+        "mean_pnl_net": -0.002254041766036946,
+        "traded": 295,
+        "overlap_with_llm_gate": 0.4440677966101695
+      }
+    ],
+    "no gate (all)": [
+      {
+        "sharpe": -0.03844062826933611,
+        "sharpe_net": -0.48681252848450396,
+        "hit": 0.49868593955321944,
+        "mean_pnl": -8.573380323541461e-05,
+        "mean_pnl_net": -0.0010857338032354156,
+        "traded": 1522,
+        "overlap_with_llm_gate": 0.3823915900131406
+      },
+      {
+        "sharpe": -0.1474584426777466,
+        "sharpe_net": -0.5835279240412362,
+        "hit": 0.4831064044377206,
+        "mean_pnl": -0.0003381535488717941,
+        "mean_pnl_net": -0.001338153548871795,
+        "traded": 1983,
+        "overlap_with_llm_gate": 0.210791729702471
+      },
+      {
+        "sharpe": 0.41489367187194376,
+        "sharpe_net": -0.04135806087793635,
+        "hit": 0.5232558139534884,
+        "mean_pnl": 0.0009093525395976771,
+        "mean_pnl_net": -9.064746040232382e-05,
+        "traded": 1978,
+        "overlap_with_llm_gate": 0.21638018200202225
+      },
+      {
+        "sharpe": 0.08462832676313316,
+        "sharpe_net": -0.4759923954983322,
+        "hit": 0.5260947810437913,
+        "mean_pnl": 0.00015095468897716524,
+        "mean_pnl_net": -0.0008490453110228357,
+        "traded": 1667,
+        "overlap_with_llm_gate": 0.34673065386922614
+      },
+      {
+        "sharpe": -0.47871701102118197,
+        "sharpe_net": -1.045889157829396,
+        "hit": 0.4977973568281938,
+        "mean_pnl": -0.000844041819957456,
+        "mean_pnl_net": -0.001844041819957457,
+        "traded": 1362,
+        "overlap_with_llm_gate": 0.4236417033773862
+      }
+    ],
+    "Env-ensemble logistic (worst-case)": [
+      {
+        "sharpe": -0.09923036785529152,
+        "sharpe_net": -0.6135068376091481,
+        "hit": 0.5132743362831859,
+        "mean_pnl": -0.00019295140589027014,
+        "mean_pnl_net": -0.001192951405890271,
+        "traded": 339,
+        "overlap_with_llm_gate": 0.551622418879056
+      },
+      {
+        "sharpe": -0.8178318371693327,
+        "sharpe_net": -1.2982696576395023,
+        "hit": 0.49160671462829736,
+        "mean_pnl": -0.0017022636485382878,
+        "mean_pnl_net": -0.002702263648538289,
+        "traded": 417,
+        "overlap_with_llm_gate": 0.34772182254196643
+      },
+      {
+        "sharpe": 0.10756202326903325,
+        "sharpe_net": -0.3565494461361045,
+        "hit": 0.5260663507109005,
+        "mean_pnl": 0.00023175902850859954,
+        "mean_pnl_net": -0.0007682409714914013,
+        "traded": 422,
+        "overlap_with_llm_gate": 0.31990521327014215
+      },
+      {
+        "sharpe": -0.48338889687059505,
+        "sharpe_net": -1.0564945549651044,
+        "hit": 0.5112994350282486,
+        "mean_pnl": -0.0008434551117114974,
+        "mean_pnl_net": -0.0018434551117114983,
+        "traded": 354,
+        "overlap_with_llm_gate": 0.4858757062146893
+      },
+      {
+        "sharpe": -0.5366751045629911,
+        "sharpe_net": -1.0857164000180877,
+        "hit": 0.4865771812080537,
+        "mean_pnl": -0.0009774767563123742,
+        "mean_pnl_net": -0.0019774767563123753,
+        "traded": 298,
+        "overlap_with_llm_gate": 0.6073825503355704
+      }
+    ],
+    "Env-ensemble logistic (mean)": [
+      {
+        "sharpe": -0.01509147582041917,
+        "sharpe_net": -0.5907243553434841,
+        "hit": 0.5087719298245614,
+        "mean_pnl": -2.621718869311823e-05,
+        "mean_pnl_net": -0.0010262171886931191,
+        "traded": 342,
+        "overlap_with_llm_gate": 0.9093567251461988
+      },
+      {
+        "sharpe": -0.48061963088284826,
+        "sharpe_net": -0.9446139096234982,
+        "hit": 0.45913461538461536,
+        "mean_pnl": -0.0010358309421127402,
+        "mean_pnl_net": -0.0020358309421127413,
+        "traded": 416,
+        "overlap_with_llm_gate": 0.5889423076923077
+      },
+      {
+        "sharpe": 1.4397122653162533,
+        "sharpe_net": 0.9534491384999213,
+        "hit": 0.5458823529411765,
+        "mean_pnl": 0.002960767917449051,
+        "mean_pnl_net": 0.00196076791744905,
+        "traded": 425,
+        "overlap_with_llm_gate": 0.5647058823529412
+      },
+      {
+        "sharpe": 1.7029110461442518,
+        "sharpe_net": 1.1404103163453725,
+        "hit": 0.5431754874651811,
+        "mean_pnl": 0.0030273934875660077,
+        "mean_pnl_net": 0.002027393487566007,
+        "traded": 359,
+        "overlap_with_llm_gate": 0.8607242339832869
+      },
+      {
+        "sharpe": -0.5065645822609799,
+        "sharpe_net": -1.0621865420819152,
+        "hit": 0.5067567567567568,
+        "mean_pnl": -0.0009117072738165981,
+        "mean_pnl_net": -0.001911707273816599,
+        "traded": 296,
+        "overlap_with_llm_gate": 0.7128378378378378
+      }
+    ],
+    "L2 logistic direction model (matched)": [
+      {
+        "sharpe": -1.4936202010404118,
+        "sharpe_net": -1.9203679544246173,
+        "hit": 0.4868804664723032,
+        "mean_pnl": -0.0035000071803440534,
+        "mean_pnl_net": -0.004500007180344054,
+        "traded": 343,
+        "overlap_with_llm_gate": 0.5714285714285714
+      },
+      {
+        "sharpe": 2.2756630642358164,
+        "sharpe_net": 1.8290340782978942,
+        "hit": 0.5611510791366906,
+        "mean_pnl": 0.005095197884339993,
+        "mean_pnl_net": 0.004095197884339993,
+        "traded": 417,
+        "overlap_with_llm_gate": 0.4244604316546763
+      },
+      {
+        "sharpe": 1.5244271105531217,
+        "sharpe_net": 1.030416194626061,
+        "hit": 0.5560747663551402,
+        "mean_pnl": 0.0030858166518292086,
+        "mean_pnl_net": 0.002085816651829208,
+        "traded": 428,
+        "overlap_with_llm_gate": 0.37616822429906543
+      },
+      {
+        "sharpe": 4.0618147850429205,
+        "sharpe_net": 3.5158733555161374,
+        "hit": 0.6509695290858726,
+        "mean_pnl": 0.007440019323251699,
+        "mean_pnl_net": 0.006440019323251698,
+        "traded": 361,
+        "overlap_with_llm_gate": 0.39335180055401664
+      },
+      {
+        "sharpe": 2.3316918038712995,
+        "sharpe_net": 1.8467984869922098,
+        "hit": 0.5953177257525084,
+        "mean_pnl": 0.004808669706727917,
+        "mean_pnl_net": 0.0038086697067279173,
+        "traded": 299,
+        "overlap_with_llm_gate": 0.411371237458194
+      }
+    ],
+    "SC-EARL actions (per-dec twin)": [
+      {
+        "sharpe": 0.3854694481707293,
+        "sharpe_net": -0.15673923968825573,
+        "hit": 0.5059880239520959,
+        "mean_pnl": 0.0007109245144942802,
+        "mean_pnl_net": -0.0002890754855057207,
+        "traded": 334,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": 0.38744259991259217,
+        "sharpe_net": -0.08101461608356106,
+        "hit": 0.5095693779904307,
+        "mean_pnl": 0.0008270608001815347,
+        "mean_pnl_net": -0.0001729391998184662,
+        "traded": 418,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": 0.7884005403897422,
+        "sharpe_net": 0.30260829481594154,
+        "hit": 0.5327102803738317,
+        "mean_pnl": 0.0016229170958842953,
+        "mean_pnl_net": 0.0006229170958842944,
+        "traded": 428,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": 0.9222539844457791,
+        "sharpe_net": 0.3672227636924322,
+        "hit": 0.523943661971831,
+        "mean_pnl": 0.001661625418465649,
+        "mean_pnl_net": 0.000661625418465648,
+        "traded": 355,
+        "overlap_with_llm_gate": 1.0
+      },
+      {
+        "sharpe": 0.7639031733395045,
+        "sharpe_net": 0.18280726573075362,
+        "hit": 0.53125,
+        "mean_pnl": 0.0013145905234181025,
+        "mean_pnl_net": 0.0003145905234181017,
+        "traded": 288,
+        "overlap_with_llm_gate": 1.0
+      }
+    ]
+  },
+  "summary_per_dec": {
+    "LLM-confidence gate": {
+      "gross_per_fold": [
+        0.6187,
+        0.3874,
+        0.7884,
+        -0.0023,
+        -1.2847
+      ],
+      "net_per_fold": [
+        0.1052,
+        -0.081,
+        0.3026,
+        -0.5642,
+        -1.8601
+      ],
+      "gross_mean": 0.1015,
+      "net_mean": -0.4195,
+      "n_pos_gross": 3,
+      "n_pos_net": 2,
+      "beats_llm_gross": 0,
+      "beats_llm_net": 0,
+      "traded_per_fold": [
+        582,
+        418,
+        428,
+        578,
+        577
+      ],
+      "hit_per_fold": [
+        0.5241,
+        0.5096,
+        0.5327,
+        0.5052,
+        0.4957
+      ],
+      "overlap_llm_per_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "|graph potential| gate": {
+      "gross_per_fold": [
+        0.4519,
+        0.2371,
+        0.8532,
+        1.2548,
+        0.498
+      ],
+      "net_per_fold": [
+        -0.065,
+        -0.2342,
+        0.3703,
+        0.712,
+        -0.0782
+      ],
+      "gross_mean": 0.659,
+      "net_mean": 0.141,
+      "n_pos_gross": 5,
+      "n_pos_net": 2,
+      "beats_llm_gross": 3,
+      "beats_llm_net": 3,
+      "traded_per_fold": [
+        341,
+        418,
+        429,
+        360,
+        294
+      ],
+      "hit_per_fold": [
+        0.5044,
+        0.5048,
+        0.5315,
+        0.5278,
+        0.5238
+      ],
+      "overlap_llm_per_fold": [
+        0.9472,
+        0.9522,
+        0.9487,
+        0.9556,
+        0.9762
+      ]
+    },
+    "Learned logistic gate": {
+      "gross_per_fold": [
+        -0.1194,
+        -0.3262,
+        1.4499,
+        1.7567,
+        -0.9774
+      ],
+      "net_per_fold": [
+        -0.7092,
+        -0.7913,
+        0.9642,
+        1.1903,
+        -1.5273
+      ],
+      "gross_mean": 0.3567,
+      "net_mean": -0.1747,
+      "n_pos_gross": 2,
+      "n_pos_net": 2,
+      "beats_llm_gross": 3,
+      "beats_llm_net": 3,
+      "traded_per_fold": [
+        342,
+        418,
+        424,
+        359,
+        295
+      ],
+      "hit_per_fold": [
+        0.5146,
+        0.4593,
+        0.5542,
+        0.5404,
+        0.4915
+      ],
+      "overlap_llm_per_fold": [
+        0.8889,
+        0.5885,
+        0.6344,
+        0.8301,
+        0.7017
+      ]
+    },
+    "|recent move| gate": {
+      "gross_per_fold": [
+        -1.0642,
+        -1.2459,
+        0.7098,
+        2.0732,
+        0.0798
+      ],
+      "net_per_fold": [
+        -1.4234,
+        -1.6038,
+        0.3133,
+        1.5517,
+        -0.3859
+      ],
+      "gross_mean": 0.1106,
+      "net_mean": -0.3096,
+      "n_pos_gross": 3,
+      "n_pos_net": 2,
+      "beats_llm_gross": 2,
+      "beats_llm_net": 3,
+      "traded_per_fold": [
+        341,
+        412,
+        429,
+        362,
+        300
+      ],
+      "hit_per_fold": [
+        0.4604,
+        0.4417,
+        0.5152,
+        0.5746,
+        0.55
+      ],
+      "overlap_llm_per_fold": [
+        0.3578,
+        0.1942,
+        0.1841,
+        0.2873,
+        0.35
+      ]
+    },
+    "random gate (matched)": {
+      "gross_per_fold": [
+        -0.64,
+        0.7067,
+        1.1039,
+        -0.6027,
+        -0.665
+      ],
+      "net_per_fold": [
+        -1.0997,
+        0.2712,
+        0.6055,
+        -1.1287,
+        -1.1952
+      ],
+      "gross_mean": -0.0194,
+      "net_mean": -0.5094,
+      "n_pos_gross": 2,
+      "n_pos_net": 2,
+      "beats_llm_gross": 3,
+      "beats_llm_net": 3,
+      "traded_per_fold": [
+        340,
+        416,
+        427,
+        357,
+        295
+      ],
+      "hit_per_fold": [
+        0.4912,
+        0.5264,
+        0.548,
+        0.5042,
+        0.4881
+      ],
+      "overlap_llm_per_fold": [
+        0.4,
+        0.2236,
+        0.2061,
+        0.3754,
+        0.4441
+      ]
+    },
+    "no gate (all)": {
+      "gross_per_fold": [
+        -0.0384,
+        -0.1475,
+        0.4149,
+        0.0846,
+        -0.4787
+      ],
+      "net_per_fold": [
+        -0.4868,
+        -0.5835,
+        -0.0414,
+        -0.476,
+        -1.0459
+      ],
+      "gross_mean": -0.033,
+      "net_mean": -0.5267,
+      "n_pos_gross": 2,
+      "n_pos_net": 0,
+      "beats_llm_gross": 2,
+      "beats_llm_net": 2,
+      "traded_per_fold": [
+        1522,
+        1983,
+        1978,
+        1667,
+        1362
+      ],
+      "hit_per_fold": [
+        0.4987,
+        0.4831,
+        0.5233,
+        0.5261,
+        0.4978
+      ],
+      "overlap_llm_per_fold": [
+        0.3824,
+        0.2108,
+        0.2164,
+        0.3467,
+        0.4236
+      ]
+    },
+    "Env-ensemble logistic (worst-case)": {
+      "gross_per_fold": [
+        -0.0992,
+        -0.8178,
+        0.1076,
+        -0.4834,
+        -0.5367
+      ],
+      "net_per_fold": [
+        -0.6135,
+        -1.2983,
+        -0.3565,
+        -1.0565,
+        -1.0857
+      ],
+      "gross_mean": -0.3659,
+      "net_mean": -0.8821,
+      "n_pos_gross": 1,
+      "n_pos_net": 0,
+      "beats_llm_gross": 1,
+      "beats_llm_net": 1,
+      "traded_per_fold": [
+        339,
+        417,
+        422,
+        354,
+        298
+      ],
+      "hit_per_fold": [
+        0.5133,
+        0.4916,
+        0.5261,
+        0.5113,
+        0.4866
+      ],
+      "overlap_llm_per_fold": [
+        0.5516,
+        0.3477,
+        0.3199,
+        0.4859,
+        0.6074
+      ]
+    },
+    "Env-ensemble logistic (mean)": {
+      "gross_per_fold": [
+        -0.0151,
+        -0.4806,
+        1.4397,
+        1.7029,
+        -0.5066
+      ],
+      "net_per_fold": [
+        -0.5907,
+        -0.9446,
+        0.9534,
+        1.1404,
+        -1.0622
+      ],
+      "gross_mean": 0.4281,
+      "net_mean": -0.1007,
+      "n_pos_gross": 2,
+      "n_pos_net": 2,
+      "beats_llm_gross": 3,
+      "beats_llm_net": 3,
+      "traded_per_fold": [
+        342,
+        416,
+        425,
+        359,
+        296
+      ],
+      "hit_per_fold": [
+        0.5088,
+        0.4591,
+        0.5459,
+        0.5432,
+        0.5068
+      ],
+      "overlap_llm_per_fold": [
+        0.9094,
+        0.5889,
+        0.5647,
+        0.8607,
+        0.7128
+      ]
+    },
+    "L2 logistic direction model (matched)": {
+      "gross_per_fold": [
+        -1.4936,
+        2.2757,
+        1.5244,
+        4.0618,
+        2.3317
+      ],
+      "net_per_fold": [
+        -1.9204,
+        1.829,
+        1.0304,
+        3.5159,
+        1.8468
+      ],
+      "gross_mean": 1.74,
+      "net_mean": 1.2604,
+      "n_pos_gross": 4,
+      "n_pos_net": 4,
+      "beats_llm_gross": 4,
+      "beats_llm_net": 4,
+      "traded_per_fold": [
+        343,
+        417,
+        428,
+        361,
+        299
+      ],
+      "hit_per_fold": [
+        0.4869,
+        0.5612,
+        0.5561,
+        0.651,
+        0.5953
+      ],
+      "overlap_llm_per_fold": [
+        0.5714,
+        0.4245,
+        0.3762,
+        0.3934,
+        0.4114
+      ]
+    },
+    "SC-EARL actions (per-dec twin)": {
+      "gross_per_fold": [
+        0.3855,
+        0.3874,
+        0.7884,
+        0.9223,
+        0.7639
+      ],
+      "net_per_fold": [
+        -0.1567,
+        -0.081,
+        0.3026,
+        0.3672,
+        0.1828
+      ],
+      "gross_mean": 0.6495,
+      "net_mean": 0.123,
+      "n_pos_gross": 5,
+      "n_pos_net": 3,
+      "beats_llm_gross": 2,
+      "beats_llm_net": 2,
+      "traded_per_fold": [
+        334,
+        418,
+        428,
+        355,
+        288
+      ],
+      "hit_per_fold": [
+        0.506,
+        0.5096,
+        0.5327,
+        0.5239,
+        0.5312
+      ],
+      "overlap_llm_per_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "summary_per_dec_at_test_implied_frac": {
+    "LLM-confidence gate": {
+      "gross_per_fold": [
+        0.5451,
+        0.3874,
+        0.7884,
+        0.9223,
+        0.7639
+      ],
+      "net_per_fold": [
+        0.0037,
+        -0.081,
+        0.3026,
+        0.3672,
+        0.1828
+      ],
+      "gross_mean": 0.6814,
+      "net_mean": 0.1551,
+      "n_pos_gross": 5,
+      "n_pos_net": 4,
+      "beats_llm_gross": 0,
+      "beats_llm_net": 0,
+      "traded_per_fold": [
+        337,
+        418,
+        428,
+        355,
+        288
+      ],
+      "hit_per_fold": [
+        0.5104,
+        0.5096,
+        0.5327,
+        0.5239,
+        0.5312
+      ],
+      "overlap_llm_per_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "|graph potential| gate": {
+      "gross_per_fold": [
+        0.4136,
+        0.2154,
+        0.855,
+        1.0733,
+        0.4573
+      ],
+      "net_per_fold": [
+        -0.1126,
+        -0.2563,
+        0.3716,
+        0.5264,
+        -0.1156
+      ],
+      "gross_mean": 0.6029,
+      "net_mean": 0.0827,
+      "n_pos_gross": 5,
+      "n_pos_net": 2,
+      "beats_llm_gross": 2,
+      "beats_llm_net": 2,
+      "traded_per_fold": [
+        337,
+        419,
+        430,
+        356,
+        289
+      ],
+      "hit_per_fold": [
+        0.5074,
+        0.5036,
+        0.5326,
+        0.5225,
+        0.519
+      ],
+      "overlap_llm_per_fold": [
+        0.9466,
+        0.9523,
+        0.9488,
+        0.9551,
+        0.9792
+      ]
+    },
+    "Learned logistic gate": {
+      "gross_per_fold": [
+        -0.1779,
+        -0.2942,
+        1.5148,
+        1.7354,
+        -0.8
+      ],
+      "net_per_fold": [
+        -0.7653,
+        -0.7595,
+        1.0304,
+        1.1679,
+        -1.3532
+      ],
+      "gross_mean": 0.3956,
+      "net_mean": -0.1359,
+      "n_pos_gross": 2,
+      "n_pos_net": 2,
+      "beats_llm_gross": 2,
+      "beats_llm_net": 2,
+      "traded_per_fold": [
+        338,
+        419,
+        425,
+        354,
+        290
+      ],
+      "hit_per_fold": [
+        0.5118,
+        0.4606,
+        0.5553,
+        0.5367,
+        0.4931
+      ],
+      "overlap_llm_per_fold": [
+        0.645,
+        0.5871,
+        0.6329,
+        0.8107,
+        0.6586
+      ]
+    },
+    "|recent move| gate": {
+      "gross_per_fold": [
+        -1.0353,
+        -1.1916,
+        0.7098,
+        2.0637,
+        -0.0564
+      ],
+      "net_per_fold": [
+        -1.3942,
+        -1.5499,
+        0.3133,
+        1.5406,
+        -0.5245
+      ],
+      "gross_mean": 0.098,
+      "net_mean": -0.3229,
+      "n_pos_gross": 2,
+      "n_pos_net": 2,
+      "beats_llm_gross": 1,
+      "beats_llm_net": 2,
+      "traded_per_fold": [
+        340,
+        414,
+        429,
+        359,
+        293
+      ],
+      "hit_per_fold": [
+        0.4618,
+        0.4444,
+        0.5152,
+        0.5738,
+        0.5461
+      ],
+      "overlap_llm_per_fold": [
+        0.2029,
+        0.1957,
+        0.1841,
+        0.1727,
+        0.2082
+      ]
+    },
+    "random gate (matched)": {
+      "gross_per_fold": [
+        -0.7317,
+        0.7751,
+        1.1755,
+        -0.5397,
+        -0.4531
+      ],
+      "net_per_fold": [
+        -1.19,
+        0.341,
+        0.679,
+        -1.0649,
+        -0.9973
+      ],
+      "gross_mean": 0.0452,
+      "net_mean": -0.4465,
+      "n_pos_gross": 2,
+      "n_pos_net": 2,
+      "beats_llm_gross": 2,
+      "beats_llm_net": 2,
+      "traded_per_fold": [
+        336,
+        417,
+        428,
+        352,
+        289
+      ],
+      "hit_per_fold": [
+        0.4881,
+        0.5276,
+        0.5491,
+        0.5085,
+        0.4913
+      ],
+      "overlap_llm_per_fold": [
+        0.2054,
+        0.223,
+        0.2079,
+        0.2358,
+        0.1903
+      ]
+    },
+    "no gate (all)": {
+      "gross_per_fold": [
+        -0.0384,
+        -0.1475,
+        0.4149,
+        0.0846,
+        -0.4787
+      ],
+      "net_per_fold": [
+        -0.4868,
+        -0.5835,
+        -0.0414,
+        -0.476,
+        -1.0459
+      ],
+      "gross_mean": -0.033,
+      "net_mean": -0.5267,
+      "n_pos_gross": 2,
+      "n_pos_net": 0,
+      "beats_llm_gross": 0,
+      "beats_llm_net": 0,
+      "traded_per_fold": [
+        1522,
+        1983,
+        1978,
+        1667,
+        1362
+      ],
+      "hit_per_fold": [
+        0.4987,
+        0.4831,
+        0.5233,
+        0.5261,
+        0.4978
+      ],
+      "overlap_llm_per_fold": [
+        0.2214,
+        0.2108,
+        0.2164,
+        0.213,
+        0.2115
+      ]
+    },
+    "Env-ensemble logistic (worst-case)": {
+      "gross_per_fold": [
+        0.0092,
+        -0.8454,
+        0.1059,
+        -0.5102,
+        -0.5023
+      ],
+      "net_per_fold": [
+        -0.5051,
+        -1.3262,
+        -0.3588,
+        -1.0814,
+        -1.0622
+      ],
+      "gross_mean": -0.3486,
+      "net_mean": -0.8667,
+      "n_pos_gross": 2,
+      "n_pos_net": 0,
+      "beats_llm_gross": 0,
+      "beats_llm_net": 0,
+      "traded_per_fold": [
+        335,
+        418,
+        423,
+        349,
+        292
+      ],
+      "hit_per_fold": [
+        0.5164,
+        0.4904,
+        0.5248,
+        0.51,
+        0.4863
+      ],
+      "overlap_llm_per_fold": [
+        0.1731,
+        0.3469,
+        0.3191,
+        0.3496,
+        0.5685
+      ]
+    },
+    "Env-ensemble logistic (mean)": {
+      "gross_per_fold": [
+        0.0716,
+        -0.5278,
+        1.4265,
+        1.6612,
+        -0.7618
+      ],
+      "net_per_fold": [
+        -0.5016,
+        -0.9915,
+        0.9397,
+        1.1022,
+        -1.3161
+      ],
+      "gross_mean": 0.3739,
+      "net_mean": -0.1535,
+      "n_pos_gross": 3,
+      "n_pos_net": 2,
+      "beats_llm_gross": 2,
+      "beats_llm_net": 2,
+      "traded_per_fold": [
+        338,
+        417,
+        426,
+        354,
+        290
+      ],
+      "hit_per_fold": [
+        0.5148,
+        0.458,
+        0.5446,
+        0.5395,
+        0.4966
+      ],
+      "overlap_llm_per_fold": [
+        0.645,
+        0.5875,
+        0.5634,
+        0.791,
+        0.6724
+      ]
+    },
+    "L2 logistic direction model (matched)": {
+      "gross_per_fold": [
+        -1.5075,
+        2.2589,
+        1.5115,
+        4.2102,
+        2.2012
+      ],
+      "net_per_fold": [
+        -1.935,
+        1.8118,
+        1.017,
+        3.6656,
+        1.7178
+      ],
+      "gross_mean": 1.7349,
+      "net_mean": 1.2554,
+      "n_pos_gross": 4,
+      "n_pos_net": 4,
+      "beats_llm_gross": 4,
+      "beats_llm_net": 4,
+      "traded_per_fold": [
+        339,
+        418,
+        429,
+        356,
+        293
+      ],
+      "hit_per_fold": [
+        0.4867,
+        0.5598,
+        0.5548,
+        0.6573,
+        0.5939
+      ],
+      "overlap_llm_per_fold": [
+        0.4749,
+        0.4234,
+        0.3753,
+        0.3539,
+        0.3106
+      ]
+    },
+    "SC-EARL actions (per-dec twin)": {
+      "gross_per_fold": [
+        0.3855,
+        0.3874,
+        0.7884,
+        0.9223,
+        0.7639
+      ],
+      "net_per_fold": [
+        -0.1567,
+        -0.081,
+        0.3026,
+        0.3672,
+        0.1828
+      ],
+      "gross_mean": 0.6495,
+      "net_mean": 0.123,
+      "n_pos_gross": 5,
+      "n_pos_net": 3,
+      "beats_llm_gross": 0,
+      "beats_llm_net": 0,
+      "traded_per_fold": [
+        334,
+        418,
+        428,
+        355,
+        288
+      ],
+      "hit_per_fold": [
+        0.506,
+        0.5096,
+        0.5327,
+        0.5239,
+        0.5312
+      ],
+      "overlap_llm_per_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "summary_walkforward_convention": {
+    "SC-EARL (walk-forward, quoted+reproduced)": {
+      "net_per_fold": [
+        -0.6671,
+        -1.961,
+        2.9005,
+        1.4332,
+        -0.5251
+      ],
+      "net_mean": 0.2361,
+      "n_pos_net": 2,
+      "beats_llm_net_CONVENTION_MISMATCH": 3,
+      "traded_per_fold": [
+        340,
+        423,
+        434,
+        357,
+        293
+      ]
+    },
+    "L2 logistic direction model (pm net)": {
+      "net_per_fold": [
+        -3.1709,
+        3.2776,
+        8.8456,
+        6.5136,
+        1.0848
+      ],
+      "net_mean": 3.3101,
+      "n_pos_net": 4,
+      "beats_llm_net_CONVENTION_MISMATCH": 4,
+      "traded_per_fold": [
+        347,
+        422,
+        433,
+        362,
+        299
+      ]
+    },
+    "GraphOnly (walk-forward, quoted)": {
+      "net_per_fold": [
+        -3.218,
+        -5.9397,
+        1.6716,
+        0.7709,
+        -5.5121
+      ],
+      "net_mean": -2.4455,
+      "n_pos_net": 2,
+      "traded_per_fold": [
+        1548,
+        2017,
+        2018,
+        1703,
+        1388
+      ]
+    },
+    "LLMOnly (walk-forward, quoted)": {
+      "net_per_fold": [
+        2.6818,
+        -0.7846,
+        -1.7275,
+        -2.5733,
+        -1.9199
+      ],
+      "net_mean": -0.8647,
+      "n_pos_net": 1,
+      "traded_per_fold": [
+        442,
+        665,
+        619,
+        491,
+        506
+      ]
+    }
+  },
+  "cache": {
+    "path": "outputs/cache_pt_gatewf/llm_cache.json",
+    "entries_before": 4001,
+    "entries_after": 4001,
+    "new_api_calls": 0
+  },
+  "runtime_sec": 21.2
+}

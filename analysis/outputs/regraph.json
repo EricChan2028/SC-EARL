@@ -1,0 +1,57 @@
+{
+ "n_days": 484,
+ "first_test": "2023-07-06",
+ "pretest_rows": 363,
+ "train_rows": 290,
+ "pretest": {
+  "ddof": 1,
+  "n_mine": 175,
+  "n_released": 175,
+  "n_common": 175,
+  "set_equal": true,
+  "relation_flips": 0,
+  "max_weight_absdiff": 5.083917220261025e-07
+ },
+ "train_only": {
+  "ddof": 1,
+  "n_mine": 180,
+  "n_released": 180,
+  "n_common": 180,
+  "set_equal": true,
+  "relation_flips": 0,
+  "max_weight_absdiff": 5.098513388701598e-07
+ },
+ "full_sample": {
+  "ddof": 1,
+  "n_mine": 169,
+  "n_released": 169,
+  "n_common": 169,
+  "set_equal": true,
+  "relation_flips": 0,
+  "max_weight_absdiff": 4.926740274496799e-07
+ },
+ "leak_mechanism": {
+  "only_full_sample": {
+   "n": 38,
+   "mean_abs_test_C": 0.11044720089347156,
+   "median_abs_test_C": 0.1117929098839719,
+   "sign_agree_test": 0.9210526315789473
+  },
+  "only_pretest": {
+   "n": 44,
+   "mean_abs_test_C": 0.06881954097142903,
+   "median_abs_test_C": 0.049190468908343034,
+   "sign_agree_test": 0.13636363636363635
+  },
+  "in_both": {
+   "n": 131,
+   "mean_abs_test_C": 0.06704516108750463,
+   "median_abs_test_C": 0.05555543897833297,
+   "sign_agree_test": 0.6870229007633588
+  }
+ },
+ "jaccard_pretest_vs_full": 0.6150234741784038,
+ "corr_pretestC_fullC_allpairs": 0.9614814106516405,
+ "corr_testC_fullC_allpairs": 0.31282216633396354,
+ "corr_testC_pretestC_allpairs": 0.053005302734285324
+}

@@ -1,0 +1,1238 @@
+{
+ "qwen-plus": {
+  "n_table": 4135,
+  "n_coarse_found": 180,
+  "payloads": {
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.95
+   },
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=supplies_to; hop=2; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=major_contract; relation=supplies_to; hop=2; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=major_contract; relation=supplies_to; hop=3; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=major_contract; relation=supplies_to; hop=3; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.95
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.85
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=major_contract; relation=buys_from; hop=2; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.85
+   },
+   "event=major_contract; relation=buys_from; hop=2; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.35
+   },
+   "event=major_contract; relation=buys_from; hop=3; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=major_contract; relation=buys_from; hop=3; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.85
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=2; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=major_contract; relation=same_industry; hop=2; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=3; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=co_holder; hop=1; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=co_holder; hop=1; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=co_holder; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=co_holder; hop=2; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=co_holder; hop=2; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=co_holder; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=co_holder; hop=3; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=co_holder; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=co_holder; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=supplies_to; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=production_halt; relation=supplies_to; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=supplies_to; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=production_halt; relation=supplies_to; hop=3; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=buys_from; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.95
+   },
+   "event=production_halt; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=production_halt; relation=buys_from; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=production_halt; relation=buys_from; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=production_halt; relation=buys_from; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=production_halt; relation=buys_from; hop=3; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=same_industry; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=production_halt; relation=same_industry; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=production_halt; relation=same_industry; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=production_halt; relation=same_industry; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=co_holder; hop=1; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=co_holder; hop=1; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=co_holder; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=co_holder; hop=2; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=co_holder; hop=2; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=co_holder; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=co_holder; hop=3; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=co_holder; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=co_holder; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=supplies_to; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=price_hike; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=price_hike; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=price_hike; relation=supplies_to; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=price_hike; relation=supplies_to; hop=2; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=price_hike; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=price_hike; relation=supplies_to; hop=3; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=price_hike; relation=supplies_to; hop=3; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=price_hike; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=buys_from; hop=1; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.0
+   },
+   "event=price_hike; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.0
+   },
+   "event=price_hike; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=price_hike; relation=buys_from; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=price_hike; relation=buys_from; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=price_hike; relation=buys_from; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=price_hike; relation=buys_from; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=price_hike; relation=buys_from; hop=3; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=price_hike; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=same_industry; hop=1; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=price_hike; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=price_hike; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=price_hike; relation=same_industry; hop=2; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=price_hike; relation=same_industry; hop=2; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=price_hike; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=same_industry; hop=3; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=price_hike; relation=same_industry; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=price_hike; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=co_holder; hop=1; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=co_holder; hop=1; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=price_hike; relation=co_holder; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=co_holder; hop=2; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=price_hike; relation=co_holder; hop=2; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=co_holder; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=co_holder; hop=3; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=co_holder; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=price_hike; relation=co_holder; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.85
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.6
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=capacity_expansion; relation=buys_from; hop=1; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.85
+   },
+   "event=capacity_expansion; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=capacity_expansion; relation=buys_from; hop=2; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.85
+   },
+   "event=capacity_expansion; relation=buys_from; hop=2; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=capacity_expansion; relation=buys_from; hop=3; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=capacity_expansion; relation=buys_from; hop=3; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=same_industry; hop=1; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=capacity_expansion; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=2; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=capacity_expansion; relation=same_industry; hop=2; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.45
+   },
+   "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=capacity_expansion; relation=same_industry; hop=3; link_strength=high": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=capacity_expansion; relation=same_industry; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=capacity_expansion; relation=co_holder; hop=1; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=co_holder; hop=1; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=co_holder; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=co_holder; hop=2; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=co_holder; hop=2; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=co_holder; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=co_holder; hop=3; link_strength=high": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=co_holder; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=co_holder; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=supplies_to; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=guidance_cut; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=supplies_to; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=guidance_cut; relation=supplies_to; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=guidance_cut; relation=supplies_to; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=guidance_cut; relation=supplies_to; hop=3; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=buys_from; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.92
+   },
+   "event=guidance_cut; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=guidance_cut; relation=buys_from; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=guidance_cut; relation=buys_from; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=guidance_cut; relation=buys_from; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=guidance_cut; relation=buys_from; hop=3; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=guidance_cut; relation=same_industry; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=guidance_cut; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=same_industry; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=guidance_cut; relation=same_industry; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.25
+   },
+   "event=guidance_cut; relation=same_industry; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=guidance_cut; relation=same_industry; hop=3; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=co_holder; hop=1; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.85
+   },
+   "event=guidance_cut; relation=co_holder; hop=1; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=co_holder; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=co_holder; hop=2; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=guidance_cut; relation=co_holder; hop=2; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.45
+   },
+   "event=guidance_cut; relation=co_holder; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=co_holder; hop=3; link_strength=high": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=guidance_cut; relation=co_holder; hop=3; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=co_holder; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   }
+  }
+ },
+ "qwen-turbo": {
+  "n_table": 41,
+  "n_coarse_found": 41,
+  "payloads": {
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.6
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.7
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": 0,
+    "confidence": 0.5
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   }
+  }
+ },
+ "qwen-max": {
+  "n_table": 41,
+  "n_coarse_found": 41,
+  "payloads": {
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.7
+   },
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.7
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.6
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.7
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.6
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.2
+   }
+  }
+ },
+ "qwen-long": {
+  "n_table": 41,
+  "n_coarse_found": 41,
+  "payloads": {
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.75
+   },
+   "event=major_contract; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.85
+   },
+   "event=major_contract; relation=buys_from; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=major_contract; relation=buys_from; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.35
+   },
+   "event=major_contract; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.35
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": 1,
+    "confidence": 0.65
+   },
+   "event=major_contract; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=major_contract; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.75
+   },
+   "event=production_halt; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=production_halt; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=production_halt; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=mid": {
+    "direction": -1,
+    "confidence": 0.65
+   },
+   "event=production_halt; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=production_halt; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=production_halt; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=buys_from; hop=1; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.4
+   },
+   "event=capacity_expansion; relation=buys_from; hop=2; link_strength=low": {
+    "direction": 1,
+    "confidence": 0.35
+   },
+   "event=capacity_expansion; relation=buys_from; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=same_industry; hop=1; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.3
+   },
+   "event=capacity_expansion; relation=same_industry; hop=2; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=capacity_expansion; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   },
+   "event=guidance_cut; relation=supplies_to; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=supplies_to; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=guidance_cut; relation=supplies_to; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=buys_from; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=buys_from; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=guidance_cut; relation=buys_from; hop=3; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.35
+   },
+   "event=guidance_cut; relation=same_industry; hop=1; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.4
+   },
+   "event=guidance_cut; relation=same_industry; hop=2; link_strength=low": {
+    "direction": -1,
+    "confidence": 0.3
+   },
+   "event=guidance_cut; relation=same_industry; hop=3; link_strength=low": {
+    "direction": 0,
+    "confidence": 0.2
+   }
+  }
+ }
+}

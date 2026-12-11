@@ -1,0 +1,996 @@
+{
+ "results": {
+  "30_main": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 1.4364259022718886,
+     "mtm_rt": 0.8377757649904566,
+     "sharpe_gross": 2.8587065837235217,
+     "traded": 472
+    },
+    "confidence only": {
+     "sharpe": 1.4364259022718886,
+     "mtm_rt": 0.8377757649904566,
+     "sharpe_gross": 2.8587065837235217,
+     "traded": 472
+    },
+    "first-hop rule": {
+     "sharpe": 0.7935336829869877,
+     "mtm_rt": 0.6507075141991757,
+     "sharpe_gross": 2.2144996727458843,
+     "traded": 486
+    },
+    "first hop, no industry": {
+     "sharpe": 0.7575857875055109,
+     "mtm_rt": 0.6052253517726514,
+     "sharpe_gross": 2.415861466777884,
+     "traded": 462
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 5,
+    "same_industry/production_halt": 1,
+    "same_industry/capacity_expansion": 8
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 0,
+    "production_halt": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 10
+   },
+   "n_first_hop": 486,
+   "n_dropped": 14,
+   "conflict_cut_trades": 0
+  },
+  "30_fold0": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 0.0,
+    "conflict_conf": 0.5,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": -0.66712899869683,
+     "mtm_rt": -0.15512023475379677,
+     "sharpe_gross": 0.6424874679973821,
+     "traded": 340
+    },
+    "confidence only": {
+     "sharpe": -0.5217903728445328,
+     "mtm_rt": -0.09110728761123316,
+     "sharpe_gross": 0.78466578932163,
+     "traded": 343
+    },
+    "first-hop rule": {
+     "sharpe": -0.16774354867484614,
+     "mtm_rt": 0.2565035323423748,
+     "sharpe_gross": 1.2380573344336827,
+     "traded": 353
+    },
+    "first hop, no industry": {
+     "sharpe": -0.5919585526122171,
+     "mtm_rt": -0.10278326246937455,
+     "sharpe_gross": 0.7212065890096871,
+     "traded": 342
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 7,
+    "same_industry/capacity_expansion": 3
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 1
+   },
+   "n_first_hop": 353,
+   "n_dropped": 10,
+   "conflict_cut_trades": 3
+  },
+  "30_fold1": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": -1.9610081264002637,
+     "mtm_rt": -0.6031952433313147,
+     "sharpe_gross": -0.6318336428574,
+     "traded": 423
+    },
+    "confidence only": {
+     "sharpe": -1.9610081264002637,
+     "mtm_rt": -0.6031952433313147,
+     "sharpe_gross": -0.6318336428574,
+     "traded": 423
+    },
+    "first-hop rule": {
+     "sharpe": -2.4254043008337196,
+     "mtm_rt": -0.7077353587240525,
+     "sharpe_gross": -1.069507059514898,
+     "traded": 443
+    },
+    "first hop, no industry": {
+     "sharpe": -1.9005644997526483,
+     "mtm_rt": -0.5989866832890035,
+     "sharpe_gross": -0.5486947314576371,
+     "traded": 420
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 7,
+    "same_industry/production_halt": 3,
+    "same_industry/capacity_expansion": 10
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 0,
+    "production_halt": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 3
+   },
+   "n_first_hop": 443,
+   "n_dropped": 20,
+   "conflict_cut_trades": 0
+  },
+  "30_fold2": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 2.900463671008344,
+     "mtm_rt": 0.6654234189322663,
+     "sharpe_gross": 4.251589080556232,
+     "traded": 434
+    },
+    "confidence only": {
+     "sharpe": 2.900463671008344,
+     "mtm_rt": 0.6654234189322663,
+     "sharpe_gross": 4.251589080556232,
+     "traded": 434
+    },
+    "first-hop rule": {
+     "sharpe": 2.476247157407035,
+     "mtm_rt": 0.6432846323575923,
+     "sharpe_gross": 3.6202176094121405,
+     "traded": 456
+    },
+    "first hop, no industry": {
+     "sharpe": 2.9159631448074195,
+     "mtm_rt": 0.6191532084499318,
+     "sharpe_gross": 4.264635848913318,
+     "traded": 432
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 6,
+    "same_industry/production_halt": 3,
+    "same_industry/capacity_expansion": 13
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 0,
+    "production_halt": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 2
+   },
+   "n_first_hop": 456,
+   "n_dropped": 22,
+   "conflict_cut_trades": 0
+  },
+  "30_fold3": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 1.4332498718549063,
+     "mtm_rt": -0.11231150819891718,
+     "sharpe_gross": 3.1828364655568886,
+     "traded": 357
+    },
+    "confidence only": {
+     "sharpe": 1.4332498718549063,
+     "mtm_rt": -0.11231150819891718,
+     "sharpe_gross": 3.1828364655568886,
+     "traded": 357
+    },
+    "first-hop rule": {
+     "sharpe": 2.214392663777446,
+     "mtm_rt": 0.4333494353632593,
+     "sharpe_gross": 3.7017312765387476,
+     "traded": 373
+    },
+    "first hop, no industry": {
+     "sharpe": 1.4221006503129077,
+     "mtm_rt": -0.19782279183849996,
+     "sharpe_gross": 3.15200487037824,
+     "traded": 356
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 6,
+    "same_industry/capacity_expansion": 10
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 1
+   },
+   "n_first_hop": 373,
+   "n_dropped": 16,
+   "conflict_cut_trades": 0
+  },
+  "30_fold4": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": -0.5251465562671478,
+     "mtm_rt": 0.17404225800063286,
+     "sharpe_gross": 1.2886440546302016,
+     "traded": 293
+    },
+    "confidence only": {
+     "sharpe": -0.5251465562671478,
+     "mtm_rt": 0.17404225800063286,
+     "sharpe_gross": 1.2886440546302016,
+     "traded": 293
+    },
+    "first-hop rule": {
+     "sharpe": -1.2110330112077288,
+     "mtm_rt": -0.00255603732155009,
+     "sharpe_gross": 0.5607825025176207,
+     "traded": 299
+    },
+    "first hop, no industry": {
+     "sharpe": -0.4619941263432486,
+     "mtm_rt": 0.026451286326961723,
+     "sharpe_gross": 1.30897310624262,
+     "traded": 290
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 1,
+    "same_industry/capacity_expansion": 5
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 3
+   },
+   "n_first_hop": 299,
+   "n_dropped": 6,
+   "conflict_cut_trades": 0
+  },
+  "500_main": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 0.9843604744786157,
+     "mtm_rt": -0.08560148563140768,
+     "sharpe_gross": 2.0135212236914155,
+     "traded": 25578
+    },
+    "confidence only": {
+     "sharpe": 0.9843604744786157,
+     "mtm_rt": -0.08560148563140768,
+     "sharpe_gross": 2.0135212236914155,
+     "traded": 25578
+    },
+    "first-hop rule": {
+     "sharpe": 1.0126940432291707,
+     "mtm_rt": -0.06294333154025633,
+     "sharpe_gross": 2.0043118619664253,
+     "traded": 33470
+    },
+    "first hop, no industry": {
+     "sharpe": 1.0537390798270398,
+     "mtm_rt": -0.08330488076570972,
+     "sharpe_gross": 2.071880262826979,
+     "traded": 24968
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 4946,
+    "same_industry/production_halt": 1832,
+    "same_industry/price_hike": 328,
+    "same_industry/capacity_expansion": 786
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 19,
+    "production_halt": 6,
+    "price_hike": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 585
+   },
+   "n_first_hop": 33470,
+   "n_dropped": 7892,
+   "conflict_cut_trades": 0
+  },
+  "500_fold2020": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 0.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 0.33535870855398275,
+     "mtm_rt": -0.7824464911140457,
+     "sharpe_gross": 0.8204350537674773,
+     "traded": 7438
+    },
+    "confidence only": {
+     "sharpe": 1.3944843035451182,
+     "mtm_rt": -0.20934172682586072,
+     "sharpe_gross": 2.3483879594555215,
+     "traded": 12729
+    },
+    "first-hop rule": {
+     "sharpe": 1.3674847523484812,
+     "mtm_rt": -0.0018488647289610736,
+     "sharpe_gross": 2.324045545949962,
+     "traded": 16945
+    },
+    "first hop, no industry": {
+     "sharpe": 1.4209398757887035,
+     "mtm_rt": -0.2194262613460781,
+     "sharpe_gross": 2.377699141823746,
+     "traded": 12596
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 2422,
+    "same_industry/production_halt": 1470,
+    "same_industry/price_hike": 87,
+    "same_industry/capacity_expansion": 237
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 8,
+    "production_halt": 6,
+    "price_hike": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 119
+   },
+   "n_first_hop": 16945,
+   "n_dropped": 4216,
+   "conflict_cut_trades": 5291
+  },
+  "500_fold2021": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 0.0,
+    "conflict_conf": 0.5,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 0.5165644677815338,
+     "mtm_rt": -0.009351274613750304,
+     "sharpe_gross": 1.6037667190603202,
+     "traded": 8608
+    },
+    "confidence only": {
+     "sharpe": 0.5444359992402815,
+     "mtm_rt": 0.003592087940670954,
+     "sharpe_gross": 1.6328344670704555,
+     "traded": 8611
+    },
+    "first-hop rule": {
+     "sharpe": 0.5569057879920843,
+     "mtm_rt": -0.189825855564943,
+     "sharpe_gross": 1.8165957043929972,
+     "traded": 11433
+    },
+    "first hop, no industry": {
+     "sharpe": 0.5650129098594912,
+     "mtm_rt": -0.007867656891684172,
+     "sharpe_gross": 1.6517415770608563,
+     "traded": 8526
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 2119,
+    "same_industry/production_halt": 385,
+    "same_industry/price_hike": 107,
+    "same_industry/capacity_expansion": 211
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 14,
+    "production_halt": 2,
+    "price_hike": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 69
+   },
+   "n_first_hop": 11433,
+   "n_dropped": 2822,
+   "conflict_cut_trades": 3
+  },
+  "500_fold2022": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 2.7209596270536824,
+     "mtm_rt": 1.4726383471670372,
+     "sharpe_gross": 3.675936801536897,
+     "traded": 7432
+    },
+    "confidence only": {
+     "sharpe": 2.7209596270536824,
+     "mtm_rt": 1.4726383471670372,
+     "sharpe_gross": 3.675936801536897,
+     "traded": 7432
+    },
+    "first-hop rule": {
+     "sharpe": 2.0824878999790033,
+     "mtm_rt": 1.072721498965941,
+     "sharpe_gross": 3.0265254807191293,
+     "traded": 9586
+    },
+    "first hop, no industry": {
+     "sharpe": 2.825839392943974,
+     "mtm_rt": 1.463545612049652,
+     "sharpe_gross": 3.757302290045722,
+     "traded": 7197
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 1344,
+    "same_industry/production_halt": 652,
+    "same_industry/price_hike": 16,
+    "same_industry/capacity_expansion": 142
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 2,
+    "production_halt": 1,
+    "price_hike": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 232
+   },
+   "n_first_hop": 9586,
+   "n_dropped": 2154,
+   "conflict_cut_trades": 0
+  },
+  "500_fold2023": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": -0.319192859638099,
+     "mtm_rt": -1.402059661646,
+     "sharpe_gross": 1.4629747508918864,
+     "traded": 9226
+    },
+    "confidence only": {
+     "sharpe": -0.319192859638099,
+     "mtm_rt": -1.402059661646,
+     "sharpe_gross": 1.4629747508918864,
+     "traded": 9226
+    },
+    "first-hop rule": {
+     "sharpe": -0.7746450170510931,
+     "mtm_rt": -1.6096382373164795,
+     "sharpe_gross": 0.8748467579303919,
+     "traded": 12073
+    },
+    "first hop, no industry": {
+     "sharpe": -0.464685724195436,
+     "mtm_rt": -1.4477612680819476,
+     "sharpe_gross": 1.2965518133854135,
+     "traded": 8980
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 1771,
+    "same_industry/production_halt": 415,
+    "same_industry/price_hike": 220,
+    "same_industry/capacity_expansion": 441
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 6,
+    "production_halt": 3,
+    "price_hike": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 237
+   },
+   "n_first_hop": 12073,
+   "n_dropped": 2847,
+   "conflict_cut_trades": 0
+  },
+  "500_fold2024": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 0.8438950800496441,
+     "mtm_rt": -0.06650382802565658,
+     "sharpe_gross": 1.7232056744497886,
+     "traded": 14349
+    },
+    "confidence only": {
+     "sharpe": 0.8438950800496441,
+     "mtm_rt": -0.06650382802565658,
+     "sharpe_gross": 1.7232056744497886,
+     "traded": 14349
+    },
+    "first-hop rule": {
+     "sharpe": 0.6453193806757817,
+     "mtm_rt": -0.09016739699333631,
+     "sharpe_gross": 1.4602061784922167,
+     "traded": 18805
+    },
+    "first hop, no industry": {
+     "sharpe": 0.9491168426203099,
+     "mtm_rt": -0.05813787869610583,
+     "sharpe_gross": 1.8221664796560333,
+     "traded": 14016
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 3084,
+    "same_industry/production_halt": 803,
+    "same_industry/price_hike": 181,
+    "same_industry/capacity_expansion": 388
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 11,
+    "production_halt": 1,
+    "price_hike": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 321
+   },
+   "n_first_hop": 18805,
+   "n_dropped": 4456,
+   "conflict_cut_trades": 0
+  },
+  "500_fold2025": {
+   "params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+   },
+   "rules": {
+    "SC-EARL": {
+     "sharpe": 3.38712573702698,
+     "mtm_rt": 0.9040119230674616,
+     "sharpe_gross": 4.644252997450809,
+     "traded": 11198
+    },
+    "confidence only": {
+     "sharpe": 3.38712573702698,
+     "mtm_rt": 0.9040119230674616,
+     "sharpe_gross": 4.644252997450809,
+     "traded": 11198
+    },
+    "first-hop rule": {
+     "sharpe": 3.2332469528638206,
+     "mtm_rt": 0.7655122276345173,
+     "sharpe_gross": 4.4573805211707205,
+     "traded": 14621
+    },
+    "first hop, no industry": {
+     "sharpe": 3.4104537947918283,
+     "mtm_rt": 0.8479696997967924,
+     "sharpe_gross": 4.651398140114286,
+     "traded": 10917
+    }
+   },
+   "dropped_first_hop": {
+    "same_industry/major_contract": 1850,
+    "same_industry/production_halt": 1028,
+    "same_industry/price_hike": 147,
+    "same_industry/capacity_expansion": 398
+   },
+   "kept_first_hop_industry": {
+    "major_contract": 11,
+    "production_halt": 6,
+    "price_hike": 0,
+    "capacity_expansion": 0,
+    "guidance_cut": 264
+   },
+   "n_first_hop": 14621,
+   "n_dropped": 3423,
+   "conflict_cut_trades": 0
+  }
+ },
+ "summary": {
+  "confidence only - first-hop rule [sharpe]": {
+   "wins": 8,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.17274705975933172,
+   "mean30": 0.0878619053766239,
+   "mean500": 0.2434846884115882,
+   "diffs": [
+    -0.35404682416968664,
+    0.46439617443345593,
+    0.42421651360130896,
+    -0.7811427919225398,
+    0.685886454940581,
+    0.026999551196636995,
+    -0.012469788751802824,
+    0.6384717270746791,
+    0.4554521574129941,
+    0.19857569937386244,
+    0.15387878416315948
+   ]
+  },
+  "confidence only - first-hop rule [mtm_rt]": {
+   "wins": 8,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.01505356395042949,
+   "mean30": -0.11799891324523792,
+   "mean500": 0.12593062828015233,
+   "diffs": [
+    -0.34761081995360793,
+    0.10454011539273778,
+    0.022138786574674052,
+    -0.5456609435621765,
+    0.17659829532218296,
+    -0.20749286209689966,
+    0.19341794350561395,
+    0.3999168482010962,
+    0.20757857567047955,
+    0.023663568967679738,
+    0.13849969543294427
+   ]
+  },
+  "confidence only - first-hop rule [sharpe_gross]": {
+   "wins": 8,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.21387386782001805,
+   "mean30": 0.16492401676405175,
+   "mean500": 0.2546654103666567,
+   "diffs": [
+    -0.4533915451120527,
+    0.43767341665749815,
+    0.6313714711440914,
+    -0.518894810981859,
+    0.7278615521125809,
+    0.024342413505559435,
+    -0.18376123732254168,
+    0.6494113208177676,
+    0.5881279929614945,
+    0.2629994959575719,
+    0.1868724762800884
+   ]
+  },
+  "SC-EARL - first-hop rule [sharpe]": {
+   "wins": 7,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.06071653682276985,
+   "mean30": 0.05879418020616446,
+   "mean500": 0.062318500669940984,
+   "diffs": [
+    -0.4993854500219838,
+    0.46439617443345593,
+    0.42421651360130896,
+    -0.7811427919225398,
+    0.685886454940581,
+    -1.0321260437944986,
+    -0.04034132021055059,
+    0.6384717270746791,
+    0.4554521574129941,
+    0.19857569937386244,
+    0.15387878416315948
+   ]
+  },
+  "SC-EARL - first-hop rule [mtm_rt]": {
+   "wins": 8,
+   "ties": 0,
+   "n": 11,
+   "mean": -0.04404289732094959,
+   "mean30": -0.13080150267375065,
+   "mean500": 0.0282559404730513,
+   "diffs": [
+    -0.41162376709617154,
+    0.10454011539273778,
+    0.022138786574674052,
+    -0.5456609435621765,
+    0.17659829532218296,
+    -0.7805976263850847,
+    0.1804745809511927,
+    0.3999168482010962,
+    0.20757857567047955,
+    0.023663568967679738,
+    0.13849969543294427
+   ]
+  },
+  "SC-EARL - first-hop rule [sharpe_gross]": {
+   "wins": 7,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.05940123372707015,
+   "mean30": 0.13648835249920216,
+   "mean500": -0.004838031916373202,
+   "diffs": [
+    -0.5955698664363006,
+    0.43767341665749815,
+    0.6313714711440914,
+    -0.518894810981859,
+    0.7278615521125809,
+    -1.5036104921824847,
+    -0.21282898533267702,
+    0.6494113208177676,
+    0.5881279929614945,
+    0.2629994959575719,
+    0.1868724762800884
+   ]
+  },
+  "first hop, no industry - first-hop rule [sharpe]": {
+   "wins": 9,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.19026954463134726,
+   "mean30": 0.09941753118880539,
+   "mean500": 0.2659795558334655,
+   "diffs": [
+    -0.42421500393737094,
+    0.5248398010810713,
+    0.43971598740038464,
+    -0.7922920134645384,
+    0.7490388848644802,
+    0.053455123440222296,
+    0.008107121867406808,
+    0.7433514929649707,
+    0.3099592928556571,
+    0.3037974619445283,
+    0.17720684192800773
+   ]
+  },
+  "first hop, no industry - first-hop rule [mtm_rt]": {
+   "wins": 7,
+   "ties": 0,
+   "n": 11,
+   "mean": -0.02229687018215619,
+   "mean30": -0.17536688936752165,
+   "mean500": 0.10526147913898166,
+   "diffs": [
+    -0.3592867948117493,
+    0.10874867543504896,
+    -0.024131423907660432,
+    -0.6311722272017593,
+    0.029007323648511812,
+    -0.21757739661711703,
+    0.18195819867325883,
+    0.3908241130837109,
+    0.16187696923453188,
+    0.03202951829723048,
+    0.08245747216227506
+   ]
+  },
+  "first hop, no industry - first-hop rule [sharpe_gross]": {
+   "wins": 8,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.22219120664814304,
+   "mean30": 0.16936880393978682,
+   "mean500": 0.26620987557177317,
+   "diffs": [
+    -0.5168507454239956,
+    0.520812328057261,
+    0.644418239501177,
+    -0.5497264061605076,
+    0.7481906037249992,
+    0.05365359587378382,
+    -0.1648541273321409,
+    0.7307768093265925,
+    0.42170505545502157,
+    0.3619603011638166,
+    0.1940176189435654
+   ]
+  },
+  "confidence only - first hop, no industry [sharpe]": {
+   "wins": 3,
+   "ties": 0,
+   "n": 11,
+   "mean": -0.01752248487201554,
+   "mean30": -0.01155562581218147,
+   "mean500": -0.022494867421877267,
+   "diffs": [
+    0.0701681797676843,
+    -0.06044362664761538,
+    -0.01549947379907568,
+    0.0111492215419986,
+    -0.06315242992389919,
+    -0.0264555722435853,
+    -0.020576910619209632,
+    -0.10487976589029158,
+    0.145492864557337,
+    -0.10522176257066584,
+    -0.023328057764848253
+   ]
+  },
+  "confidence only - first hop, no industry [mtm_rt]": {
+   "wins": 9,
+   "ties": 0,
+   "n": 11,
+   "mean": 0.03735043413258568,
+   "mean30": 0.057367976122283726,
+   "mean500": 0.020669149141170653,
+   "diffs": [
+    0.011675974858141397,
+    -0.004208560042311182,
+    0.046270210482334484,
+    0.08551128363958278,
+    0.14759097167367113,
+    0.010084534520217375,
+    0.011459744832355127,
+    0.009092735117385287,
+    0.04570160643594767,
+    -0.008365949329550745,
+    0.05604222327066921
+   ]
+  },
+  "confidence only - first hop, no industry [sharpe_gross]": {
+   "wins": 3,
+   "ties": 0,
+   "n": 11,
+   "mean": -0.00831733882812492,
+   "mean30": -0.004444787175735066,
+   "mean500": -0.011544465205116464,
+   "diffs": [
+    0.06345920031194285,
+    -0.08313891139976282,
+    -0.013046768357085625,
+    0.03083159517864864,
+    -0.02032905161241838,
+    -0.029311182368224387,
+    -0.018907109990400794,
+    -0.08136548850882486,
+    0.16642293750647297,
+    -0.09896080520624473,
+    -0.007145142663476989
+   ]
+  },
+  "SC-EARL - confidence only [sharpe]": {
+   "wins": 0,
+   "ties": 8,
+   "n": 11,
+   "mean": -0.11203052293656186,
+   "mean30": -0.029067725170459434,
+   "mean500": -0.1811661877416472,
+   "diffs": [
+    -0.14533862585229718,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0591255949911353,
+    -0.027871531458747767,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "SC-EARL - confidence only [mtm_rt]": {
+   "wins": 0,
+   "ties": 8,
+   "n": 11,
+   "mean": -0.05909646127137909,
+   "mean30": -0.012802589428512723,
+   "mean500": -0.09767468780710105,
+   "diffs": [
+    -0.06401294714256361,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.573104764288185,
+    -0.012943362554421259,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "SC-EARL - confidence only [sharpe_gross]": {
+   "wins": 0,
+   "ties": 8,
+   "n": 11,
+   "mean": -0.15447263409294792,
+   "mean30": -0.02843566426484958,
+   "mean500": -0.2595034422830299,
+   "diffs": [
+    -0.1421783213242479,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.527952905688044,
+    -0.02906774801013534,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "wf_mean SC-EARL 30 sharpe": 0.23608597229980172,
+  "wf_mean SC-EARL 30 mtm_rt": -0.006232261870225892,
+  "wf_mean SC-EARL 30 sharpe_gross": 1.746744685176661,
+  "wf_mean SC-EARL 500 sharpe": 1.2474517934712874,
+  "wf_mean SC-EARL 500 mtm_rt": 0.019381502472507712,
+  "wf_mean SC-EARL 500 sharpe_gross": 2.321761999526196,
+  "wf_mean confidence only 30 sharpe": 0.2651536974702612,
+  "wf_mean confidence only 30 mtm_rt": 0.00657032755828682,
+  "wf_mean confidence only 30 sharpe_gross": 1.7751803494415106,
+  "wf_mean confidence only 500 sharpe": 1.4286179812129347,
+  "wf_mean confidence only 500 mtm_rt": 0.11705619027960874,
+  "wf_mean confidence only 500 sharpe_gross": 2.5812654418092262,
+  "wf_mean first hop, no industry 30 sharpe": 0.2767093232824426,
+  "wf_mean first hop, no industry 30 mtm_rt": -0.05079764856399689,
+  "wf_mean first hop, no industry 30 sharpe_gross": 1.7796251366172455,
+  "wf_mean first hop, no industry 500 sharpe": 1.4511128486348117,
+  "wf_mean first hop, no industry 500 mtm_rt": 0.0963870411384381,
+  "wf_mean first hop, no industry 500 sharpe_gross": 2.592809907014343,
+  "wf_mean first-hop rule 30 sharpe": 0.17729179209363727,
+  "wf_mean first-hop rule 30 mtm_rt": 0.12456924080352476,
+  "wf_mean first-hop rule 30 sharpe_gross": 1.6102563326774586,
+  "wf_mean first-hop rule 500 sharpe": 1.1851332928013463,
+  "wf_mean first-hop rule 500 mtm_rt": -0.008874438000543586,
+  "wf_mean first-hop rule 500 sharpe_gross": 2.32660003144257,
+  "lambda_lt_1_folds": [
+   "30_fold0",
+   "500_fold2020",
+   "500_fold2021"
+  ]
+ },
+ "runtime_s": 78.5
+}

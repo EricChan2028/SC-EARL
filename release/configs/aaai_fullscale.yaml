@@ -1,0 +1,73 @@
+# AAAI-27 revision, TASK E1 (tag: fullscale)
+# Full-scale SC-EARL config: 500 stocks, 2018-2025, real events + supply-chain edges
+# located in the workspace ROOT. Copy of configs/uploaded.yaml with only
+# data.upload_dir / n_stocks / date window / agent.cache_path changed.
+seed: 2026
+
+data:
+  mode: uploaded
+  upload_dir: "data_fullsample_audit"
+  market: A
+  n_stocks: 500
+  start_date: "2018-01-01"
+  end_date: "2025-12-31"
+  train_ratio: 0.6
+  valid_ratio: 0.15
+  edge_topk: 6
+  event_z: 2.5
+
+kg:
+  relations:
+    supplies_to: 1.0
+    buys_from: -1.0
+    same_industry: 0.6
+    co_holder: 0.4
+  max_hops: 3
+  decay_gamma: 0.6
+  edge_density: 0.03
+  activation_threshold: 0.0
+  potential_obs_noise: 0.0
+
+events:
+  types:
+    - major_contract
+    - production_halt
+    - price_hike
+    - capacity_expansion
+    - guidance_cut
+  base_rate: 0.015
+  abnormal_window: 5
+  pre_window: 5
+  event_aware_car: true
+
+agent:
+  provider: qwen
+  model: "qwen-plus"
+  api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  temperature: 0.0
+  max_tokens: 256
+  cache_path: "outputs/cache_fullscale/llm_cache.json"   # PRIVATE copy (never the shared cache)
+  mock_noise: 0.1
+
+rl:
+  algo: ppo
+  hidden_dim: 64
+  gamma: 0.99
+  lr: 0.0003
+  clip: 0.2
+  epochs_per_update: 4
+  rollout_len: 1024
+  total_updates: 200          # capped per task E1 guidance
+  lr_warm: true
+  lambda_path: 0.3
+  txn_cost: 0.001
+  max_position: 1.0
+
+backtest:
+  init_cash: 1000000.0
+  metrics: [ann_return, sharpe, max_drawdown, calmar, propagation_hit_rate]
+  rf_rate: 0.0
+
+experiment:
+  name: "scearl_fullscale"
+  out_dir: "outputs"

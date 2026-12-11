@@ -1,0 +1,130 @@
+{
+  "task": "pt_gates gate ladder (gate_comparison.py rows + learned logistic, PRETEST graph)",
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "n_train": 5368,
+  "n_test": 2179,
+  "beta": 1.0,
+  "eta": 0.4,
+  "matched_fraction": 0.21661312528682883,
+  "sharpe_convention": "per-decision Sharpe over traded decisions, gross directional PnL beta*sign(gp)*fwd, mean/std*sqrt(252); sharpe_net subtracts 10bps one-way per traded decision",
+  "original_twin": "outputs/gate_comparison/gate_comparison.json",
+  "table": {
+    "LLM-confidence gate (ours)": {
+      "sharpe": 1.030992752213331,
+      "sharpe_net": 0.46869426900753236,
+      "hit": 0.5331905781584583,
+      "mean_pnl": 0.0018335328708969562,
+      "mean_pnl_net": 0.0008335328708969554,
+      "traded": 467,
+      "overlap_with_llm_gate": 1.0
+    },
+    "|graph potential| gate": {
+      "sharpe": 0.8161967653140533,
+      "sharpe_net": 0.2617205349938947,
+      "hit": 0.5213675213675214,
+      "mean_pnl": 0.0014720139848786232,
+      "mean_pnl_net": 0.00047201398487862236,
+      "traded": 468,
+      "overlap_with_llm_gate": 0.9700854700854701
+    },
+    "Learned logistic gate": {
+      "sharpe": 0.20669314392699142,
+      "sharpe_net": -0.3346770627914946,
+      "hit": 0.5085836909871244,
+      "mean_pnl": 0.00038179630382665774,
+      "mean_pnl_net": -0.0006182036961733432,
+      "traded": 466,
+      "overlap_with_llm_gate": 0.7446351931330472
+    },
+    "|recent move| gate": {
+      "sharpe": 1.7018921625989836,
+      "sharpe_net": 1.2165941763133983,
+      "hit": 0.559322033898305,
+      "mean_pnl": 0.003506901348643689,
+      "mean_pnl_net": 0.0025069013486436883,
+      "traded": 472,
+      "overlap_with_llm_gate": 0.2055084745762712
+    },
+    "random gate (matched)": {
+      "sharpe": 0.05520103755586082,
+      "sharpe_net": -0.511658673452468,
+      "hit": 0.51931330472103,
+      "mean_pnl": 9.738042144090533e-05,
+      "mean_pnl_net": -0.0009026195785590955,
+      "traded": 466,
+      "overlap_with_llm_gate": 0.19313304721030042
+    },
+    "no gate (all)": {
+      "sharpe": 0.006407780950479308,
+      "sharpe_net": -0.5534562416027933,
+      "hit": 0.5158582089552238,
+      "mean_pnl": 1.1445245081576207e-05,
+      "mean_pnl_net": -0.0009885547549184246,
+      "traded": 2144,
+      "overlap_with_llm_gate": 0.2178171641791045
+    },
+    "_meta_learned_logistic": {
+      "l2": 0.1,
+      "cv_acc": 0.5087555886736215
+    }
+  },
+  "bootstrap_vs_llm": {
+    "|graph potential| gate": {
+      "p_boot_one_sided": 0.1468,
+      "sharpe_gap_mean": 0.21331295896277416,
+      "sharpe_gap_ci95": [
+        -0.1944151821440348,
+        0.6143942024999489
+      ],
+      "n_overlap_trades": 454
+    },
+    "Learned logistic gate": {
+      "p_boot_one_sided": 0.0844,
+      "sharpe_gap_mean": 0.8109006848222505,
+      "sharpe_gap_ci95": [
+        -0.37082292425155483,
+        1.9426973333563564
+      ],
+      "n_overlap_trades": 347
+    },
+    "|recent move| gate": {
+      "p_boot_one_sided": 0.7792,
+      "sharpe_gap_mean": -0.7048153193462582,
+      "sharpe_gap_ci95": [
+        -2.5363099119234778,
+        1.1046071896468417
+      ],
+      "n_overlap_trades": 97
+    },
+    "random gate (matched)": {
+      "p_boot_one_sided": 0.1508,
+      "sharpe_gap_mean": 0.9554818531057911,
+      "sharpe_gap_ci95": [
+        -0.876589053930344,
+        2.8080082402042508
+      ],
+      "n_overlap_trades": 90
+    },
+    "no gate (all)": {
+      "p_boot_one_sided": 0.0598,
+      "sharpe_gap_mean": 1.0139675877101262,
+      "sharpe_gap_ci95": [
+        -0.2464500058128131,
+        2.316311869949871
+      ],
+      "n_overlap_trades": 467
+    }
+  },
+  "conf_half_split": {
+    "n_half": 1089,
+    "conf_boundary": 0.0,
+    "low_half_sharpe_net": -0.8346064398990658,
+    "high_half_sharpe_net": -0.27101976241402476,
+    "low_half_sharpe_gross": -0.28303987147458465,
+    "high_half_sharpe_gross": 0.30769700796302585,
+    "low_half_mean_conf": 0.0,
+    "high_half_mean_conf": 0.3273853361606598,
+    "gap_net": 0.5635866774850411,
+    "gap_gross": 0.5907368794376104
+  }
+}

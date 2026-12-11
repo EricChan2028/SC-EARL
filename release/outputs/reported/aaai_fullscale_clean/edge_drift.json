@@ -1,0 +1,283 @@
+{
+  "recipe": "lag-1 lead-lag cc on pct_change().iloc[1:]; z-score ddof=0 eps=1e-9; cc=src_z.T@dst_z/T; per-source top-8 by |cc|; weight=|cc|; cc>0=supplies_to cc<0=buys_from; same_industry rows kept verbatim",
+  "reproduction": {
+    "exact": true,
+    "n_keys": 4000,
+    "max_weight_absdiff": 6.932649931346013e-07
+  },
+  "train_end": "2022-10-21",
+  "n_train_return_rows": 1164,
+  "main_clean_drift_vs_leaky": {
+    "n_ref": 4000,
+    "n_cand": 4000,
+    "counts_ref": {
+      "supplies_to": 3044,
+      "buys_from": 956
+    },
+    "counts_cand": {
+      "supplies_to": 2780,
+      "buys_from": 1220
+    },
+    "jaccard_pairs": 0.28907508862391235,
+    "jaccard_keyed": 0.28907508862391235,
+    "n_common_pairs": 1794,
+    "relation_flips_on_common": 0,
+    "relation_flip_frac": 0.0,
+    "weight_corr_on_common": 0.5244460244524923,
+    "weight_mean_absdiff_on_common": 0.019785723717758698
+  },
+  "folds": {
+    "2020": {
+      "n_return_rows": 486,
+      "last_date": "2019-12-31",
+      "drift_vs_leaky": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 3044,
+          "buys_from": 956
+        },
+        "counts_cand": {
+          "supplies_to": 2349,
+          "buys_from": 1651
+        },
+        "jaccard_pairs": 0.07584722969338353,
+        "jaccard_keyed": 0.07555794568432374,
+        "n_common_pairs": 564,
+        "relation_flips_on_common": 2,
+        "relation_flip_frac": 0.0035460992907801418,
+        "weight_corr_on_common": 0.23576222889318627,
+        "weight_mean_absdiff_on_common": 0.06638911616349302
+      },
+      "drift_vs_main_clean": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 2780,
+          "buys_from": 1220
+        },
+        "counts_cand": {
+          "supplies_to": 2349,
+          "buys_from": 1651
+        },
+        "jaccard_pairs": 0.11841185516566476,
+        "jaccard_keyed": 0.11825552138663685,
+        "n_common_pairs": 847,
+        "relation_flips_on_common": 1,
+        "relation_flip_frac": 0.0011806375442739079,
+        "weight_corr_on_common": 0.35356400289796186,
+        "weight_mean_absdiff_on_common": 0.046873409884447874
+      }
+    },
+    "2021": {
+      "n_return_rows": 729,
+      "last_date": "2020-12-31",
+      "drift_vs_leaky": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 3044,
+          "buys_from": 956
+        },
+        "counts_cand": {
+          "supplies_to": 2853,
+          "buys_from": 1147
+        },
+        "jaccard_pairs": 0.1426939008713041,
+        "jaccard_keyed": 0.1426939008713041,
+        "n_common_pairs": 999,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.31983755369146155,
+        "weight_mean_absdiff_on_common": 0.04436782185969673
+      },
+      "drift_vs_main_clean": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 2780,
+          "buys_from": 1220
+        },
+        "counts_cand": {
+          "supplies_to": 2853,
+          "buys_from": 1147
+        },
+        "jaccard_pairs": 0.244361487011977,
+        "jaccard_keyed": 0.244361487011977,
+        "n_common_pairs": 1571,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.5827858663941979,
+        "weight_mean_absdiff_on_common": 0.02682819836204624
+      }
+    },
+    "2022": {
+      "n_return_rows": 972,
+      "last_date": "2021-12-31",
+      "drift_vs_leaky": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 3044,
+          "buys_from": 956
+        },
+        "counts_cand": {
+          "supplies_to": 2773,
+          "buys_from": 1227
+        },
+        "jaccard_pairs": 0.21710025863380497,
+        "jaccard_keyed": 0.21710025863380497,
+        "n_common_pairs": 1427,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.4177616831837075,
+        "weight_mean_absdiff_on_common": 0.02774454690284297
+      },
+      "drift_vs_main_clean": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 2780,
+          "buys_from": 1220
+        },
+        "counts_cand": {
+          "supplies_to": 2773,
+          "buys_from": 1227
+        },
+        "jaccard_pairs": 0.467620620069712,
+        "jaccard_keyed": 0.467620620069712,
+        "n_common_pairs": 2549,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.7664926180740823,
+        "weight_mean_absdiff_on_common": 0.011268881367091865
+      }
+    },
+    "2023": {
+      "n_return_rows": 1214,
+      "last_date": "2022-12-30",
+      "drift_vs_leaky": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 3044,
+          "buys_from": 956
+        },
+        "counts_cand": {
+          "supplies_to": 2799,
+          "buys_from": 1201
+        },
+        "jaccard_pairs": 0.3020833333333333,
+        "jaccard_keyed": 0.3020833333333333,
+        "n_common_pairs": 1856,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.5658792524700368,
+        "weight_mean_absdiff_on_common": 0.017942081897293204
+      },
+      "drift_vs_main_clean": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 2780,
+          "buys_from": 1220
+        },
+        "counts_cand": {
+          "supplies_to": 2799,
+          "buys_from": 1201
+        },
+        "jaccard_pairs": 0.7338534893801474,
+        "jaccard_keyed": 0.7338534893801474,
+        "n_common_pairs": 3386,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.9519025886682954,
+        "weight_mean_absdiff_on_common": 0.003752988432770193
+      }
+    },
+    "2024": {
+      "n_return_rows": 1456,
+      "last_date": "2023-12-29",
+      "drift_vs_leaky": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 3044,
+          "buys_from": 956
+        },
+        "counts_cand": {
+          "supplies_to": 2868,
+          "buys_from": 1132
+        },
+        "jaccard_pairs": 0.3452160753321002,
+        "jaccard_keyed": 0.3452160753321002,
+        "n_common_pairs": 2053,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.6221065863119897,
+        "weight_mean_absdiff_on_common": 0.012738956671245588
+      },
+      "drift_vs_main_clean": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 2780,
+          "buys_from": 1220
+        },
+        "counts_cand": {
+          "supplies_to": 2868,
+          "buys_from": 1132
+        },
+        "jaccard_pairs": 0.5720180782078994,
+        "jaccard_keyed": 0.5720180782078994,
+        "n_common_pairs": 2911,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.8577112681352244,
+        "weight_mean_absdiff_on_common": 0.009603755297826084
+      }
+    },
+    "2025": {
+      "n_return_rows": 1698,
+      "last_date": "2024-12-31",
+      "drift_vs_leaky": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 3044,
+          "buys_from": 956
+        },
+        "counts_cand": {
+          "supplies_to": 3120,
+          "buys_from": 880
+        },
+        "jaccard_pairs": 0.5600624024960998,
+        "jaccard_keyed": 0.5600624024960998,
+        "n_common_pairs": 2872,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.8820122292352658,
+        "weight_mean_absdiff_on_common": 0.006908896283057364
+      },
+      "drift_vs_main_clean": {
+        "n_ref": 4000,
+        "n_cand": 4000,
+        "counts_ref": {
+          "supplies_to": 2780,
+          "buys_from": 1220
+        },
+        "counts_cand": {
+          "supplies_to": 3120,
+          "buys_from": 880
+        },
+        "jaccard_pairs": 0.34748189321205997,
+        "jaccard_keyed": 0.34748189321205997,
+        "n_common_pairs": 2063,
+        "relation_flips_on_common": 0,
+        "relation_flip_frac": 0.0,
+        "weight_corr_on_common": 0.5975657284700546,
+        "weight_mean_absdiff_on_common": 0.014953365762437037
+      }
+    }
+  }
+}

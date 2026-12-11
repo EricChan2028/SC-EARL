@@ -1,0 +1,162 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "tag": "pt_regimediag",
+  "protocol": "scripts/reconcile_accuracy.py split_stats() replicated on the pretest primary spec; graph accuracy = calibrated beta*sign(graph_potential_obs) vs sign(fwd) over decisions with nonzero direction and nonzero fwd (the historical 0.513/0.522 convention = gross GraphOnly hit rate); LLM abstentions counted as errors in the all-decision accuracy; per-decision Sharpe = mean/std*sqrt(252) (fusion_policy._sharpe); daily-portfolio Sharpe = perf_metrics(hold=3); net = 10bps one-way; seed 2026",
+  "old_leaky_numbers_in_paper": {
+    "graph_polarity_acc": {
+      "train": 0.513,
+      "test": 0.522
+    },
+    "llm_all_decision_acc": {
+      "train": 0.186,
+      "test": 0.242
+    },
+    "llm_abstain_frac": "~0.60",
+    "llm_n_traded_test": 778,
+    "llm_traded_acc_test": 0.555,
+    "llm_sharpe_claim": "negative train Sharpe, positive test Sharpe"
+  },
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "fusion_params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+  },
+  "n_decisions": {
+    "train": 5368,
+    "test": 2179
+  },
+  "graph_polarity": {
+    "train": {
+      "split": "train",
+      "n_decisions": 5368,
+      "beta": 1.0,
+      "directional_edge_mean_sign_gp_times_fwd": 0.002071323287222338,
+      "n_nonzero": 5317,
+      "n_dir_zero": 0,
+      "n_fwd_zero": 51,
+      "acc_nonzero_fwd": 0.5200300921572315,
+      "acc_all_decisions": 0.5150894187779433,
+      "strategy": {
+        "per_decision_sharpe_gross": 0.7272627688771685,
+        "per_decision_sharpe_net": 0.37615255186588054,
+        "daily_portfolio_sharpe_gross": 4.677279370094936,
+        "daily_portfolio_sharpe_net": 2.108026662578443,
+        "hit_rate_net": 0.5067064083457526,
+        "n_traded_net": 5368
+      }
+    },
+    "test": {
+      "split": "test",
+      "n_decisions": 2179,
+      "beta": 1.0,
+      "directional_edge_mean_sign_gp_times_fwd": 1.1261406817301029e-05,
+      "n_nonzero": 2144,
+      "n_dir_zero": 0,
+      "n_fwd_zero": 35,
+      "acc_nonzero_fwd": 0.5158582089552238,
+      "acc_all_decisions": 0.5075722808627811,
+      "strategy": {
+        "per_decision_sharpe_gross": 0.00635611039690628,
+        "per_decision_sharpe_net": -0.5580591975681093,
+        "daily_portfolio_sharpe_gross": 1.118528451892748,
+        "daily_portfolio_sharpe_net": -2.5851218599265224,
+        "hit_rate_net": 0.49701698026617713,
+        "n_traded_net": 2179
+      }
+    },
+    "beta_train": 1.0,
+    "beta_test_recomputed": 1.0,
+    "beta_sign_stable": true
+  },
+  "llm_direction": {
+    "train": {
+      "split": "train",
+      "n_decisions": 5368,
+      "frac_abstain": 0.6028315946348733,
+      "acc_all_incl_abstain": 0.18610283159463487,
+      "n_traded": 1575,
+      "acc_on_traded": 0.47555555555555556,
+      "hit_rate_traded_net": 0.466031746031746,
+      "strategy": {
+        "per_decision_sharpe_gross_all": -0.8977545992853061,
+        "per_decision_sharpe_net_all": -1.0793766983948043,
+        "per_decision_sharpe_gross_traded": -1.6638057298652889,
+        "per_decision_sharpe_net_traded": -2.0038733946352156,
+        "daily_portfolio_sharpe_gross": 0.7162110241089594,
+        "daily_portfolio_sharpe_net": 0.004993499134515471,
+        "mean_gross_bps_per_trade": -48.92572573728652,
+        "mean_net_bps_per_trade": -58.92572573728654
+      }
+    },
+    "test": {
+      "split": "test",
+      "n_decisions": 2179,
+      "frac_abstain": 0.5828361633776962,
+      "acc_all_incl_abstain": 0.24644332262505736,
+      "n_traded": 776,
+      "acc_on_traded": 0.5567010309278351,
+      "hit_rate_traded_net": 0.5476804123711341,
+      "strategy": {
+        "per_decision_sharpe_gross_all": 1.951388087308823,
+        "per_decision_sharpe_net_all": 1.6130254152209806,
+        "per_decision_sharpe_gross_traded": 3.315556631866153,
+        "per_decision_sharpe_net_traded": 2.728543020255086,
+        "daily_portfolio_sharpe_gross": 2.7949815766195814,
+        "daily_portfolio_sharpe_net": 1.7326703648240436,
+        "mean_gross_bps_per_trade": 56.481767480085594,
+        "mean_net_bps_per_trade": 46.48176748008558
+      }
+    }
+  },
+  "figure": {
+    "graph_polarity_directional_acc": {
+      "train": 0.52,
+      "test": 0.5159
+    },
+    "llm_all_decision_acc": {
+      "train": 0.1861,
+      "test": 0.2464
+    },
+    "llm_abstain_frac": {
+      "train": 0.6028,
+      "test": 0.5828
+    },
+    "llm_traded_acc": {
+      "train": 0.4756,
+      "test": 0.5567
+    },
+    "llm_n_traded": {
+      "train": 1575,
+      "test": 776
+    },
+    "llm_per_decision_sharpe_net_all": {
+      "train": -1.0794,
+      "test": 1.613
+    },
+    "llm_daily_portfolio_sharpe_net": {
+      "train": 0.005,
+      "test": 1.7327
+    }
+  },
+  "llm_cache": {
+    "entries_before": 4001,
+    "entries_after": 4001,
+    "new_api_calls": 0
+  },
+  "runtime_sec": 3.8
+}

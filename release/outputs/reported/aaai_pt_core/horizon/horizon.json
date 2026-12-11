@@ -1,0 +1,226 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "tag": "pt_horizon",
+  "protocol": "extra_audits.task_I_horizon protocol on the pretest spec via aaai_pt_core machinery: per H rebuild decision streams (hold_days=H -> fwd=P[t0+H]/P[t0]-1), re-fit RobustFusionTrader grid on train, evaluate test net 10bps one-way on entry (convention identical across H); H=3 run first, sanity anchor asserted; single run, seed 2026",
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "leaky_twin": "paper/figures/horizon_sweep.json (LEAKY graph, removed from paper; comparison column only)",
+  "cache_entries": {
+    "pre": 4001,
+    "post": 4001
+  },
+  "table": {
+    "H=1": {
+      "n_train": 5368,
+      "n_test": 2262,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "llm_dir_acc_test": 0.5329,
+      "leaky_scearl_sharpe": 2.6563,
+      "SC-EARL": {
+        "ann_return": -0.023540191614649375,
+        "sharpe": -0.9927667139362781,
+        "max_drawdown": -0.008786980980148766,
+        "calmar": -2.6789851560110978,
+        "hit_rate": 0.4816326530612245,
+        "n": 2262,
+        "n_traded": 490
+      },
+      "GraphOnly": {
+        "ann_return": -0.24856210391439937,
+        "sharpe": -5.222015258936133,
+        "max_drawdown": -0.04496659511771107,
+        "calmar": -5.527705694820778,
+        "hit_rate": 0.47833775419982316,
+        "n": 2262,
+        "n_traded": 2262
+      },
+      "LLMOnly": {
+        "ann_return": 0.04237665482173081,
+        "sharpe": 0.6722444628065521,
+        "max_drawdown": -0.02652120869926151,
+        "calmar": 1.597840253084429,
+        "hit_rate": 0.5144654088050314,
+        "n": 2262,
+        "n_traded": 795
+      }
+    },
+    "H=2": {
+      "n_train": 5368,
+      "n_test": 2206,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "llm_dir_acc_test": 0.5213,
+      "leaky_scearl_sharpe": 4.6053,
+      "SC-EARL": {
+        "ann_return": 0.014742270417037018,
+        "sharpe": 0.8608278845182384,
+        "max_drawdown": -0.008572878753348487,
+        "calmar": 1.7196406060868623,
+        "hit_rate": 0.5146443514644351,
+        "n": 2206,
+        "n_traded": 478
+      },
+      "GraphOnly": {
+        "ann_return": -0.08290220141480564,
+        "sharpe": -2.705446104935417,
+        "max_drawdown": -0.03691061204611067,
+        "calmar": -2.2460261918440647,
+        "hit_rate": 0.4800543970988214,
+        "n": 2206,
+        "n_traded": 2206
+      },
+      "LLMOnly": {
+        "ann_return": 0.03835713174356026,
+        "sharpe": 0.8938305225806344,
+        "max_drawdown": -0.02592918661055693,
+        "calmar": 1.4793033163047256,
+        "hit_rate": 0.5166240409207161,
+        "n": 2206,
+        "n_traded": 782
+      }
+    },
+    "H=3": {
+      "n_train": 5368,
+      "n_test": 2179,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "llm_dir_acc_test": 0.5699,
+      "leaky_scearl_sharpe": 4.1964,
+      "SC-EARL": {
+        "ann_return": 0.018268271368722777,
+        "sharpe": 1.4364259022718882,
+        "max_drawdown": -0.006535737975779013,
+        "calmar": 2.79513521405365,
+        "hit_rate": 0.5148305084745762,
+        "n": 2179,
+        "n_traded": 472
+      },
+      "GraphOnly": {
+        "ann_return": -0.05719466222472569,
+        "sharpe": -2.5851218599265224,
+        "max_drawdown": -0.04311723419156229,
+        "calmar": -1.3264919073726615,
+        "hit_rate": 0.49701698026617713,
+        "n": 2179,
+        "n_traded": 2179
+      },
+      "LLMOnly": {
+        "ann_return": 0.051475630408917006,
+        "sharpe": 1.7326703648240436,
+        "max_drawdown": -0.028132193060867453,
+        "calmar": 1.8297766653212348,
+        "hit_rate": 0.5476804123711341,
+        "n": 2179,
+        "n_traded": 776
+      }
+    },
+    "H=4": {
+      "n_train": 5368,
+      "n_test": 2125,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "llm_dir_acc_test": 0.5562,
+      "leaky_scearl_sharpe": 2.159,
+      "SC-EARL": {
+        "ann_return": 0.00227104465167538,
+        "sharpe": 0.22786634847014656,
+        "max_drawdown": -0.013004989865065547,
+        "calmar": 0.17462871367561078,
+        "hit_rate": 0.5151515151515151,
+        "n": 2125,
+        "n_traded": 462
+      },
+      "GraphOnly": {
+        "ann_return": -0.06950727502186616,
+        "sharpe": -3.7229304685088938,
+        "max_drawdown": -0.05185803708242405,
+        "calmar": -1.3403375625276708,
+        "hit_rate": 0.5035294117647059,
+        "n": 2125,
+        "n_traded": 2125
+      },
+      "LLMOnly": {
+        "ann_return": 0.03679968247594467,
+        "sharpe": 1.5502182311787502,
+        "max_drawdown": -0.026031918579465928,
+        "calmar": 1.4136369688693926,
+        "hit_rate": 0.5300261096605744,
+        "n": 2125,
+        "n_traded": 766
+      }
+    },
+    "H=5": {
+      "n_train": 5368,
+      "n_test": 2098,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "llm_dir_acc_test": 0.5473,
+      "leaky_scearl_sharpe": -0.2162,
+      "SC-EARL": {
+        "ann_return": -0.01579258786093085,
+        "sharpe": -1.5970666731830812,
+        "max_drawdown": -0.02274563219126365,
+        "calmar": -0.6943129884207967,
+        "hit_rate": 0.48026315789473684,
+        "n": 2098,
+        "n_traded": 456
+      },
+      "GraphOnly": {
+        "ann_return": -0.04562381397124804,
+        "sharpe": -2.406839919246615,
+        "max_drawdown": -0.05512238374207785,
+        "calmar": -0.827682165994452,
+        "hit_rate": 0.5014299332697807,
+        "n": 2098,
+        "n_traded": 2098
+      },
+      "LLMOnly": {
+        "ann_return": 0.05575719320433725,
+        "sharpe": 2.0844555170831147,
+        "max_drawdown": -0.026557131215312283,
+        "calmar": 2.099518684837815,
+        "hit_rate": 0.5302631578947369,
+        "n": 2098,
+        "n_traded": 760
+      }
+    }
+  },
+  "runtime_sec": 9.2
+}

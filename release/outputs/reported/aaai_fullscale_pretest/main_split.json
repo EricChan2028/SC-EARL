@@ -1,0 +1,120 @@
+{
+  "table": {
+    "SC-EARL (KG+LLM gate)": {
+      "ann_return": 0.0021964112584502704,
+      "sharpe": 0.9843604744786157,
+      "max_drawdown": -0.0027878175760343376,
+      "calmar": 0.7878604671066026,
+      "hit_rate": 0.4876065368676206,
+      "n": 934854,
+      "n_traded": 25578,
+      "n_days": 635,
+      "t_stat_daily": 1.5613437480036239,
+      "sharpe_per_decision": -0.3855052184643617,
+      "propagation_hit_rate": 0.4952441771656323
+    },
+    "GraphOnly (calibrated sign)": {
+      "ann_return": -0.03814044387298465,
+      "sharpe": -1.8936617355646905,
+      "max_drawdown": -0.12246040327399985,
+      "calmar": -0.31145123528080837,
+      "hit_rate": 0.4968176849005299,
+      "n": 934854,
+      "n_traded": 934854,
+      "n_days": 635,
+      "t_stat_daily": -3.0036322765683474,
+      "sharpe_per_decision": 0.04262990742667311,
+      "propagation_hit_rate": 0.4952441771656323
+    },
+    "GraphOnly (raw)": {
+      "ann_return": -0.03814044387298465,
+      "sharpe": -1.8936617355646905,
+      "max_drawdown": -0.12246040327399985,
+      "calmar": -0.31145123528080837,
+      "hit_rate": 0.4968176849005299,
+      "n": 934854,
+      "n_traded": 934854,
+      "n_days": 635,
+      "t_stat_daily": -3.0036322765683474,
+      "sharpe_per_decision": 0.04262990742667311,
+      "propagation_hit_rate": 0.4952441771656323
+    },
+    "LLMOnly": {
+      "ann_return": -0.0001282242133483491,
+      "sharpe": -0.01518111259061374,
+      "max_drawdown": -0.022032369015932696,
+      "calmar": -0.0058198105364794875,
+      "hit_rate": 0.41739930484563487,
+      "n": 934854,
+      "n_traded": 48910,
+      "n_days": 635,
+      "t_stat_daily": -0.024079527502034643,
+      "sharpe_per_decision": -1.9708719599987714,
+      "propagation_hit_rate": 0.4952441771656323
+    },
+    "BuyHold": {
+      "ann_return": 0.22017646624454512,
+      "sharpe": 1.7383094169397646,
+      "max_drawdown": -0.2386340611663007,
+      "calmar": 0.9226531416660784,
+      "hit_rate": 0.5752342076944635,
+      "n": 934854,
+      "n_traded": 934854,
+      "n_days": 635,
+      "t_stat_daily": 2.757220135974819,
+      "sharpe_per_decision": 3.838976344362025,
+      "propagation_hit_rate": 0.4952441771656323
+    },
+    "Random": {
+      "ann_return": -0.05368343500516137,
+      "sharpe": -9.905289565253604,
+      "max_drawdown": -0.12991747392135414,
+      "calmar": -0.4132118135028207,
+      "hit_rate": 0.48960100947668717,
+      "n": 934854,
+      "n_traded": 622897,
+      "n_days": 635,
+      "t_stat_daily": -15.711278814941036,
+      "sharpe_per_decision": -0.2229835839387945,
+      "propagation_hit_rate": 0.4952441771656323
+    },
+    "SC-EARL (PPO, 200 updates)": {
+      "ann_return": 0.22017646624454512,
+      "sharpe": 1.7383094169397646,
+      "max_drawdown": -0.2386340611663007,
+      "calmar": 0.9226531416660784,
+      "hit_rate": 0.5752342076944635,
+      "n": 934854,
+      "n_traded": 934854,
+      "n_days": 635,
+      "t_stat_daily": 2.757220135974819,
+      "sharpe_per_decision": 3.838976344362025,
+      "propagation_hit_rate": 0.4952441771656323,
+      "train_seconds": 4.2
+    },
+    "MDGNN": {
+      "ann_return": -0.2740033130501507,
+      "sharpe": -3.0031494908167375,
+      "max_drawdown": -0.6047451013889222,
+      "calmar": -0.4530889335364475,
+      "hit_rate": 0.4450527230243844,
+      "n": 934854,
+      "n_traded": 934696,
+      "n_days": 635,
+      "t_stat_daily": -4.763446695321962,
+      "sharpe_per_decision": -2.48201436660702,
+      "propagation_hit_rate": 0.4952441771656323
+    }
+  },
+  "fusion_params": {
+    "graph_sign": 1.0,
+    "imp_gate": 0.4,
+    "conflict_cut": 1.0,
+    "conflict_conf": 0.3,
+    "mom_tilt": 0.0
+  },
+  "graph_sign_calibrated": 1.0,
+  "test_rows": 934854,
+  "train_rows": 1654670,
+  "elapsed_s": 88.4
+}

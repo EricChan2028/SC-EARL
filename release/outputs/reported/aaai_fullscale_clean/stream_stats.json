@@ -1,0 +1,65 @@
+{
+  "n_stocks": 500,
+  "n_days": 1942,
+  "n_events_file": 10000,
+  "n_edges": 5366,
+  "kg_stats": {
+    "n_nodes": 500,
+    "n_edges": 5366,
+    "relations": {
+      "supplies_to": 2780,
+      "buys_from": 1220,
+      "same_industry": 1366,
+      "co_holder": 0
+    }
+  },
+  "n_events_used": 9990,
+  "n_events_tail_skipped": 10,
+  "n_events_not_on_calendar": 0,
+  "n_rows": 2969832,
+  "rows_per_year": {
+    "2018": 308685,
+    "2019": 342568,
+    "2020": 469591,
+    "2021": 318626,
+    "2022": 266782,
+    "2023": 334207,
+    "2024": 521882,
+    "2025": 407491
+  },
+  "split_days": {
+    "train": [
+      0,
+      1165
+    ],
+    "valid": [
+      1165,
+      1456
+    ],
+    "test": [
+      1456,
+      1942
+    ]
+  },
+  "split_dates": {
+    "train": [
+      "2018-01-02",
+      "2022-10-21"
+    ],
+    "valid": [
+      "2022-10-24",
+      "2023-12-28"
+    ],
+    "test": [
+      "2023-12-29",
+      "2025-12-31"
+    ]
+  },
+  "rows_split": {
+    "train": 1648034,
+    "valid": 391576,
+    "test": 930222
+  },
+  "llm_cache_misses_so_far": 10,
+  "build_elapsed_s": 40.0
+}

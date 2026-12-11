@@ -1,0 +1,70 @@
+# SC-EARL real A-share configuration (akshare)
+seed: 2026
+
+data:
+  mode: akshare
+  market: A
+  index_code: "000300"       # CSI300 constituents
+  n_stocks: 30               # subset for speed / network robustness
+  start_date: "2022-01-01"
+  end_date: "2023-12-31"
+  train_ratio: 0.6
+  valid_ratio: 0.15
+  cache_dir: "outputs/cache_ashare"
+  edge_topk: 6               # lead-lag proxy edges per node
+  event_z: 2.5               # abnormal-return z-threshold for event detection
+
+kg:
+  relations:
+    supplies_to: 1.0
+    buys_from: -1.0
+    same_industry: 0.6
+    co_holder: 0.4
+  max_hops: 3
+  decay_gamma: 0.6
+  edge_density: 0.03
+  activation_threshold: 0.0  # real edges already sparse; keep all activated
+  potential_obs_noise: 0.0   # real signals already noisy; no synthetic noise
+
+events:
+  types:
+    - major_contract
+    - production_halt
+    - price_hike
+    - capacity_expansion
+    - guidance_cut
+  base_rate: 0.015
+  abnormal_window: 5
+  pre_window: 5
+  event_aware_car: true
+
+agent:
+  provider: mock             # set to qwen + export DASHSCOPE_API_KEY for LLM
+  model: "qwen-plus"
+  api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  temperature: 0.0
+  max_tokens: 256
+  cache_path: "outputs/cache_ashare/llm_cache.json"
+  mock_noise: 0.1
+
+rl:
+  algo: ppo
+  hidden_dim: 64
+  gamma: 0.99
+  lr: 0.0003
+  clip: 0.2
+  epochs_per_update: 4
+  rollout_len: 512
+  total_updates: 200
+  lambda_path: 0.3
+  txn_cost: 0.001
+  max_position: 1.0
+
+backtest:
+  init_cash: 1000000.0
+  metrics: [ann_return, sharpe, max_drawdown, calmar, propagation_hit_rate]
+  rf_rate: 0.0
+
+experiment:
+  name: "scearl_ashare"
+  out_dir: "outputs"

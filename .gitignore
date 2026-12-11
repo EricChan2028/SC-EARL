@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# fresh runs write next to the reported outputs
+release/outputs/*
+!release/outputs/reported/
+analysis/camera_ready/cache/
+out/
+
+# third-party price records are not redistributed
+release/data_*/prices.csv

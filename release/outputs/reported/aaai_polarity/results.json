@@ -1,0 +1,724 @@
+{
+  "A_30stock": {
+    "n_hop1_train_samples": 1186,
+    "estimates": {
+      "buys_from": {
+        "n": 507,
+        "sign_agree_mean": -0.1953,
+        "sign_agree_se": 0.0433,
+        "t_stat": -4.51,
+        "pol_hat_sign": -1.0,
+        "pol_hat": -0.1953,
+        "mw_pol_hat": -0.3938,
+        "mw_pol_se_boot": 0.0546,
+        "hand_value": -1.0
+      },
+      "same_industry": {
+        "n": 76,
+        "sign_agree_mean": 0.1842,
+        "sign_agree_se": 0.1135,
+        "t_stat": 1.62,
+        "pol_hat_sign": 1.0,
+        "pol_hat": 0.1842,
+        "mw_pol_hat": 0.1952,
+        "mw_pol_se_boot": 0.143,
+        "hand_value": 0.6
+      },
+      "supplies_to": {
+        "n": 603,
+        "sign_agree_mean": 0.126,
+        "sign_agree_se": 0.0403,
+        "t_stat": 3.13,
+        "pol_hat_sign": 1.0,
+        "pol_hat": 0.126,
+        "mw_pol_hat": 0.1554,
+        "mw_pol_se_boot": 0.063,
+        "hand_value": 1.0
+      }
+    },
+    "runs": {
+      "hand_baseline": {
+        "label": "hand polarities (paper)",
+        "relations": {
+          "supplies_to": 1.0,
+          "buys_from": -1.0,
+          "same_industry": 0.6,
+          "co_holder": 0.4
+        },
+        "sharpe": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_test_decisions": 2180,
+        "n_traded": 452,
+        "n_train_decisions": 5368,
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_s": 1.2
+      },
+      "estimated": {
+        "label": "data-driven [estimated]",
+        "relations": {
+          "supplies_to": 0.126,
+          "buys_from": -0.1953,
+          "same_industry": 0.1842,
+          "co_holder": 0.0
+        },
+        "sharpe": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_test_decisions": 2180,
+        "n_traded": 452,
+        "n_train_decisions": 5368,
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 0.0,
+          "conflict_conf": 0.5,
+          "mom_tilt": 0.0
+        },
+        "runtime_s": 1.1
+      },
+      "sign_only": {
+        "label": "data-driven [sign_only]",
+        "relations": {
+          "supplies_to": 1.0,
+          "buys_from": -1.0,
+          "same_industry": 0.6,
+          "co_holder": 0.0
+        },
+        "sharpe": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_test_decisions": 2180,
+        "n_traded": 452,
+        "n_train_decisions": 5368,
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 1.0,
+          "conflict_conf": 0.3,
+          "mom_tilt": 0.0
+        },
+        "runtime_s": 1.1
+      },
+      "mw": {
+        "label": "data-driven [mw]",
+        "relations": {
+          "supplies_to": 0.1554,
+          "buys_from": -0.3938,
+          "same_industry": 0.1952,
+          "co_holder": 0.0
+        },
+        "sharpe": 4.1964,
+        "ann_return": 0.0527,
+        "max_drawdown": -0.0078,
+        "hit_rate": 0.5465,
+        "n_test_decisions": 2180,
+        "n_traded": 452,
+        "n_train_decisions": 5368,
+        "fusion_params": {
+          "graph_sign": 1.0,
+          "imp_gate": 0.4,
+          "conflict_cut": 0.0,
+          "conflict_conf": 0.5,
+          "mom_tilt": 0.0
+        },
+        "runtime_s": 1.3
+      }
+    }
+  },
+  "B_perturbation_30stock": {
+    "hand_baseline": {
+      "label": "hand polarities (paper)",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": -1.0,
+        "same_industry": 0.6,
+        "co_holder": 0.4
+      },
+      "sharpe": 4.1964,
+      "ann_return": 0.0527,
+      "max_drawdown": -0.0078,
+      "hit_rate": 0.5465,
+      "n_test_decisions": 2180,
+      "n_traded": 452,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.2
+    },
+    "supplies_to_flip": {
+      "label": "flip supplies_to (-1.0)",
+      "relations": {
+        "supplies_to": -1.0,
+        "buys_from": -1.0,
+        "same_industry": 0.6,
+        "co_holder": 0.4
+      },
+      "sharpe": -2.6408,
+      "ann_return": -0.0428,
+      "max_drawdown": -0.0246,
+      "hit_rate": 0.4491,
+      "n_test_decisions": 2180,
+      "n_traded": 452,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.1
+    },
+    "supplies_to_zero": {
+      "label": "zero supplies_to (+0.0)",
+      "relations": {
+        "supplies_to": 0.0,
+        "buys_from": -1.0,
+        "same_industry": 0.6,
+        "co_holder": 0.4
+      },
+      "sharpe": 2.4277,
+      "ann_return": 0.0145,
+      "max_drawdown": -0.0032,
+      "hit_rate": 0.5056,
+      "n_test_decisions": 2180,
+      "n_traded": 180,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.2
+    },
+    "buys_from_flip": {
+      "label": "flip buys_from (+1.0)",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": 1.0,
+        "same_industry": 0.6,
+        "co_holder": 0.4
+      },
+      "sharpe": -4.891,
+      "ann_return": -0.0827,
+      "max_drawdown": -0.036,
+      "hit_rate": 0.3575,
+      "n_test_decisions": 2180,
+      "n_traded": 428,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": -1.0,
+        "imp_gate": 0.2,
+        "conflict_cut": 0.0,
+        "conflict_conf": 0.4,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.2
+    },
+    "buys_from_zero": {
+      "label": "zero buys_from (+0.0)",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": 0.0,
+        "same_industry": 0.6,
+        "co_holder": 0.4
+      },
+      "sharpe": -3.2623,
+      "ann_return": -0.0367,
+      "max_drawdown": -0.0158,
+      "hit_rate": 0.335,
+      "n_test_decisions": 2180,
+      "n_traded": 200,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": -1.0,
+        "imp_gate": 0.2,
+        "conflict_cut": 0.0,
+        "conflict_conf": 0.4,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.3
+    },
+    "same_industry_flip": {
+      "label": "flip same_industry (-0.6)",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": -1.0,
+        "same_industry": -0.6,
+        "co_holder": 0.4
+      },
+      "sharpe": 2.3731,
+      "ann_return": 0.0234,
+      "max_drawdown": -0.0073,
+      "hit_rate": 0.5221,
+      "n_test_decisions": 2180,
+      "n_traded": 452,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.2
+    },
+    "same_industry_zero": {
+      "label": "zero same_industry (+0.0)",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": -1.0,
+        "same_industry": 0.0,
+        "co_holder": 0.4
+      },
+      "sharpe": 3.6063,
+      "ann_return": 0.0389,
+      "max_drawdown": -0.0073,
+      "hit_rate": 0.5295,
+      "n_test_decisions": 2180,
+      "n_traded": 440,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.2
+    },
+    "co_holder_flip": {
+      "label": "flip co_holder (-0.4)",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": -1.0,
+        "same_industry": 0.6,
+        "co_holder": -0.4
+      },
+      "sharpe": 4.1964,
+      "ann_return": 0.0527,
+      "max_drawdown": -0.0078,
+      "hit_rate": 0.5465,
+      "n_test_decisions": 2180,
+      "n_traded": 452,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.2
+    },
+    "co_holder_zero": {
+      "label": "zero co_holder (+0.0)",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": -1.0,
+        "same_industry": 0.6,
+        "co_holder": 0.0
+      },
+      "sharpe": 4.1964,
+      "ann_return": 0.0527,
+      "max_drawdown": -0.0078,
+      "hit_rate": 0.5465,
+      "n_test_decisions": 2180,
+      "n_traded": 452,
+      "n_train_decisions": 5368,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 1.3
+    }
+  },
+  "C_beta_stability_30stock": {
+    "full_train": {
+      "n": 5368,
+      "mean": 0.0022883847449908907,
+      "se": 0.0006030068787542298,
+      "beta": 1
+    },
+    "quarters": {
+      "2022Q1": {
+        "n": 814,
+        "mean": -0.001627358812469419,
+        "se": 0.002100965362444306,
+        "beta": -1,
+        "agrees_with_full": false
+      },
+      "2022Q2": {
+        "n": 1121,
+        "mean": 0.004712423507915625,
+        "se": 0.00150335922378166,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2022Q3": {
+        "n": 807,
+        "mean": 0.0003439318876824032,
+        "se": 0.0011745100192689705,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2022Q4": {
+        "n": 1863,
+        "mean": 0.0026730400169864867,
+        "se": 0.000921746280652923,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2023Q1": {
+        "n": 763,
+        "mean": 0.004021842787788031,
+        "se": 0.001207634327188306,
+        "beta": 1,
+        "agrees_with_full": true
+      }
+    },
+    "quarter_agreement_frac": 0.8,
+    "walkforward": {
+      "fold_0": {
+        "n": 4143,
+        "mean": 0.0022659110747544073,
+        "se": 0.0007271978773592757,
+        "beta": 1,
+        "train_window": [
+          0,
+          217
+        ],
+        "agrees_with_full": true
+      },
+      "fold_1": {
+        "n": 4739,
+        "mean": 0.002213579285101635,
+        "se": 0.0006622269469802188,
+        "beta": 1,
+        "train_window": [
+          0,
+          257
+        ],
+        "agrees_with_full": true
+      },
+      "fold_2": {
+        "n": 5529,
+        "mean": 0.002278190505157806,
+        "se": 0.000590708841274979,
+        "beta": 1,
+        "train_window": [
+          0,
+          297
+        ],
+        "agrees_with_full": true
+      },
+      "fold_3": {
+        "n": 6537,
+        "mean": 0.002135000233689678,
+        "se": 0.0005324370722853085,
+        "beta": 1,
+        "train_window": [
+          0,
+          337
+        ],
+        "agrees_with_full": true
+      },
+      "fold_4": {
+        "n": 7384,
+        "mean": 0.0019667566431959068,
+        "se": 0.0004861974080326728,
+        "beta": 1,
+        "train_window": [
+          0,
+          377
+        ],
+        "agrees_with_full": true
+      }
+    },
+    "walkforward_agreement_frac": 1.0,
+    "note": "Walk-forward windows are anchored/expanding (they overlap and all contain the earliest data), so quarter-level agreement is the stricter test."
+  },
+  "A_full_estimates": {
+    "n_hop1_train_samples": 59209,
+    "estimates": {
+      "buys_from": {
+        "n": 11080,
+        "sign_agree_mean": -0.1652,
+        "sign_agree_se": 0.0093,
+        "t_stat": -17.75,
+        "pol_hat_sign": -1.0,
+        "pol_hat": -0.1652,
+        "mw_pol_hat": -0.2898,
+        "mw_pol_se_boot": 0.0132,
+        "hand_value": -1.0
+      },
+      "same_industry": {
+        "n": 15104,
+        "sign_agree_mean": -0.0336,
+        "sign_agree_se": 0.0081,
+        "t_stat": -4.17,
+        "pol_hat_sign": -1.0,
+        "pol_hat": -0.0336,
+        "mw_pol_hat": 0.0382,
+        "mw_pol_se_boot": 0.0121,
+        "hand_value": 0.6
+      },
+      "supplies_to": {
+        "n": 33025,
+        "sign_agree_mean": 0.1029,
+        "sign_agree_se": 0.0054,
+        "t_stat": 19.19,
+        "pol_hat_sign": 1.0,
+        "pol_hat": 0.1029,
+        "mw_pol_hat": 0.2587,
+        "mw_pol_se_boot": 0.009,
+        "hand_value": 1.0
+      }
+    }
+  },
+  "C_beta_stability_full": {
+    "full_train": {
+      "n": 1599905,
+      "mean": 0.0019122631296520072,
+      "se": 4.6829487018740415e-05,
+      "beta": 1
+    },
+    "quarters": {
+      "2018Q1": {
+        "n": 32954,
+        "mean": -0.000323952841583939,
+        "se": 0.00023870159698437992,
+        "beta": -1,
+        "agrees_with_full": false
+      },
+      "2018Q2": {
+        "n": 99346,
+        "mean": 0.001323132123604139,
+        "se": 0.00013819559154857935,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2018Q3": {
+        "n": 56905,
+        "mean": -0.0001882308986415254,
+        "se": 0.00017105069241379761,
+        "beta": -1,
+        "agrees_with_full": false
+      },
+      "2018Q4": {
+        "n": 109340,
+        "mean": 0.004467777150340005,
+        "se": 0.00016728636206228114,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2019Q1": {
+        "n": 151382,
+        "mean": 0.0051631304117416375,
+        "se": 0.0001374185410940005,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2019Q2": {
+        "n": 50878,
+        "mean": 0.000989396755598993,
+        "se": 0.00022229692318127576,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2019Q3": {
+        "n": 54915,
+        "mean": 0.0007244700681696989,
+        "se": 0.00016644062856872508,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2019Q4": {
+        "n": 75239,
+        "mean": 0.002003233171609938,
+        "se": 0.00013262637844080961,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2020Q1": {
+        "n": 211869,
+        "mean": -0.0012816533170273952,
+        "se": 0.00017285288697033906,
+        "beta": -1,
+        "agrees_with_full": false
+      },
+      "2020Q2": {
+        "n": 28568,
+        "mean": 0.00014004451170927294,
+        "se": 0.00026424682709906447,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2020Q3": {
+        "n": 140346,
+        "mean": 0.0069557088561115555,
+        "se": 0.00021330674438005377,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2020Q4": {
+        "n": 74821,
+        "mean": 0.0003071849910224214,
+        "se": 0.00017405070793963205,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2021Q1": {
+        "n": 89916,
+        "mean": 0.0002486026668150883,
+        "se": 0.00019590168977858734,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2021Q2": {
+        "n": 60165,
+        "mean": 0.001582119188374257,
+        "se": 0.00019497754461785118,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2021Q3": {
+        "n": 119592,
+        "mean": 0.0018404757543126283,
+        "se": 0.00020667351609807066,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2021Q4": {
+        "n": 40814,
+        "mean": 0.0003638979228842696,
+        "se": 0.0002311433996335168,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2022Q1": {
+        "n": 93816,
+        "mean": 0.0001280771804891117,
+        "se": 0.00017912167236021616,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2022Q2": {
+        "n": 52090,
+        "mean": 0.005497289940258403,
+        "se": 0.000252916485238933,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2022Q3": {
+        "n": 41489,
+        "mean": 0.00020502520731005937,
+        "se": 0.00020709027210804047,
+        "beta": 1,
+        "agrees_with_full": true
+      },
+      "2022Q4": {
+        "n": 15460,
+        "mean": 0.003065898454168864,
+        "se": 0.00039929863191048127,
+        "beta": 1,
+        "agrees_with_full": true
+      }
+    },
+    "quarter_agreement_frac": 0.85
+  },
+  "A_full_runs": {
+    "hand_baseline": {
+      "label": "FULL hand polarities",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": -1.0,
+        "same_industry": 0.6,
+        "co_holder": 0.4
+      },
+      "sharpe": 5.8113,
+      "ann_return": 0.0178,
+      "max_drawdown": -0.0027,
+      "hit_rate": 0.5408,
+      "n_test_decisions": 901950,
+      "n_traded": 25616,
+      "n_train_decisions": 1599905,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 384.3
+    },
+    "estimated": {
+      "label": "FULL data-driven [estimated]",
+      "relations": {
+        "supplies_to": 0.1029,
+        "buys_from": -0.1652,
+        "same_industry": -0.0336,
+        "co_holder": 0.0
+      },
+      "sharpe": 6.083,
+      "ann_return": 0.0181,
+      "max_drawdown": -0.0027,
+      "hit_rate": 0.5507,
+      "n_test_decisions": 901950,
+      "n_traded": 25582,
+      "n_train_decisions": 1599905,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 0.0,
+        "conflict_conf": 0.5,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 390.4
+    },
+    "sign_only": {
+      "label": "FULL data-driven [sign_only]",
+      "relations": {
+        "supplies_to": 1.0,
+        "buys_from": -1.0,
+        "same_industry": -0.6,
+        "co_holder": 0.0
+      },
+      "sharpe": 6.085,
+      "ann_return": 0.0181,
+      "max_drawdown": -0.0027,
+      "hit_rate": 0.5508,
+      "n_test_decisions": 901950,
+      "n_traded": 25582,
+      "n_train_decisions": 1599905,
+      "fusion_params": {
+        "graph_sign": 1.0,
+        "imp_gate": 0.4,
+        "conflict_cut": 1.0,
+        "conflict_conf": 0.3,
+        "mom_tilt": 0.0
+      },
+      "runtime_s": 527.5
+    }
+  }
+}

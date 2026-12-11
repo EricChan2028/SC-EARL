@@ -1,0 +1,110 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "protocol": "run_experiment.train_ppo (600 updates, rollout 1024, lambda_path 0.3) refit per seed on the pretest train stream; greedy eval on the main test split, net 10 bps; robust-fusion headline re-verified first",
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "per_seed": {
+    "2026": {
+      "ann_return": -0.010085178970923758,
+      "sharpe": -0.10315916259323091,
+      "max_drawdown": -0.0967513326841729,
+      "calmar": -0.10423814009612405,
+      "hit_rate": 0.46810463515374023,
+      "n": 2179,
+      "n_traded": 2179,
+      "action_mix": {
+        "1": 1192,
+        "2": 987
+      },
+      "runtime_sec": 11.7
+    },
+    "1": {
+      "ann_return": -0.010085178970923758,
+      "sharpe": -0.10315916259323091,
+      "max_drawdown": -0.0967513326841729,
+      "calmar": -0.10423814009612405,
+      "hit_rate": 0.46810463515374023,
+      "n": 2179,
+      "n_traded": 2179,
+      "action_mix": {
+        "1": 1192,
+        "2": 987
+      },
+      "runtime_sec": 10.8
+    },
+    "2": {
+      "ann_return": -0.010085178970923758,
+      "sharpe": -0.10315916259323091,
+      "max_drawdown": -0.0967513326841729,
+      "calmar": -0.10423814009612405,
+      "hit_rate": 0.46810463515374023,
+      "n": 2179,
+      "n_traded": 2179,
+      "action_mix": {
+        "1": 1192,
+        "2": 987
+      },
+      "runtime_sec": 10.0
+    },
+    "3": {
+      "ann_return": -0.00562867104687903,
+      "sharpe": -0.04205865826190525,
+      "max_drawdown": -0.0933403414314493,
+      "calmar": -0.06030266185551204,
+      "hit_rate": 0.4708581918311152,
+      "n": 2179,
+      "n_traded": 2179,
+      "action_mix": {
+        "1": 1169,
+        "2": 1010
+      },
+      "runtime_sec": 10.4
+    },
+    "4": {
+      "ann_return": -0.024001572389525272,
+      "sharpe": -0.3018681893662079,
+      "max_drawdown": -0.0933577296692375,
+      "calmar": -0.2570925029379435,
+      "hit_rate": 0.4694814134924277,
+      "n": 2179,
+      "n_traded": 2179,
+      "action_mix": {
+        "1": 1170,
+        "2": 1009
+      },
+      "runtime_sec": 10.3
+    }
+  },
+  "summary": {
+    "seeds": [
+      2026,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sharpe_mean": -0.1307,
+    "sharpe_std": 0.0888,
+    "sharpe_min": -0.3019,
+    "sharpe_max": -0.0421,
+    "per_seed_sharpe": [
+      -0.1032,
+      -0.1032,
+      -0.1032,
+      -0.0421,
+      -0.3019
+    ]
+  },
+  "runtime_sec": 55.8
+}

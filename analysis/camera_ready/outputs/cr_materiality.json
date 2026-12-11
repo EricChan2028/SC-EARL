@@ -1,0 +1,1082 @@
+{
+ "results": {
+  "30_main": {
+   "materiality": {
+    "n": 2179,
+    "rate_hop1": 0.102880658436214,
+    "n_hop1": 486,
+    "rate_hop2": 0.0942883046237534,
+    "n_hop2": 1103,
+    "rate_hop3": 0.07457627118644068,
+    "n_hop3": 590,
+    "rate_admitted": 0.09957627118644068,
+    "rate_first_hop_dropped": 0.21428571428571427,
+    "mean_abs_z_hop1": 0.8413041229868012,
+    "mean_abs_z_beyond": 0.8300695690953401,
+    "rate_placebo": 0.08683127572016461,
+    "mean_abs_z_placebo": 0.8410863726553897,
+    "auc_kappa": 0.5043901916693435,
+    "auc_hop1": 0.5162171946624243,
+    "auc_absphi": 0.5554561261275042,
+    "auc_kappa_within_hop1": 0.4601834862385321,
+    "auc_absphi_within_hop1": 0.5543577981651375,
+    "kappa_levels_hop1": 3,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 14,
+      "rate": 0.21428571428571427
+     },
+     "0.40": {
+      "n": 170,
+      "rate": 0.11176470588235295
+     },
+     "0.45": {
+      "n": 302,
+      "rate": 0.09271523178807947
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 472,
+     "actual": 1.4364259022718886,
+     "actual_mtm_rt": 0.8377757649904566,
+     "market_adjusted": -0.7423612516468238,
+     "placebo_mean": 0.06643739426075708,
+     "placebo_p025_p975": [
+      -4.030335973990036,
+      4.28467449970624
+     ],
+     "share_placebo_ge_actual": 0.24666666666666667,
+     "placebo_mtm_mean": -0.4167662926069706,
+     "placebo_mtm_p025_p975": [
+      -2.4985970110379387,
+      1.5146227965944863
+     ],
+     "share_placebo_mtm_ge_actual": 0.11666666666666667,
+     "n_draws": 300
+    },
+    "Hop-1 rule": {
+     "traded": 486,
+     "actual": 0.7935336829869877,
+     "actual_mtm_rt": 0.6507075141991757,
+     "market_adjusted": -1.2182343585004074,
+     "placebo_mean": -0.23699365742179415,
+     "placebo_p025_p975": [
+      -4.061039313103605,
+      4.034867515020078
+     ],
+     "share_placebo_ge_actual": 0.2633333333333333,
+     "placebo_mtm_mean": -0.5589320289490785,
+     "placebo_mtm_p025_p975": [
+      -2.516370157957466,
+      1.5330202079154274
+     ],
+     "share_placebo_mtm_ge_actual": 0.12333333333333334,
+     "n_draws": 300
+    }
+   }
+  },
+  "30_fold0": {
+   "materiality": {
+    "n": 1548,
+    "rate_hop1": 0.059490084985835696,
+    "n_hop1": 353,
+    "rate_hop2": 0.07160493827160494,
+    "n_hop2": 810,
+    "rate_hop3": 0.11168831168831168,
+    "n_hop3": 385,
+    "rate_admitted": 0.058823529411764705,
+    "rate_first_hop_dropped": 0.07692307692307693,
+    "mean_abs_z_hop1": 0.8574563124456305,
+    "mean_abs_z_beyond": 0.8854676582213713,
+    "rate_placebo": 0.08087818696883853,
+    "mean_abs_z_placebo": 0.8781367883905105,
+    "auc_kappa": 0.4653507460970731,
+    "auc_hop1": 0.46965603660359145,
+    "auc_absphi": 0.41569332996114317,
+    "auc_kappa_within_hop1": 0.4271371199082043,
+    "auc_absphi_within_hop1": 0.4384681583476764,
+    "kappa_levels_hop1": 5,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 10,
+      "rate": 0.1
+     },
+     "0.40": {
+      "n": 114,
+      "rate": 0.07894736842105263
+     },
+     "0.45": {
+      "n": 223,
+      "rate": 0.04932735426008968
+     },
+     "0.75": {
+      "n": 3,
+      "rate": 0.0
+     },
+     "0.85": {
+      "n": 3,
+      "rate": 0.0
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 340,
+     "actual": -0.66712899869683,
+     "actual_mtm_rt": -0.15512023475379677,
+     "market_adjusted": -2.852253874894379,
+     "placebo_mean": 0.7306387774173304,
+     "placebo_p025_p975": [
+      -3.4638163541877782,
+      4.562987393721931
+     ],
+     "share_placebo_ge_actual": 0.73,
+     "placebo_mtm_mean": 0.005027307843224229,
+     "placebo_mtm_p025_p975": [
+      -2.425910443567108,
+      2.347645009683661
+     ],
+     "share_placebo_mtm_ge_actual": 0.54,
+     "n_draws": 100
+    },
+    "Hop-1 rule": {
+     "traded": 353,
+     "actual": -0.16774354867484614,
+     "actual_mtm_rt": 0.2565035323423748,
+     "market_adjusted": -2.3617403820630547,
+     "placebo_mean": 0.21742994866901133,
+     "placebo_p025_p975": [
+      -4.147658950721184,
+      4.832282613493186
+     ],
+     "share_placebo_ge_actual": 0.59,
+     "placebo_mtm_mean": -0.29738499398176005,
+     "placebo_mtm_p025_p975": [
+      -2.946181315641977,
+      1.9785543365120561
+     ],
+     "share_placebo_mtm_ge_actual": 0.32,
+     "n_draws": 100
+    }
+   }
+  },
+  "30_fold1": {
+   "materiality": {
+    "n": 2017,
+    "rate_hop1": 0.09255079006772009,
+    "n_hop1": 443,
+    "rate_hop2": 0.07142857142857142,
+    "n_hop2": 1092,
+    "rate_hop3": 0.08713692946058091,
+    "n_hop3": 482,
+    "rate_admitted": 0.09456264775413711,
+    "rate_first_hop_dropped": 0.05,
+    "mean_abs_z_hop1": 0.8834240371441047,
+    "mean_abs_z_beyond": 0.8427425849909493,
+    "rate_placebo": 0.07934537246049661,
+    "mean_abs_z_placebo": 0.846644558789197,
+    "auc_kappa": 0.5350282448061683,
+    "auc_hop1": 0.5190317787534804,
+    "auc_absphi": 0.4919549153994431,
+    "auc_kappa_within_hop1": 0.5174736075718966,
+    "auc_absphi_within_hop1": 0.47724790680742624,
+    "kappa_levels_hop1": 5,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 20,
+      "rate": 0.05
+     },
+     "0.40": {
+      "n": 163,
+      "rate": 0.09815950920245399
+     },
+     "0.45": {
+      "n": 257,
+      "rate": 0.08560311284046693
+     },
+     "0.75": {
+      "n": 1,
+      "rate": 1.0
+     },
+     "0.85": {
+      "n": 2,
+      "rate": 0.5
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 423,
+     "actual": -1.9610081264002637,
+     "actual_mtm_rt": -0.6031952433313147,
+     "market_adjusted": 0.6600614596559077,
+     "placebo_mean": -3.7018854780085233,
+     "placebo_p025_p975": [
+      -8.134232091632283,
+      0.8816795322618758
+     ],
+     "share_placebo_ge_actual": 0.23,
+     "placebo_mtm_mean": -2.2828333154269815,
+     "placebo_mtm_p025_p975": [
+      -4.7722857958087825,
+      0.4209286525738597
+     ],
+     "share_placebo_mtm_ge_actual": 0.1,
+     "n_draws": 100
+    },
+    "Hop-1 rule": {
+     "traded": 443,
+     "actual": -2.4254043008337196,
+     "actual_mtm_rt": -0.7077353587240525,
+     "market_adjusted": 0.5674297136876499,
+     "placebo_mean": -3.946874307935076,
+     "placebo_p025_p975": [
+      -6.714610785400951,
+      -0.04956264205775471
+     ],
+     "share_placebo_ge_actual": 0.2,
+     "placebo_mtm_mean": -2.519540033706377,
+     "placebo_mtm_p025_p975": [
+      -4.4834779386544135,
+      -0.22962257913560924
+     ],
+     "share_placebo_mtm_ge_actual": 0.07,
+     "n_draws": 100
+    }
+   }
+  },
+  "30_fold2": {
+   "materiality": {
+    "n": 2018,
+    "rate_hop1": 0.1162280701754386,
+    "n_hop1": 456,
+    "rate_hop2": 0.08522727272727272,
+    "n_hop2": 1056,
+    "rate_hop3": 0.09683794466403162,
+    "n_hop3": 506,
+    "rate_admitted": 0.1152073732718894,
+    "rate_first_hop_dropped": 0.13636363636363635,
+    "mean_abs_z_hop1": 0.9286980036220072,
+    "mean_abs_z_beyond": 0.844618043139218,
+    "rate_placebo": 0.08541666666666667,
+    "mean_abs_z_placebo": 0.8379013819641574,
+    "auc_kappa": 0.5396372421504199,
+    "auc_hop1": 0.52767034045272,
+    "auc_absphi": 0.5228984118291348,
+    "auc_kappa_within_hop1": 0.5127112692541785,
+    "auc_absphi_within_hop1": 0.5224495528816893,
+    "kappa_levels_hop1": 4,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 22,
+      "rate": 0.13636363636363635
+     },
+     "0.40": {
+      "n": 123,
+      "rate": 0.10569105691056911
+     },
+     "0.45": {
+      "n": 309,
+      "rate": 0.11650485436893204
+     },
+     "0.85": {
+      "n": 2,
+      "rate": 0.5
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 434,
+     "actual": 2.900463671008344,
+     "actual_mtm_rt": 0.6654234189322663,
+     "market_adjusted": 3.4269366947465363,
+     "placebo_mean": -1.4951465118913136,
+     "placebo_p025_p975": [
+      -5.8917854477486005,
+      2.7241483727008533
+     ],
+     "share_placebo_ge_actual": 0.02,
+     "placebo_mtm_mean": -1.5782521949146198,
+     "placebo_mtm_p025_p975": [
+      -4.567629778430913,
+      0.7940639261267024
+     ],
+     "share_placebo_mtm_ge_actual": 0.05,
+     "n_draws": 100
+    },
+    "Hop-1 rule": {
+     "traded": 456,
+     "actual": 2.476247157407035,
+     "actual_mtm_rt": 0.6432846323575923,
+     "market_adjusted": 3.348372425590714,
+     "placebo_mean": -1.6184617753782558,
+     "placebo_p025_p975": [
+      -5.78970389389672,
+      2.5303028184428342
+     ],
+     "share_placebo_ge_actual": 0.04,
+     "placebo_mtm_mean": -1.8342184381983764,
+     "placebo_mtm_p025_p975": [
+      -4.264539874031962,
+      0.5686442079902758
+     ],
+     "share_placebo_mtm_ge_actual": 0.01,
+     "n_draws": 100
+    }
+   }
+  },
+  "30_fold3": {
+   "materiality": {
+    "n": 1703,
+    "rate_hop1": 0.08847184986595175,
+    "n_hop1": 373,
+    "rate_hop2": 0.06892655367231638,
+    "n_hop2": 885,
+    "rate_hop3": 0.04719101123595506,
+    "n_hop3": 445,
+    "rate_admitted": 0.08403361344537816,
+    "rate_first_hop_dropped": 0.1875,
+    "mean_abs_z_hop1": 0.7986119293595626,
+    "mean_abs_z_beyond": 0.7523447528222093,
+    "rate_placebo": 0.0626005361930295,
+    "mean_abs_z_placebo": 0.7549491819830136,
+    "auc_kappa": 0.5309467747234694,
+    "auc_hop1": 0.5364253641441245,
+    "auc_absphi": 0.5903241704084984,
+    "auc_kappa_within_hop1": 0.44545454545454544,
+    "auc_absphi_within_hop1": 0.5818181818181818,
+    "kappa_levels_hop1": 3,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 16,
+      "rate": 0.1875
+     },
+     "0.40": {
+      "n": 86,
+      "rate": 0.10465116279069768
+     },
+     "0.45": {
+      "n": 271,
+      "rate": 0.07749077490774908
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 357,
+     "actual": 1.4332498718549063,
+     "actual_mtm_rt": -0.11231150819891718,
+     "market_adjusted": 2.9125176297964623,
+     "placebo_mean": -2.5601249144060785,
+     "placebo_p025_p975": [
+      -7.838741982047453,
+      2.770434850151627
+     ],
+     "share_placebo_ge_actual": 0.07,
+     "placebo_mtm_mean": -1.8494742836391507,
+     "placebo_mtm_p025_p975": [
+      -4.454559096251153,
+      0.7194717516114556
+     ],
+     "share_placebo_mtm_ge_actual": 0.09,
+     "n_draws": 100
+    },
+    "Hop-1 rule": {
+     "traded": 373,
+     "actual": 2.214392663777446,
+     "actual_mtm_rt": 0.4333494353632593,
+     "market_adjusted": 3.899401624423015,
+     "placebo_mean": -2.71772246094239,
+     "placebo_p025_p975": [
+      -8.197967527203575,
+      1.7101361023019848
+     ],
+     "share_placebo_ge_actual": 0.01,
+     "placebo_mtm_mean": -2.0055495999130972,
+     "placebo_mtm_p025_p975": [
+      -4.549851574968525,
+      0.4713229673545689
+     ],
+     "share_placebo_mtm_ge_actual": 0.04,
+     "n_draws": 100
+    }
+   }
+  },
+  "30_fold4": {
+   "materiality": {
+    "n": 1388,
+    "rate_hop1": 0.07023411371237458,
+    "n_hop1": 299,
+    "rate_hop2": 0.0863013698630137,
+    "n_hop2": 730,
+    "rate_hop3": 0.052924791086350974,
+    "n_hop3": 359,
+    "rate_admitted": 0.06825938566552901,
+    "rate_first_hop_dropped": 0.16666666666666666,
+    "mean_abs_z_hop1": 0.7939120978745595,
+    "mean_abs_z_beyond": 0.8168629874122927,
+    "rate_placebo": 0.0688963210702341,
+    "mean_abs_z_placebo": 0.8080278303906641,
+    "auc_kappa": 0.5110196063616788,
+    "auc_hop1": 0.49377054134713455,
+    "auc_absphi": 0.5461523931849949,
+    "auc_kappa_within_hop1": 0.3621959575196985,
+    "auc_absphi_within_hop1": 0.4984583761562178,
+    "kappa_levels_hop1": 3,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 6,
+      "rate": 0.16666666666666666
+     },
+     "0.40": {
+      "n": 104,
+      "rate": 0.11538461538461539
+     },
+     "0.45": {
+      "n": 189,
+      "rate": 0.042328042328042326
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 293,
+     "actual": -0.5251465562671478,
+     "actual_mtm_rt": 0.17404225800063286,
+     "market_adjusted": -0.43044785334385727,
+     "placebo_mean": -1.4587565502277755,
+     "placebo_p025_p975": [
+      -5.6624225427300745,
+      2.749624698152296
+     ],
+     "share_placebo_ge_actual": 0.36,
+     "placebo_mtm_mean": -1.1631355512872856,
+     "placebo_mtm_p025_p975": [
+      -3.1501079719313405,
+      0.8161527616463456
+     ],
+     "share_placebo_mtm_ge_actual": 0.13,
+     "n_draws": 100
+    },
+    "Hop-1 rule": {
+     "traded": 299,
+     "actual": -1.2110330112077288,
+     "actual_mtm_rt": -0.00255603732155009,
+     "market_adjusted": -0.769309001979701,
+     "placebo_mean": -2.0607825212195734,
+     "placebo_p025_p975": [
+      -6.345745208943092,
+      1.885369111489355
+     ],
+     "share_placebo_ge_actual": 0.37,
+     "placebo_mtm_mean": -1.402081829007628,
+     "placebo_mtm_p025_p975": [
+      -3.6006000469088137,
+      0.43158450848016405
+     ],
+     "share_placebo_mtm_ge_actual": 0.11,
+     "n_draws": 100
+    }
+   }
+  },
+  "500_main": {
+   "materiality": {
+    "n": 934854,
+    "rate_hop1": 0.15389901404242606,
+    "n_hop1": 33470,
+    "rate_hop2": 0.15165153912955315,
+    "n_hop2": 226849,
+    "rate_hop3": 0.14726441177996694,
+    "n_hop3": 674535,
+    "rate_admitted": 0.1477441551333177,
+    "rate_first_hop_dropped": 0.17384693360364928,
+    "mean_abs_z_hop1": 1.1626275287896113,
+    "mean_abs_z_beyond": 1.1291935981397792,
+    "rate_placebo": 0.15107857783089335,
+    "mean_abs_z_placebo": 1.1411307508157285,
+    "auc_kappa": 0.49569776002040894,
+    "auc_hop1": 0.5007546422619625,
+    "auc_absphi": 0.5049899330187834,
+    "auc_kappa_within_hop1": 0.4734816000549087,
+    "auc_absphi_within_hop1": 0.5006170170611302,
+    "kappa_levels_hop1": 4,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 7892,
+      "rate": 0.17384693360364928
+     },
+     "0.40": {
+      "n": 17368,
+      "rate": 0.153327959465684
+     },
+     "0.45": {
+      "n": 8185,
+      "rate": 0.13573610262675626
+     },
+     "0.65": {
+      "n": 25,
+      "rate": 0.2
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 25578,
+     "actual": 0.9843604744786157,
+     "actual_mtm_rt": -0.08560148563140768,
+     "market_adjusted": -0.26023562404342965,
+     "placebo_mean": 0.12186775175865491,
+     "placebo_p025_p975": [
+      -0.7183047407009349,
+      1.139517440589131
+     ],
+     "share_placebo_ge_actual": 0.05,
+     "placebo_mtm_mean": -0.6894807595626271,
+     "placebo_mtm_p025_p975": [
+      -1.2907961963047765,
+      -0.06836500365687805
+     ],
+     "share_placebo_mtm_ge_actual": 0.03,
+     "n_draws": 100
+    },
+    "Hop-1 rule": {
+     "traded": 33470,
+     "actual": 1.0126940432291707,
+     "actual_mtm_rt": -0.06294333154025633,
+     "market_adjusted": -0.6012946518272172,
+     "placebo_mean": 0.45453875585482223,
+     "placebo_p025_p975": [
+      -0.3813580265259682,
+      1.384803211287343
+     ],
+     "share_placebo_ge_actual": 0.08,
+     "placebo_mtm_mean": -0.4513734019306146,
+     "placebo_mtm_p025_p975": [
+      -0.9537574227799218,
+      0.13924177134942642
+     ],
+     "share_placebo_mtm_ge_actual": 0.09,
+     "n_draws": 100
+    }
+   }
+  },
+  "500_fold2020": {
+   "materiality": {
+    "n": 443847,
+    "rate_hop1": 0.17444673945116554,
+    "n_hop1": 16945,
+    "rate_hop2": 0.17909393146056218,
+    "n_hop2": 110389,
+    "rate_hop3": 0.19435220670241032,
+    "n_hop3": 316513,
+    "rate_admitted": 0.14641032535627857,
+    "rate_first_hop_dropped": 0.19638161354791206,
+    "mean_abs_z_hop1": 1.2378309474166267,
+    "mean_abs_z_beyond": 1.2596110681980206,
+    "rate_placebo": 0.1886928297432871,
+    "mean_abs_z_placebo": 1.2662430488882181,
+    "auc_kappa": 0.4898420223931775,
+    "auc_hop1": 0.49809444683086557,
+    "auc_absphi": 0.4949621110418433,
+    "auc_kappa_within_hop1": 0.44650773597387694,
+    "auc_absphi_within_hop1": 0.4353276293542452,
+    "kappa_levels_hop1": 6,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 4216,
+      "rate": 0.24169829222011385
+     },
+     "0.40": {
+      "n": 6499,
+      "rate": 0.14663794429912294
+     },
+     "0.45": {
+      "n": 5236,
+      "rate": 0.16042780748663102
+     },
+     "0.65": {
+      "n": 14,
+      "rate": 0.2857142857142857
+     },
+     "0.75": {
+      "n": 663,
+      "rate": 0.13423831070889894
+     },
+     "0.85": {
+      "n": 317,
+      "rate": 0.1608832807570978
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 7438,
+     "actual": 0.33535870855398275,
+     "actual_mtm_rt": -0.7824464911140457,
+     "market_adjusted": -2.2095526479133225,
+     "placebo_mean": 1.0121636832844203,
+     "placebo_p025_p975": [
+      -0.03613089645649343,
+      1.7528902793169552
+     ],
+     "share_placebo_ge_actual": 0.9,
+     "placebo_mtm_mean": -0.02081621923811773,
+     "placebo_mtm_p025_p975": [
+      -0.9151541137170128,
+      0.5435282501682068
+     ],
+     "share_placebo_mtm_ge_actual": 0.925,
+     "n_draws": 40
+    },
+    "Hop-1 rule": {
+     "traded": 16945,
+     "actual": 1.3674847523484812,
+     "actual_mtm_rt": -0.0018488647289610736,
+     "market_adjusted": -1.4081090452737488,
+     "placebo_mean": 1.4127848532699205,
+     "placebo_p025_p975": [
+      0.031816149321592296,
+      2.6907665988326888
+     ],
+     "share_placebo_ge_actual": 0.525,
+     "placebo_mtm_mean": -0.01855905677290619,
+     "placebo_mtm_p025_p975": [
+      -1.1257780043144425,
+      0.75131419516244
+     ],
+     "share_placebo_mtm_ge_actual": 0.525,
+     "n_draws": 40
+    }
+   }
+  },
+  "500_fold2021": {
+   "materiality": {
+    "n": 289197,
+    "rate_hop1": 0.09490072596868714,
+    "n_hop1": 11433,
+    "rate_hop2": 0.08437993228021422,
+    "n_hop2": 74129,
+    "rate_hop3": 0.07886168880595183,
+    "n_hop3": 203635,
+    "rate_admitted": 0.09398234200743494,
+    "rate_first_hop_dropped": 0.09769911504424779,
+    "mean_abs_z_hop1": 0.9249592904990388,
+    "mean_abs_z_beyond": 0.892919740039791,
+    "rate_placebo": 0.07984780897402258,
+    "mean_abs_z_placebo": 0.8871786533888242,
+    "auc_kappa": 0.5002853791985759,
+    "auc_hop1": 0.5037188412826217,
+    "auc_absphi": 0.5092486045344936,
+    "auc_kappa_within_hop1": 0.4867756453305164,
+    "auc_absphi_within_hop1": 0.4854685070157594,
+    "kappa_levels_hop1": 6,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 2822,
+      "rate": 0.09780297661233169
+     },
+     "0.40": {
+      "n": 5498,
+      "rate": 0.09858130229174245
+     },
+     "0.45": {
+      "n": 3010,
+      "rate": 0.0840531561461794
+     },
+     "0.65": {
+      "n": 16,
+      "rate": 0.1875
+     },
+     "0.75": {
+      "n": 84,
+      "rate": 0.13095238095238096
+     },
+     "0.85": {
+      "n": 3,
+      "rate": 0.0
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 8608,
+     "actual": 0.5165644677815338,
+     "actual_mtm_rt": -0.009351274613750304,
+     "market_adjusted": -1.5141022243856728,
+     "placebo_mean": 0.7884560718046968,
+     "placebo_p025_p975": [
+      -1.5329339802741497,
+      2.5829136111709
+     ],
+     "share_placebo_ge_actual": 0.575,
+     "placebo_mtm_mean": -0.7476043637597046,
+     "placebo_mtm_p025_p975": [
+      -2.3565035128917966,
+      0.4996322146576926
+     ],
+     "share_placebo_mtm_ge_actual": 0.225,
+     "n_draws": 40
+    },
+    "Hop-1 rule": {
+     "traded": 11433,
+     "actual": 0.5569057879920843,
+     "actual_mtm_rt": -0.189825855564943,
+     "market_adjusted": -1.9956959864254784,
+     "placebo_mean": 0.6612030394496611,
+     "placebo_p025_p975": [
+      -0.6794406228737216,
+      2.5452745141496793
+     ],
+     "share_placebo_ge_actual": 0.425,
+     "placebo_mtm_mean": -0.6722416949494485,
+     "placebo_mtm_p025_p975": [
+      -1.646623822329458,
+      0.2813429887688881
+     ],
+     "share_placebo_mtm_ge_actual": 0.25,
+     "n_draws": 40
+    }
+   }
+  },
+  "500_fold2022": {
+   "materiality": {
+    "n": 257792,
+    "rate_hop1": 0.08575005215939913,
+    "n_hop1": 9586,
+    "rate_hop2": 0.08236579918584576,
+    "n_hop2": 63133,
+    "rate_hop3": 0.0857661571379942,
+    "n_hop3": 185073,
+    "rate_admitted": 0.07804090419806244,
+    "rate_first_hop_dropped": 0.11234911792014857,
+    "mean_abs_z_hop1": 0.8909417733393361,
+    "mean_abs_z_beyond": 0.8864570974054824,
+    "rate_placebo": 0.08655852284581682,
+    "mean_abs_z_placebo": 0.8882769759250795,
+    "auc_kappa": 0.5017599532282584,
+    "auc_hop1": 0.5001955051072308,
+    "auc_absphi": 0.4947609813485244,
+    "auc_kappa_within_hop1": 0.47072074323071267,
+    "auc_absphi_within_hop1": 0.49566498260412817,
+    "kappa_levels_hop1": 6,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 2154,
+      "rate": 0.11234911792014857
+     },
+     "0.40": {
+      "n": 5066,
+      "rate": 0.07461508093170154
+     },
+     "0.45": {
+      "n": 2358,
+      "rate": 0.08566581849024597
+     },
+     "0.65": {
+      "n": 3,
+      "rate": 0.0
+     },
+     "0.75": {
+      "n": 3,
+      "rate": 0.0
+     },
+     "0.85": {
+      "n": 2,
+      "rate": 0.0
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 7432,
+     "actual": 2.7209596270536824,
+     "actual_mtm_rt": 1.4726383471670372,
+     "market_adjusted": 2.525220148909588,
+     "placebo_mean": 0.2794790624409117,
+     "placebo_p025_p975": [
+      -1.3037435148868892,
+      1.6895007740612165
+     ],
+     "share_placebo_ge_actual": 0.0,
+     "placebo_mtm_mean": -0.34191034265122,
+     "placebo_mtm_p025_p975": [
+      -1.3199946108944092,
+      0.4203187071243513
+     ],
+     "share_placebo_mtm_ge_actual": 0.0,
+     "n_draws": 40
+    },
+    "Hop-1 rule": {
+     "traded": 9586,
+     "actual": 2.0824878999790033,
+     "actual_mtm_rt": 1.072721498965941,
+     "market_adjusted": 2.137376899919638,
+     "placebo_mean": -0.09594739411293046,
+     "placebo_p025_p975": [
+      -1.2659078747389028,
+      1.1338519605579063
+     ],
+     "share_placebo_ge_actual": 0.0,
+     "placebo_mtm_mean": -0.6289202932724094,
+     "placebo_mtm_p025_p975": [
+      -1.309752756421433,
+      0.41087508291423
+     ],
+     "share_placebo_mtm_ge_actual": 0.0,
+     "n_draws": 40
+    }
+   }
+  },
+  "500_fold2023": {
+   "materiality": {
+    "n": 332549,
+    "rate_hop1": 0.09591650791021288,
+    "n_hop1": 12073,
+    "rate_hop2": 0.08933639681037978,
+    "n_hop2": 81389,
+    "rate_hop3": 0.0902140225106342,
+    "n_hop3": 239087,
+    "rate_admitted": 0.08150877953609365,
+    "rate_first_hop_dropped": 0.1426062521952933,
+    "mean_abs_z_hop1": 0.9127036338763554,
+    "mean_abs_z_beyond": 0.8855604785403078,
+    "rate_placebo": 0.09041663215439412,
+    "mean_abs_z_placebo": 0.8853468365886796,
+    "auc_kappa": 0.5001457054256025,
+    "auc_hop1": 0.5012630056031563,
+    "auc_absphi": 0.4950349149528628,
+    "auc_kappa_within_hop1": 0.43637952082230647,
+    "auc_absphi_within_hop1": 0.49367976916936257,
+    "kappa_levels_hop1": 5,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 2847,
+      "rate": 0.1426062521952933
+     },
+     "0.40": {
+      "n": 5990,
+      "rate": 0.08163606010016694
+     },
+     "0.45": {
+      "n": 3225,
+      "rate": 0.08093023255813954
+     },
+     "0.65": {
+      "n": 9,
+      "rate": 0.2222222222222222
+     },
+     "0.75": {
+      "n": 2,
+      "rate": 0.0
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 9226,
+     "actual": -0.319192859638099,
+     "actual_mtm_rt": -1.402059661646,
+     "market_adjusted": -0.8107953771556546,
+     "placebo_mean": -1.9558354183310385,
+     "placebo_p025_p975": [
+      -3.0740228103241427,
+      -0.2732228643262701
+     ],
+     "share_placebo_ge_actual": 0.05,
+     "placebo_mtm_mean": -2.648683279956974,
+     "placebo_mtm_p025_p975": [
+      -3.43945876959623,
+      -1.565122252795094
+     ],
+     "share_placebo_mtm_ge_actual": 0.025,
+     "n_draws": 40
+    },
+    "Hop-1 rule": {
+     "traded": 12073,
+     "actual": -0.7746450170510931,
+     "actual_mtm_rt": -1.6096382373164795,
+     "market_adjusted": -1.1798263805674063,
+     "placebo_mean": -1.9675238349804296,
+     "placebo_p025_p975": [
+      -3.702933503101214,
+      -0.1005979354990407
+     ],
+     "share_placebo_ge_actual": 0.075,
+     "placebo_mtm_mean": -2.373923093328408,
+     "placebo_mtm_p025_p975": [
+      -3.2312254253545074,
+      -1.5553137197100044
+     ],
+     "share_placebo_mtm_ge_actual": 0.075,
+     "n_draws": 40
+    }
+   }
+  },
+  "500_fold2024": {
+   "materiality": {
+    "n": 524153,
+    "rate_hop1": 0.1794203669236905,
+    "n_hop1": 18805,
+    "rate_hop2": 0.17485969938385465,
+    "n_hop2": 127405,
+    "rate_hop3": 0.17262391418811832,
+    "n_hop3": 377943,
+    "rate_admitted": 0.17025576695240086,
+    "rate_first_hop_dropped": 0.20893177737881508,
+    "mean_abs_z_hop1": 1.2382750832892446,
+    "mean_abs_z_beyond": 1.2059495050368467,
+    "rate_placebo": 0.18023398032438182,
+    "mean_abs_z_placebo": 1.2361443986252134,
+    "auc_kappa": 0.4944610313377635,
+    "auc_hop1": 0.500752026207124,
+    "auc_absphi": 0.4993630588852439,
+    "auc_kappa_within_hop1": 0.4708108705188061,
+    "auc_absphi_within_hop1": 0.49367582642304997,
+    "kappa_levels_hop1": 4,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 4456,
+      "rate": 0.20893177737881508
+     },
+     "0.40": {
+      "n": 9992,
+      "rate": 0.17423939151321058
+     },
+     "0.45": {
+      "n": 4345,
+      "rate": 0.16087456846950518
+     },
+     "0.65": {
+      "n": 12,
+      "rate": 0.25
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 14349,
+     "actual": 0.8438950800496441,
+     "actual_mtm_rt": -0.06650382802565658,
+     "market_adjusted": -0.05428921262441333,
+     "placebo_mean": -0.125871826989842,
+     "placebo_p025_p975": [
+      -1.3597285583797305,
+      1.4271350741824305
+     ],
+     "share_placebo_ge_actual": 0.075,
+     "placebo_mtm_mean": -0.7061877215318785,
+     "placebo_mtm_p025_p975": [
+      -1.8782627812376296,
+      0.13041810756026698
+     ],
+     "share_placebo_mtm_ge_actual": 0.1,
+     "n_draws": 40
+    },
+    "Hop-1 rule": {
+     "traded": 18805,
+     "actual": 0.6453193806757817,
+     "actual_mtm_rt": -0.09016739699333631,
+     "market_adjusted": -0.11935151109429364,
+     "placebo_mean": -0.20265136066820483,
+     "placebo_p025_p975": [
+      -1.2294520784782224,
+      0.5427289956311284
+     ],
+     "share_placebo_ge_actual": 0.025,
+     "placebo_mtm_mean": -0.7351721688422244,
+     "placebo_mtm_p025_p975": [
+      -1.353260623817326,
+      -0.14249497386546658
+     ],
+     "share_placebo_mtm_ge_actual": 0.025,
+     "n_draws": 40
+    }
+   }
+  },
+  "500_fold2025": {
+   "materiality": {
+    "n": 389797,
+    "rate_hop1": 0.12680391218110937,
+    "n_hop1": 14621,
+    "rate_hop2": 0.12043236938841392,
+    "n_hop2": 96029,
+    "rate_hop3": 0.11259300655210337,
+    "n_hop3": 279147,
+    "rate_admitted": 0.12636185033041614,
+    "rate_first_hop_dropped": 0.1282500730353491,
+    "mean_abs_z_hop1": 1.057867895183029,
+    "mean_abs_z_beyond": 1.0202277830243816,
+    "rate_placebo": 0.11285479789344097,
+    "mean_abs_z_placebo": 1.0178085240496857,
+    "auc_kappa": 0.5011346530065776,
+    "auc_hop1": 0.5021636693624874,
+    "auc_absphi": 0.5182039058730519,
+    "auc_kappa_within_hop1": 0.48701631743583806,
+    "auc_absphi_within_hop1": 0.5225452511273967,
+    "kappa_levels_hop1": 4,
+    "rate_by_kappa_hop1": {
+     "0.00": {
+      "n": 3423,
+      "rate": 0.1282500730353491
+     },
+     "0.40": {
+      "n": 7926,
+      "rate": 0.13247539742619227
+     },
+     "0.45": {
+      "n": 3255,
+      "rate": 0.11152073732718894
+     },
+     "0.65": {
+      "n": 17,
+      "rate": 0.11764705882352941
+     }
+    }
+   },
+   "placebo": {
+    "SC-EARL": {
+     "traded": 11198,
+     "actual": 3.38712573702698,
+     "actual_mtm_rt": 0.9040119230674616,
+     "market_adjusted": 0.9463276185642582,
+     "placebo_mean": 1.6870077589118089,
+     "placebo_p025_p975": [
+      0.5665330942489878,
+      2.843673546624675
+     ],
+     "share_placebo_ge_actual": 0.0,
+     "placebo_mtm_mean": 0.17352993844684797,
+     "placebo_mtm_p025_p975": [
+      -0.6459130571929828,
+      0.8613222682333799
+     ],
+     "share_placebo_mtm_ge_actual": 0.025,
+     "n_draws": 40
+    },
+    "Hop-1 rule": {
+     "traded": 14621,
+     "actual": 3.2332469528638206,
+     "actual_mtm_rt": 0.7655122276345173,
+     "market_adjusted": 0.07159638764593597,
+     "placebo_mean": 2.4197342184685575,
+     "placebo_p025_p975": [
+      1.0275347477252863,
+      3.950858001023449
+     ],
+     "share_placebo_ge_actual": 0.1,
+     "placebo_mtm_mean": 0.4956304456280064,
+     "placebo_mtm_p025_p975": [
+      -0.25090606271254573,
+      1.4578710841286848
+     ],
+     "share_placebo_mtm_ge_actual": 0.2,
+     "n_draws": 40
+    }
+   }
+  }
+ },
+ "runtime_s": 104.1
+}

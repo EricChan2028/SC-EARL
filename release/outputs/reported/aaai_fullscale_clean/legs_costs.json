@@ -1,0 +1,85 @@
+{
+  "legs": {
+    "long_only": {
+      "ann_return": 0.2691266670767305,
+      "sharpe": 1.8466396621850134,
+      "max_drawdown": -0.21302005361815984,
+      "calmar": 1.263386533353704,
+      "hit_rate": 0.5631680276173405,
+      "n": 15063,
+      "n_traded": 15063,
+      "n_days": 626,
+      "t_stat_daily": 2.908184111826671,
+      "sharpe_per_decision": 3.144573429026624,
+      "mean_net_bps_per_trade": 127.28298418674802
+    },
+    "short_only": {
+      "ann_return": -0.31422400108069404,
+      "sharpe": -2.5424455736280467,
+      "max_drawdown": -0.6632622351658944,
+      "calmar": -0.4737553028352759,
+      "hit_rate": 0.38356034808929246,
+      "n": 10572,
+      "n_traded": 10572,
+      "n_days": 602,
+      "t_stat_daily": -3.92634656269987,
+      "sharpe_per_decision": -5.265948880703575,
+      "mean_net_bps_per_trade": -211.48384480077348
+    },
+    "both": {
+      "ann_return": 0.0742982179663505,
+      "sharpe": 0.9417676117340118,
+      "max_drawdown": -0.10705992750823448,
+      "calmar": 0.6939871873156451,
+      "hit_rate": 0.4890969377803784,
+      "n": 25635,
+      "n_traded": 25635,
+      "n_days": 635,
+      "t_stat_daily": 1.4937850519295546,
+      "sharpe_per_decision": -0.29804544500389163,
+      "mean_net_bps_per_trade": -12.426121179199983
+    }
+  },
+  "cost_stress": {
+    "gross_0bps": {
+      "ann_return": 0.0042600986093705995,
+      "sharpe": 1.9690948681168876,
+      "max_drawdown": -0.002291023172094953,
+      "calmar": 1.8594742556076438,
+      "hit_rate": 0.5006909622142378,
+      "n": 930222,
+      "n_traded": 25327,
+      "n_days": 635,
+      "t_stat_daily": 3.1232805887607364,
+      "sharpe_per_decision": -0.058544245690162894,
+      "mean_net_bps_per_trade": -2.4261211791999657
+    },
+    "net_10bps": {
+      "ann_return": 0.001939850662316056,
+      "sharpe": 0.8980190481230426,
+      "max_drawdown": -0.0029170569180399317,
+      "calmar": 0.6650026777518294,
+      "hit_rate": 0.4890969377803784,
+      "n": 930222,
+      "n_traded": 25635,
+      "n_days": 635,
+      "t_stat_daily": 1.424393261466848,
+      "sharpe_per_decision": -0.29804544500389163,
+      "mean_net_bps_per_trade": -12.426121179199983
+    },
+    "net_30bps": {
+      "ann_return": -0.0026846392395298846,
+      "sharpe": -1.242372275380377,
+      "max_drawdown": -0.008690412925089984,
+      "calmar": -0.3089196407998262,
+      "hit_rate": 0.467680905012678,
+      "n": 930222,
+      "n_traded": 25635,
+      "n_days": 635,
+      "t_stat_daily": -1.9705892664261733,
+      "sharpe_per_decision": -0.777753377520739,
+      "mean_net_bps_per_trade": -32.42612117919999
+    }
+  },
+  "note": "SC-EARL main-split test actions held fixed; cost varied. Leg metrics computed on the traded subset of decisions (daily portfolio series of that leg only)."
+}

@@ -1,0 +1,64 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "logistic_C": 1.0,
+  "logistic_coefficients_standardized": {
+    "tanh(phi_obs*5)": 0.1649,
+    "hop_norm": 0.0166,
+    "tanh(in_deg/10)": -0.0079,
+    "tanh(out_deg/10)": -0.0548,
+    "tanh(r5*20)": -0.2227,
+    "tanh(v5*20)": 0.0222,
+    "etype=major_contract": -0.0485,
+    "etype=production_halt": 0.1362,
+    "etype=price_hike": 0.0,
+    "etype=capacity_expansion": -0.088,
+    "etype=guidance_cut": 0.0247,
+    "|tanh(phi_obs*5)|": 0.0338,
+    "sign(phi_obs)": 0.0058
+  },
+  "matched_traded": 472,
+  "agree_with_sign_phi": 0.7245762711864406,
+  "long_fraction": 0.3177966101694915,
+  "hop_distribution_traded": {
+    "1": 178,
+    "2": 188,
+    "3": 106
+  },
+  "etype_composition_traded": {
+    "major_contract": {
+      "n": 85,
+      "long": 40,
+      "with_graph": 78,
+      "hit": 51,
+      "frac_with_graph": 0.918,
+      "hit_rate": 0.6
+    },
+    "capacity_expansion": {
+      "n": 283,
+      "long": 6,
+      "with_graph": 197,
+      "hit": 173,
+      "frac_with_graph": 0.696,
+      "hit_rate": 0.611
+    },
+    "production_halt": {
+      "n": 82,
+      "long": 82,
+      "with_graph": 53,
+      "hit": 39,
+      "frac_with_graph": 0.646,
+      "hit_rate": 0.476
+    },
+    "guidance_cut": {
+      "n": 22,
+      "long": 22,
+      "with_graph": 14,
+      "hit": 6,
+      "frac_with_graph": 0.636,
+      "hit_rate": 0.273
+    }
+  },
+  "overlap_with_scearl_trades": 173,
+  "scearl_traded": 472,
+  "direction_agreement_on_overlap": 0.9364161849710982
+}

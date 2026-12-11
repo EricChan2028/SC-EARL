@@ -1,0 +1,74 @@
+# SC-EARL default configuration
+# Supply-Chain Event-Aware Reinforcement Learning for event-driven multi-step trading
+
+seed: 2026
+
+data:
+  mode: synthetic            # synthetic | akshare
+  market: A                  # A-share
+  n_stocks: 60               # number of stocks in synthetic universe
+  start_date: "2021-01-01"
+  end_date: "2023-12-31"
+  train_ratio: 0.6
+  valid_ratio: 0.15          # remaining 0.25 is test
+  cache_dir: "outputs/cache"
+
+kg:
+  # supply-chain relation types and their (signed) baseline transmission polarity
+  # +1: shock to source tends to move target in same direction
+  # -1: opposite direction (e.g. cost shock to a buyer)
+  relations:
+    supplies_to: 1.0         # upstream -> downstream (demand pull)
+    buys_from: -1.0          # downstream cost shock -> upstream
+    same_industry: 0.6       # peer / competition (sign learned)
+    co_holder: 0.4           # common large shareholder
+  max_hops: 3                # k-hop subgraph activation
+  decay_gamma: 0.6           # per-hop transmission decay
+  edge_density: 0.03         # synthetic graph edge probability per ordered pair
+  activation_threshold: 0.006  # prune weak far-hop nodes from the active subgraph
+  potential_obs_noise: 0.02  # noise on the OBSERVED propagation potential
+
+events:
+  # event types injected (synthetic) or detected (real announcements)
+  types:
+    - major_contract         # 重大合同
+    - production_halt        # 停产/事故
+    - price_hike             # 涨价
+    - capacity_expansion     # 扩产
+    - guidance_cut           # 业绩预减
+  base_rate: 0.015           # daily per-stock probability of an event (synthetic)
+  abnormal_window: 5         # event-study CAR window (days after event)
+  pre_window: 5              # estimation/pre window
+
+agent:
+  provider: mock             # mock | qwen
+  model: "qwen-plus"
+  api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  temperature: 0.0
+  max_tokens: 256
+  cache_path: "outputs/cache/llm_cache.json"
+  # mock provider derives a calibrated confidence from graph + event features
+  mock_noise: 0.1
+
+rl:
+  algo: ppo                  # ppo | dqn
+  hidden_dim: 64
+  gamma: 0.99
+  lr: 0.0003
+  clip: 0.2
+  epochs_per_update: 4
+  rollout_len: 512
+  total_updates: 200
+  # reward shaping
+  lambda_path: 0.3           # path-consistency credit weight
+  txn_cost: 0.001            # per-trade transaction cost (one-way)
+  max_position: 1.0
+
+backtest:
+  init_cash: 1000000.0
+  metrics: [ann_return, sharpe, max_drawdown, calmar, propagation_hit_rate]
+  rf_rate: 0.0
+
+experiment:
+  name: "scearl_main"
+  out_dir: "outputs"

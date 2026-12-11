@@ -1,0 +1,71 @@
+{
+  "task": "E10 data provenance audit (tag=provenance)",
+  "date": "2026-07-26",
+  "verdict": "real prices + partially constructed events/edges (state exactly which)",
+  "components": {
+    "prices_full_500": {
+      "status": "GENUINE real A-share hfq-adjusted daily closes",
+      "evidence": [
+        "trading calendar exact: 242-244 days/yr, 0 weekend rows, all CNY/National-Day windows absent, all known trading days present",
+        "9 famous market days reproduced in sign and magnitude (e.g. 2020-02-03 EW -8.88%, 2024-09-30 EW +8.35%, 2025-04-07 EW -7.91%)",
+        "600519 2018-10-29 return exactly -10.00% (the famous Moutai limit-down); global peak 2021-02-10; trough 2022-10-31 (all match public record)",
+        "601888 peak 2021-02-10, -85.3% drawdown to 2024-09-12; 002594 hfq all-time peak 2025-05-23; 601318 peak 2020-12-01 (all match)",
+        "11358 stock-days with |ret| in [9.9%,10.1%] (A-share price-limit clustering); only 9 days >10.5%, all explained by real relisting/restructuring corporate actions (000792 +306% on 2021-08-10 = Salt Lake relisting)",
+        "avg pairwise return corr 0.253 across 100 random names; Moutai~Wuliangye 0.83 (same industry), cross-sector 0.30-0.57",
+        "37294 zero-return stock-days = forward-filled suspensions, a real-data artifact"
+      ],
+      "caveats": [
+        "universe is a present-day selection with complete 2018-2025 histories -> survivorship bias (EW 2019 +41%, 2025 +38%)",
+        "hfq level scaling is vendor-specific (Moutai shows 4439 on 2018-01-02); only returns are meaningful"
+      ]
+    },
+    "events_full_10000": {
+      "status": "CONSTRUCTED from prices (statistical abnormal-return detection), NOT real announcements",
+      "evidence": [
+        "exactly 20 events per ticker for all 500 tickers",
+        "magnitude == min(|same-day return|, 0.15) for 99.94% (6 rows hit the 0.15 cap); sign == sign(same-day return) for 100%",
+        "etype label follows the deterministic rule {up>6%: major_contract, up<=6%: capacity_expansion, down>6%: production_halt, down<=6%: guidance_cut} for 96.6%; the only exceptions are all 339 price_hike rows (positive, mag in [0.035,0.06]) + 3 cap cases",
+        "event days have 20d rolling |z|>=2.0 for 98.8% (>=2.5 for 79.5%); 10000 events selected from 18736 |z|>=2.5 stock-days",
+        "sanity: 600519 (Moutai) is labeled with 7 'production_halt' events incl. 2018-10-29 (earnings-miss limit-down) and 2019-05-06 (trade-war market crash) - the labels are mechanical, not factual"
+      ]
+    },
+    "edges_full_5366": {
+      "supplies_to_buys_from": {
+        "status": "CONSTRUCTED lead-lag correlation proxy computed on the FULL 2018-2025 panel (in-sample w.r.t. any test split)",
+        "evidence": [
+          "edge weight == |lag-1 lead-lag cross-correlation| recomputed from the full panel: corr 0.9999986, 100% of 3044 supplies_to and 100% of 956 buys_from within 0.01",
+          "sign convention exact: cc>0 -> supplies_to (100%), cc<0 -> buys_from (100%); out-degree capped at 8",
+          "reciprocity ~0 (0.4%), impossible for annual-report supplier/customer pairs",
+          "0/10 sampled edges economically plausible (e.g. Moutai supplies_to Offshore Oil Engineering; BOE supplies_to an airbag-fabric maker)"
+        ]
+      },
+      "same_industry": {
+        "status": "REAL industry classification (constant weight 0.15), defensible",
+        "evidence": [
+          "block of 600519 = the 8 listed liquor majors; block of 601398 = the 19 banks; 600030 block = 26 brokers; 601318 block = 4 insurers; 002594 block = 10 automakers; 601899 block = copper/nonferrous miners",
+          "479/500 tickers covered, 64 blocks"
+        ]
+      }
+    },
+    "subset_30_paper": {
+      "status": "prices are an exact slice of the full data (max rel diff 1.6e-7 = csv rounding); events/edges constructed the same way on the 30-stock 2022-23 panel; announcement backing is real but post-hoc and noisy",
+      "evidence": [
+        "all 30 tickers and all 484 dates present in ROOT prices; values identical to ~1e-7",
+        "subset events: magnitude == capped same-day |ret| for 100% of 350; 87.9% have |z20|>=2.0; 9-16 events/ticker; only 32% of (date,ticker) pairs also appear in the ROOT 10000 (different panel/selection)",
+        "subset supply edges: weight == |lead-lag cc| on the 30-stock 2022-23 panel for 100% (corr 0.9999); same_industry weight constant 0.25",
+        "events_with_text.csv: 316/350 rows carry a real eastmoney announcement URL, but only 99/350 (28%) match within +/-3 trading days; median |lag| of matched = 32 days; 139 are 'any_kw' (any-lag keyword match, median |lag| 206d); 34 no_match"
+      ]
+    }
+  },
+  "required_paper_caveats": [
+    "Prices: genuine hfq-adjusted A-share daily closes; universe selected with complete 2018-2025 histories, so buy-and-hold baselines carry survivorship bias.",
+    "Events: dates are statistically detected abnormal-return days (not hand-collected announcements); the five type labels are assigned by a deterministic sign/size rule; magnitude equals the capped same-day absolute return (event-day information).",
+    "30-stock subset only: 316/350 events were post-hoc matched to real exchange announcements, but only ~28% match within +/-3 trading days; matching is keyword-based and noisy.",
+    "supplies_to/buys_from edges are a data-driven lead-lag correlation proxy, not annual-report supplier-customer disclosures; the full-scale graph was computed on the entire 2018-2025 period and must be rebuilt on training data only before quoting any full-scale OOS number.",
+    "same_industry edges follow a real industry classification and may be described as such."
+  ],
+  "action_items_for_other_tasks": [
+    "Any full-scale (500-stock) experiment that uses ROOT/supply_chain.csv as-is has graph look-ahead: rebuild lead-lag edges on the training window only.",
+    "Do not describe the 10000 events as 'real events' in the paper; use 'statistically detected abnormal-return events'."
+  ]
+}

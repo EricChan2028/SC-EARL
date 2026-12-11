@@ -1,0 +1,116 @@
+{
+  "config": "configs/uploaded_clean30_pretest.yaml",
+  "protocol": "scripts/significance_real.py adapted; paired Wilcoxon on per-decision PnL + stationary block bootstrap (2000 resamples, block 10) on the Sharpe gap; main split, net 10bps",
+  "sanity_baseline_reproduced": {
+    "expected": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "got": {
+      "sharpe": 1.4364,
+      "n_traded": 472,
+      "hit_rate": 0.5148
+    },
+    "ok": true
+  },
+  "metrics": {
+    "SC-EARL": {
+      "ann_return": 0.018268271368722777,
+      "sharpe": 1.4364259022718882,
+      "max_drawdown": -0.006535737975779013,
+      "calmar": 2.79513521405365,
+      "hit_rate": 0.5148305084745762,
+      "n": 2179,
+      "n_traded": 472
+    },
+    "GraphOnly": {
+      "ann_return": -0.05719466222472569,
+      "sharpe": -2.5851218599265224,
+      "max_drawdown": -0.04311723419156229,
+      "calmar": -1.3264919073726615,
+      "hit_rate": 0.49701698026617713,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "LLMOnly": {
+      "ann_return": 0.051475630408917006,
+      "sharpe": 1.7326703648240436,
+      "max_drawdown": -0.028132193060867453,
+      "calmar": 1.8297766653212348,
+      "hit_rate": 0.5476804123711341,
+      "n": 2179,
+      "n_traded": 776
+    },
+    "BuyHold": {
+      "ann_return": -0.3381786568890738,
+      "sharpe": -5.216452596318166,
+      "max_drawdown": -0.19263043761194382,
+      "calmar": -1.7555826642961945,
+      "hit_rate": 0.4561725562184488,
+      "n": 2179,
+      "n_traded": 2179
+    },
+    "Random": {
+      "ann_return": 0.0074206978954820535,
+      "sharpe": 0.3391785169874807,
+      "max_drawdown": -0.02433510154620466,
+      "calmar": 0.3049380287601249,
+      "hit_rate": 0.49252717391304346,
+      "n": 2179,
+      "n_traded": 1472
+    },
+    "MDGNN": {
+      "ann_return": -0.19711864839441695,
+      "sharpe": -4.0737316336128195,
+      "max_drawdown": -0.11017352311305902,
+      "calmar": -1.789165335035592,
+      "hit_rate": 0.4768242312987609,
+      "n": 2179,
+      "n_traded": 2179
+    }
+  },
+  "significance": {
+    "GraphOnly": {
+      "wilcoxon_p": 0.2195574927870928,
+      "sharpe_gap": 0.7750741085298171,
+      "ci": [
+        0.061414268269782746,
+        1.476548655537491
+      ]
+    },
+    "LLMOnly": {
+      "wilcoxon_p": 0.0013241523977611204,
+      "sharpe_gap": -1.4108699647956546,
+      "ci": [
+        -2.3755143125962688,
+        -0.4653970586450312
+      ]
+    },
+    "BuyHold": {
+      "wilcoxon_p": 3.385393462069162e-06,
+      "sharpe_gap": 1.3522094762599346,
+      "ci": [
+        -0.08858349374687192,
+        2.8096683693736644
+      ]
+    },
+    "Random": {
+      "wilcoxon_p": 0.6510801402421029,
+      "sharpe_gap": 0.2185756022520484,
+      "ci": [
+        -0.6979186389659847,
+        1.189906874230023
+      ]
+    },
+    "MDGNN": {
+      "wilcoxon_p": 0.00045769484614918064,
+      "sharpe_gap": 1.3686375375942192,
+      "ci": [
+        0.2539014578198169,
+        2.5477995551248807
+      ]
+    }
+  },
+  "runtime_sec": 14.5
+}
